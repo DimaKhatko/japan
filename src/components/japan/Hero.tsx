@@ -45,10 +45,10 @@ export function Hero() {
               Залишити заявку
             </a>
             <a
-              href="tel:+380662217373"
+              href="tel:+380992217373"
               className="inline-flex items-center gap-2 rounded-2xl border-2 border-white/80 text-white px-6 py-3.5 font-semibold hover:bg-white/10 transition"
             >
-              +38 066 221 73 73
+              +38 099 221 73 73
             </a>
           </div>
         </div>

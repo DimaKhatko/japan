@@ -11,6 +11,7 @@ const navLinks = [
 ];
 
 const contacts = [
+  { href: "tel:+380992217373", icon: Phone, label: "+38 099 221 73 73" },
   { href: "tel:+380662217373", icon: Phone, label: "+38 066 221 73 73" },
   { href: "https://t.me/point_camp", icon: Send, label: "Telegram", external: true },
   { href: "viber://chat?number=%2B380662217373", icon: MessageCircle, label: "Viber" },
