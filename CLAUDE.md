@@ -54,6 +54,7 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 - Assets must be committed; nothing is fetched at runtime from outside the repo.
 
 ## Pending
+- **Design review, block by block** (agreed with Dima 05.12.2026): walk the page in order and settle the remarks in `_reference/japan-spring-design/HANDOFF.md` §6 (small mono text, page length on phones, cold tone and English labels, desktop-only effects, sakura implication, family photos). Change nothing from that list without going through the block with Dima.
 - **Decide repo and domain** (see Repo facts), then push. If it goes into `DimaKhatko/japan`: that repo's default branch is still `dev`, its form sends leads through a Telegram token in the client and the live site shows the sold-out autumn 2026 trip; replacing it is a deletion of the old page and needs Dima's «ок».
 - **Content from Dima / Trips**: price and advance, age range, group size, meals, final route and day programme, escort composition, departure and return dates from Ukraine, confirmation of the «paid separately» amounts for April 2027.
 - **Photos**: Kawaguchiko / Fuji, shinkansen day, Arashiyama or tea ceremony; licences of the stock-looking photos (`PHOTO-CREDITS.md`); final `og-image.jpg` from the finished hero.

@@ -67,4 +67,14 @@ Header (sticky, mono nav from xl, CTA from md, burger below xl) · Hero `#top` �
 
 - Photos for Kawaguchiko / Fuji, the shinkansen day and Arashiyama (three «[ФОТО]» slots + hero scene 02).
 - `og-image.jpg` is a provisional crop: re-shoot from the finished desktop hero.
-- On phones the programme is ten full cards in one column (as in the draft); a horizontal snap row would shorten the page by ~3000 px if Dima prefers.
+
+## 6. Review backlog (agreed with Dima 05.12.2026: go block by block and adjust)
+
+The system stays. These are the review remarks to settle while walking the page one block at a time, in page order: Header → Hero → About → WhyUs → Reviews → WhyJapan → Omotenashi → Route → Program → Price → Moments → Faq → FinalCTA → Footer → Dock. Nothing here is decided yet; each item is a question for its block.
+
+1. **Small mono text.** Labels at 10–11 px in caps with wide tracking are hard to read on a phone (tags, captions, dock, route legs, scene buttons, ticket lines). Proposal: 12 px minimum, mono only for short labels, longer strings in the main face.
+2. **Page length on phones.** The mobile page is about 18 700 px; the ten programme cards in one column take roughly a quarter, so price and form are far down. Proposal for Program: a horizontal snap row or collapsible days below md.
+3. **Cold tone.** Ink, paper, mono caps, coordinates and English micro-labels (ADMIT 1, FRAME 01, POINT CAMP PASS, JAPAN · SPRING 2027, TOKYO / FUJI / KYOTO) read as an architecture magazine rather than a family trip. Per block: decide which English labels stay as decoration and which become Ukrainian, and where photos of people should be larger.
+4. **Desktop-only effects.** The «ДИВИТИСЬ» cursor pill, the floating preview photo, magnetic buttons and row dimming do not exist on touch, and ad traffic is mostly mobile. Per block: check that the phone version of Route, Price and Hero stands on its own, and whether any effect needs a touch equivalent or can simply be dropped.
+5. **Sakura implication.** Petals and pink hint at blossom, while the Trips notes say Tokyo is likely past peak on 1–5 April and the copy promises no bloom. Rule to confirm: no blossom photo on the first screen; petals stay only as the form success moment.
+6. **Family photos** (understood by Dima, handled through Content, board row of 05.12): the page shows only teen groups from 2026; the hero and WhyUs need a parent-with-child frame.
