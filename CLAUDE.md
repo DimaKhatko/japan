@@ -60,4 +60,4 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 - **Copy pass** with Content by `pointcamp-voice`; confirm Japanese place-name spelling; check the source of «7/10 мандрівників відвідують Японію вдруге».
 - **Make**: `japan` branch in the router (board row of 03.12, only after Dima's «ок»); then the live `?test=1` test. **SendPulse**: flow link for `TG_CONFIRM_URL`.
 - Not run yet: Lighthouse mobile, pre-hydration submit on Slow 3G, check in the Instagram in-app browser.
-- `src/server.ts` has a pre-existing prettier error (template code); `vite-tsconfig-paths` deprecation notice on every build comes from the Lovable wrapper.
+- `vite-tsconfig-paths` deprecation notice on every build comes from the Lovable wrapper.
