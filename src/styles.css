@@ -1,0 +1,630 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* ---------- Fonts (self-hosted subsets, built by scripts/subset-font.py from the full
+ * sources in src/assets/fonts; re-run it when the Japanese text on the page changes) */
+@font-face {
+  font-family: "Kyiv Type Sans";
+  src: url("./assets/fonts/KyivTypeSans-Sub.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metadata face: eyebrows, labels, tags, dates. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrainsMono-Sub.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Japanese only (marginalia, eyebrow kanji, kanji tiles): the characters on the page. */
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("./assets/fonts/NotoSansJP-500-Sub.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("./assets/fonts/NotoSansJP-700-Sub.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * ---------- Design tokens (_reference/japan-spring-design/tokens.json)
+ * Plain CSS variables with the token names; the ed-* classes below read them directly.
+ */
+:root {
+  --paper: #f8f6f1;
+  --ink: #111111;
+  --muted: #555550;
+  --gridline: #d8d4ca;
+  --sakura: #f7c6d0;
+  --jpred: #d91e2a;
+  --field: rgba(255, 255, 255, 0.7);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Sticky header: 64 px bar + 2 px reading progress. */
+  --header-h: 66px;
+}
+
+@theme static {
+  --font-sans: "Kyiv Type Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-float: 0 18px 40px -15px rgba(17, 17, 17, 0.22);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gridline: var(--gridline);
+  --color-sakura: var(--sakura);
+  --color-jpred: var(--jpred);
+  --color-field: var(--field);
+}
+
+@layer base {
+  * {
+    border-color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchor jumps land below the sticky header. */
+    scroll-padding-top: calc(var(--header-h) + 10px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Paper: dot grain on a 24 px grid + architectural column lines every 120 px. */
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+    background-size:
+      24px 24px,
+      120px 120px;
+    background-position:
+      0 0,
+      top center;
+  }
+
+  ::selection {
+    background: var(--sakura);
+    color: var(--ink);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ---------- Frame with 6 px registration squares on its corners (<Reg /> renders them) */
+  .ed-frame {
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .ed-sq {
+    position: absolute;
+    z-index: 2;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    pointer-events: none;
+  }
+  .ed-sq--tl {
+    top: -3.5px;
+    left: -3.5px;
+  }
+  .ed-sq--tr {
+    top: -3.5px;
+    right: -3.5px;
+  }
+  .ed-sq--bl {
+    bottom: -3.5px;
+    left: -3.5px;
+  }
+  .ed-sq--br {
+    right: -3.5px;
+    bottom: -3.5px;
+  }
+
+  /* ---------- Vertical Japanese marginalia at the right edge of a section (lg+) */
+  .ed-jp {
+    position: absolute;
+    top: 80px;
+    right: 12px;
+    display: none;
+    font-family: var(--font-jp);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: rgba(17, 17, 17, 0.28);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    user-select: none;
+    pointer-events: none;
+  }
+  @media (min-width: 64rem) {
+    .ed-jp {
+      display: block;
+    }
+  }
+
+  /* ---------- Eyebrow: «漢字 · Назва» in mono caps */
+  .ed-eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ed-eyebrow [lang="ja"] {
+    font-family: var(--font-jp);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---------- Sakura highlighter under one word of a heading */
+  .ed-mark {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+  }
+  .ed-mark::before {
+    position: absolute;
+    right: -6px;
+    bottom: 0.06em;
+    left: -4px;
+    z-index: -1;
+    height: 0.42em;
+    background: var(--sakura);
+    content: "";
+    transform-origin: left center;
+    transition: transform 0.85s var(--ease-editorial);
+  }
+  /* Set by <Mark> after hydration for marks still below the fold; removed when in view. */
+  .ed-mark[data-armed]::before {
+    transform: scaleX(0);
+  }
+  /* Hero mark: sweeps once on load, no JS. */
+  .ed-mark--intro::before {
+    animation: ed-sweep 0.85s var(--ease-editorial) 0.25s both;
+  }
+  @keyframes ed-sweep {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---------- Buttons: ink pill, ghost pill */
+  .ed-btn {
+    display: inline-flex;
+    min-height: 48px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--ink);
+    border-radius: 9999px;
+    background: var(--ink);
+    padding: 12px 28px;
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--ease-editorial),
+      background-color 0.2s ease,
+      color 0.2s ease;
+    will-change: transform;
+  }
+  .ed-btn:hover {
+    background: rgba(17, 17, 17, 0.88);
+  }
+  .ed-btn:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  .ed-btn--ghost {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .ed-btn--ghost:hover {
+    background: color-mix(in srgb, var(--sakura) 50%, var(--paper));
+  }
+  .ed-btn--mono {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Round icon button (burger, filmstrip arrows, accordion plus) */
+  .ed-round {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    border-radius: 9999px;
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 0.2s ease;
+  }
+  .ed-round:hover {
+    background: var(--sakura);
+  }
+
+  /* ---------- Mono pill tag */
+  .ed-tag {
+    display: inline-block;
+    border: 1px solid rgba(17, 17, 17, 0.15);
+    background: color-mix(in srgb, var(--sakura) 55%, var(--paper));
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ed-chip {
+    display: inline-block;
+    background: var(--sakura);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Photo slot: sakura-paper gradient shows until the photo loads, and as the
+   * «[ФОТО]» placeholder where there is no photo yet */
+  .ed-photo {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eae4d9 0%, var(--sakura) 100%);
+  }
+  .ed-photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ed-photo__empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: rgba(17, 17, 17, 0.55);
+  }
+
+  /* ---------- Accordion body: grid rows 0fr → 1fr */
+  .ed-acc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.42s var(--ease-editorial);
+  }
+  .ed-acc[data-open] {
+    grid-template-rows: 1fr;
+  }
+  .ed-acc > div {
+    overflow: hidden;
+  }
+  /* Closed content must not be reachable by Tab or read as visible. */
+  .ed-acc:not([data-open]) > div {
+    visibility: hidden;
+    transition: visibility 0s 0.42s;
+  }
+
+  /* ---------- Route rows: highlighter on the city, the others dim on hover */
+  .ed-city {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+  }
+  .ed-city::before {
+    position: absolute;
+    right: -8px;
+    bottom: 2px;
+    left: -6px;
+    z-index: -1;
+    height: 44%;
+    background: var(--sakura);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.38s var(--ease-editorial);
+  }
+  .ed-route-row:hover .ed-city::before,
+  .ed-route-row[data-open] .ed-city::before {
+    transform: scaleX(1);
+  }
+  .ed-route-row {
+    transition: opacity 0.3s ease;
+  }
+  .ed-plus {
+    transition: transform 0.3s var(--ease-editorial);
+  }
+  [data-open] > button .ed-plus,
+  details[open] > summary .ed-plus {
+    transform: rotate(45deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ed-route-list:hover .ed-route-row {
+      opacity: 0.36;
+    }
+    .ed-route-list .ed-route-row:hover,
+    .ed-route-list .ed-route-row[data-open] {
+      opacity: 1;
+    }
+  }
+
+  /* Cursor pill and floating preview photo that follow the pointer over the route rows. */
+  .ed-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    width: 86px;
+    height: 86px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s var(--ease-editorial);
+  }
+  .ed-cursor[data-on] {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .ed-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 270px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    padding: 8px;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-3deg) scale(0.92);
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s var(--ease-editorial);
+  }
+  .ed-preview[data-on] {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(2.5deg) scale(1);
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .ed-cursor,
+    .ed-preview {
+      display: none;
+    }
+  }
+
+  /* ---------- Point Camp Pass (price ticket): stub lifts, seal stamps */
+  .ed-stub {
+    transform-origin: bottom left;
+    transition: transform 0.42s var(--ease-editorial);
+  }
+  .ed-ticket[data-lift] .ed-stub {
+    transform: rotate(4.5deg) translate(7px, -7px);
+  }
+  .ed-seal {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.65) rotate(-18deg);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .ed-ticket[data-stamped] .ed-seal {
+    opacity: 1;
+    transform: scale(1) rotate(-11deg);
+  }
+
+  /* ---------- Editorial checkbox (checklist «У вартість входить») */
+  .ed-box {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    background: var(--sakura);
+    transition: background-color 0.28s ease;
+  }
+  .ed-box svg {
+    transition: all 0.22s ease;
+  }
+  /* Set after hydration while the list is below the fold; boxes then fill one by one. */
+  [data-armed] .ed-box {
+    background: var(--paper);
+  }
+  [data-armed] .ed-box svg {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  /* ---------- Form */
+  .ed-field {
+    display: grid;
+    gap: 6px;
+  }
+  .ed-field > label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ed-field > input,
+  .ed-field > textarea {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--field);
+    padding: 10px 14px;
+    color: var(--ink);
+    /* 16 px: iOS does not zoom the page on focus. */
+    font-size: 16px;
+    line-height: 1.4;
+    transition: background-color 0.2s ease;
+  }
+  .ed-field > input::placeholder,
+  .ed-field > textarea::placeholder {
+    color: rgba(17, 17, 17, 0.4);
+  }
+  .ed-field > input:focus,
+  .ed-field > textarea:focus {
+    outline: none;
+    background: color-mix(in srgb, var(--sakura) 20%, var(--paper));
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .ed-field--error > input {
+    border-color: var(--jpred);
+  }
+  .ed-msg {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--jpred);
+  }
+  .ed-check {
+    display: flex;
+    cursor: pointer;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .ed-check > input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    cursor: pointer;
+    appearance: none;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--field);
+    margin: 0;
+  }
+  .ed-check > input:checked {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M2 6.5L4.5 9L10 3'/%3E%3C/svg%3E")
+        center / 12px no-repeat,
+      var(--sakura);
+  }
+
+  /* ---------- FAQ: native <details>, ink hairlines, the same round plus as the route */
+  .ed-faq > summary {
+    list-style: none;
+  }
+  .ed-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* ---------- Filmstrip */
+  .ed-noscroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .ed-noscroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ed-mark::before,
+    .ed-mark--intro::before,
+    .ed-acc,
+    .ed-city::before,
+    .ed-plus,
+    .ed-stub,
+    .ed-seal,
+    .ed-box,
+    .ed-box svg,
+    .ed-btn {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+/*
+ * The footer renders only near the viewport (content-visibility: auto). Only on the footer:
+ * it comes after every anchor target, so its placeholder height cannot move a jump.
+ */
+.ed-cv {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--cv-h, 700px);
+}
+
+/* A submit or tap held until hydration (src/lib/prehydration.ts): shown as busy. */
+form[data-pending] button[type="submit"],
+[data-replay][data-pending] {
+  cursor: progress;
+  opacity: 0.6;
+}

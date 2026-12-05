@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point Camp · Japan Spring 2027 — Neo-Tokyo Editorial</title>
+
+  <!-- Google Fonts: Unbounded (Display), Inter (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F8F6F1",
+            ink: "#111111",
+            sakura: "#F7C6D0",
+          },
+          fontFamily: {
+            display: ['"Unbounded"', "sans-serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F8F6F1;
+      --ink: #111111;
+      --ink-muted: rgba(17, 17, 17, 0.62);
+      --grid-line: rgba(17, 17, 17, 0.09);
+      --sakura: #F7C6D0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+      /* Subtle architectural editorial grid lines */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 96px 96px;
+      background-position: top center;
+    }
+
+    /* Editorial registration square marks (6px white square with 1px ink border) */
+    .reg-mark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background-color: var(--paper);
+      border: 1px solid var(--ink);
+      z-index: 20;
+      pointer-events: none;
+    }
+    .reg-tl { top: -4px; left: -4px; }
+    .reg-tr { top: -4px; right: -4px; }
+    .reg-bl { bottom: -4px; left: -4px; }
+    .reg-br { bottom: -4px; right: -4px; }
+
+    /* Vertical Japanese margin captions */
+    .jp-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.25em;
+      color: rgba(17, 17, 17, 0.32);
+      user-select: none;
+    }
+
+    /* Animated Sakura Highlighter Bar */
+    .sakura-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .sakura-highlight::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -6px;
+      bottom: 4px;
+      height: 44%;
+      background-color: var(--sakura);
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sakura-highlight.is-drawn::before {
+      transform: scaleX(1);
+    }
+
+    /* Route Row Sakura Highlighter on Hover/Active */
+    .route-city-title {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .route-city-title::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      right: -8px;
+      bottom: 2px;
+      height: 46%;
+      background-color: var(--sakura);
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .route-row:hover .route-city-title::before,
+    .route-row.is-open .route-city-title::before {
+      transform: scaleX(1);
+    }
+
+    /* Dim non-hovered route rows on desktop */
+    @media (hover: hover) and (pointer: fine) {
+      .route-list:hover .route-row {
+        opacity: 0.35;
+      }
+      .route-list .route-row:hover,
+      .route-list .route-row.is-open {
+        opacity: 1;
+      }
+    }
+
+    /* Smooth accordion grid transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.is-open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Cursor Pill for Route Section */
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 88px;
+      height: 88px;
+      border-radius: 9999px;
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #custom-cursor.is-active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Floating Route Photo Preview Card (Desktop Hover) */
+    #route-preview-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      background-color: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 8px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-3deg) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #route-preview-card.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(2.5deg) scale(1);
+    }
+
+    /* JR Pass Ticket Perforation & Detachable Stub */
+    .ticket-stub {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom left;
+    }
+    .ticket-wrapper.is-detaching .ticket-stub {
+      transform: rotate(4.5deg) translate(7px, -7px);
+    }
+
+    /* Authentic Japanese Stamp Pop Animation */
+    .ticket-stamp {
+      opacity: 0;
+      transform: scale(1.6) rotate(-18deg);
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .ticket-stamp.is-stamped {
+      opacity: 1;
+      transform: scale(1) rotate(-12deg);
+    }
+
+    /* Editorial Checkbox */
+    .editorial-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .editorial-checkbox.is-checked {
+      background-color: var(--sakura);
+    }
+    .editorial-checkbox svg {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.25s ease;
+    }
+    .editorial-checkbox.is-checked svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Magnetic Button smooth return */
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+      will-change: transform;
+    }
+
+    /* Sakura Petal Canvas Overlay (triggered only on form submit) */
+    #sakura-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Hide custom cursor & floating preview on touch devices */
+    @media (hover: none), (pointer: coarse) {
+      #custom-cursor,
+      #route-preview-card {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-sakura selection:text-ink pb-28">
+  <!-- Sakura Petals Canvas (only active on form submit) -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Circular Cursor (Desktop Route Section) -->
+  <div id="custom-cursor" aria-hidden="true">ДИВИТИСЬ</div>
+
+  <!-- Floating Editorial Photo Preview Card (Desktop Route Section) -->
+  <div id="route-preview-card" aria-hidden="true">
+    <span class="reg-mark reg-tl"></span>
+    <span class="reg-mark reg-tr"></span>
+    <span class="reg-mark reg-bl"></span>
+    <span class="reg-mark reg-br"></span>
+    <div class="w-full aspect-[4/3] overflow-hidden bg-ink/5 border border-ink/20">
+      <img
+        id="route-preview-img"
+        src=""
+        alt=""
+        class="w-full h-full object-cover"
+      />
+    </div>
+    <div class="mt-2 flex items-center justify-between font-mono text-[10px] tracking-wider uppercase text-ink">
+      <span id="route-preview-caption">TOKYO · JAPAN</span>
+      <span id="route-preview-days" class="bg-sakura px-1.5 py-0.5">DAYS 1–3</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP EDITORIAL BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between relative">
+      <!-- Registration marks on bottom corners of container -->
+      <span class="reg-mark reg-bl hidden sm:block"></span>
+      <span class="reg-mark reg-br hidden sm:block"></span>
+
+      <!-- Left: Brand -->
+      <a href="#hero" class="font-mono text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase flex items-center gap-2">
+        <span class="w-2 h-2 bg-ink inline-block"></span>
+        POINT CAMP
+      </a>
+
+      <!-- Center: Nav links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-[0.12em] uppercase">
+        <a href="#route" class="hover:bg-sakura px-1.5 py-0.5 transition-colors">ПРОГРАМА</a>
+        <a href="#route" class="hover:bg-sakura px-1.5 py-0.5 transition-colors">МАРШРУТ</a>
+        <a href="#pricing" class="hover:bg-sakura px-1.5 py-0.5 transition-colors">ВАРТІСТЬ</a>
+      </nav>
+
+      <!-- Right: Season -->
+      <div class="font-mono text-xs sm:text-sm tracking-[0.12em] uppercase text-ink/80">
+        SPRING 2027
+      </div>
+    </div>
+
+    <!-- Live Reading Progress Indicator Bar (2px Sakura Pink) -->
+    <div class="w-full h-[2px] bg-transparent relative overflow-hidden">
+      <div
+        id="reading-progress"
+        class="h-full bg-sakura transition-[width] duration-75 ease-out"
+        style="width: 0%"
+      ></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 border-x border-ink/15 bg-paper/40">
+    <!-- =========================================================
+         SECTION 01 — HERO
+         ========================================================= -->
+    <section
+      id="hero"
+      data-section="hero"
+      class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-ink"
+    >
+      <span class="reg-mark reg-bl"></span>
+      <span class="reg-mark reg-br"></span>
+
+      <!-- Vertical Japanese Margin Caption -->
+      <div class="jp-vertical hidden lg:block absolute right-3 top-14 font-mono text-xs">
+        春の日本
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center lg:pr-10">
+        <!-- Left Column: Typography & CTA -->
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <div class="font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase px-2.5 py-1 border border-ink mb-6 inline-flex items-center gap-2 bg-paper">
+            <span class="w-1.5 h-1.5 rounded-full bg-sakura border border-ink"></span>
+            ISSUE 01 · JAPAN SPRING EDITION
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl xl:text-[64px] leading-[1.03] tracking-[-0.03em] uppercase text-ink">
+            ПОДОРОЖ,<br />
+            ЩО ЗМІНЮЄ<br />
+            <span id="hero-highlight" class="sakura-highlight">СВІТ</span>
+          </h1>
+
+          <div class="mt-6 font-mono text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-ink border-y border-ink/20 py-2.5 w-full max-w-md">
+            1–10 КВІТНЯ 2027 · 10 ДНІВ · 3150 €
+          </div>
+
+          <p class="mt-5 text-sm sm:text-base text-ink/70 max-w-lg leading-relaxed">
+            Сімейна та молодіжна подорож до Японії. Токіо, Кіото, Нара, Осака — малою групою з
+            досвідченим супроводом.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              href="#contact"
+              class="magnetic-btn inline-flex items-center justify-center rounded-full bg-ink text-paper px-7 py-3.5 text-sm font-medium tracking-wide hover:bg-ink/90 active:scale-95"
+            >
+              Залишити заявку
+            </a>
+            <a
+              href="#route"
+              class="inline-flex items-center justify-center rounded-full border border-ink bg-paper text-ink px-6 py-3.5 text-sm font-medium hover:bg-sakura/60 transition-colors"
+            >
+              Дивитись маршрут ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Editorial Photo with Switcher & Live Coordinates -->
+        <div class="lg:col-span-5">
+          <div class="relative border border-ink bg-paper p-2.5 sm:p-3">
+            <!-- Corner Registration Marks -->
+            <span class="reg-mark reg-tl"></span>
+            <span class="reg-mark reg-tr"></span>
+            <span class="reg-mark reg-bl"></span>
+            <span class="reg-mark reg-br"></span>
+
+            <!-- Photo Container (clickable to cycle) -->
+            <div
+              id="hero-photo-trigger"
+              role="button"
+              tabindex="0"
+              aria-label="Перемкнути фото Японії"
+              class="relative aspect-[4/5] w-full overflow-hidden bg-ink/10 cursor-pointer group select-none"
+            >
+              <img
+                id="hero-photo-img"
+                src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+                alt="Кіото навесні, цвітіння сакури"
+                class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.03]"
+                onerror="this.src='https://placehold.co/800x1000/E8E3DA/111111?text=KYOTO+SPRING'"
+              />
+
+              <!-- Subtle top-right hint badge -->
+              <div class="absolute top-3 right-3 bg-paper/90 backdrop-blur-sm border border-ink px-2.5 py-1 font-mono text-[10px] tracking-widest uppercase">
+                CLICK · <span id="hero-photo-counter">01/03</span>
+              </div>
+
+              <!-- Live Floating Coordinate Pill -->
+              <div class="absolute bottom-3 left-3 right-3 sm:right-auto bg-paper/95 backdrop-blur-sm border border-ink rounded-full px-3.5 py-1.5 inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sakura border border-ink shrink-0"></span>
+                <span id="hero-coords" class="font-mono text-[11px] font-medium tracking-wider uppercase text-ink">
+                  35.0116° N · KYOTO
+                </span>
+              </div>
+            </div>
+
+            <!-- Editorial Photo Footer Controls -->
+            <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-ink/70">
+              <span id="hero-scene-label">KYOTO · HIGASHIYAMA</span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-scene="0"
+                  class="hero-dot w-5 h-5 border border-ink flex items-center justify-center text-[10px] bg-sakura text-ink font-semibold"
+                >
+                  1
+                </button>
+                <button
+                  type="button"
+                  data-scene="1"
+                  class="hero-dot w-5 h-5 border border-ink flex items-center justify-center text-[10px] bg-paper hover:bg-sakura/50"
+                >
+                  2
+                </button>
+                <button
+                  type="button"
+                  data-scene="2"
+                  class="hero-dot w-5 h-5 border border-ink flex items-center justify-center text-[10px] bg-paper hover:bg-sakura/50"
+                >
+                  3
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 — МАРШРУТ (Hover-to-Reveal + Accordion)
+         ========================================================= -->
+    <section
+      id="route"
+      data-section="route"
+      class="relative py-16 sm:py-24 border-b border-ink"
+    >
+      <span class="reg-mark reg-bl"></span>
+      <span class="reg-mark reg-br"></span>
+
+      <!-- Vertical Japanese Margin Caption -->
+      <div class="jp-vertical hidden lg:block absolute right-3 top-20 font-mono text-xs">
+        旅程
+      </div>
+
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-ink lg:pr-10">
+        <div>
+          <div class="font-mono text-xs tracking-[0.15em] uppercase text-ink/60 mb-2">
+            ПРОГРАМА ПОДОРОЖІ
+          </div>
+          <h2 class="font-display font-black text-3xl sm:text-5xl tracking-[-0.03em] uppercase">
+            МАРШРУТ
+          </h2>
+        </div>
+        <div class="flex items-center gap-4 font-mono text-xs tracking-widest uppercase">
+          <span class="text-ink/50 hidden sm:inline">НАВЕДІТЬ АБО НАТИСНІТЬ</span>
+          <span class="border border-ink px-3 py-1 bg-paper">01 — 04</span>
+        </div>
+      </div>
+
+      <!-- 4 Editorial Horizontal Rows -->
+      <div id="route-list" class="route-list divide-y divide-ink lg:pr-10">
+        <!-- Row 01: TOKYO -->
+        <article
+          class="route-row transition-opacity duration-300 cursor-pointer"
+          data-img="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"
+          data-caption="TOKYO · SHIBUYA"
+          data-days="ДНІ 1–3, 9"
+        >
+          <button
+            type="button"
+            class="route-toggle w-full text-left py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base text-ink/50">01</span>
+              <h3 class="route-city-title font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                ТОКІО
+              </h3>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-6 pl-8 md:pl-0">
+              <span class="font-mono text-xs sm:text-sm tracking-wider uppercase text-ink/70">
+                SHIBUYA · HARAJUKU · AKIHABARA
+              </span>
+              <span class="route-plus font-mono text-xl w-8 h-8 border border-ink rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="pb-8 pl-0 sm:pl-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-widest inline-block bg-sakura px-2 py-0.5">
+                    ДНІ 1–3 ТА ФІНАЛЬНИЙ ДЕНЬ 9
+                  </div>
+                  <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    Знайомство з ритмом мегаполісу: легендарний перехід Shibuya Crossing, азартний
+                    шопінг у Don Quijote, контраст між драйвовою Takeshita Street та естетикою
+                    Omotesando. Повне занурення в аніме- та геймінг-культуру Акіхабари, а у фіналі
+                    подорожі — захід сонця на панорамному майданчику Shibuya Sky.
+                  </p>
+                </div>
+                <div class="md:col-span-4 border border-ink p-1.5 bg-paper md:hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"
+                    alt="Токіо"
+                    class="w-full aspect-[16/10] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 02: KYOTO -->
+        <article
+          class="route-row transition-opacity duration-300 cursor-pointer"
+          data-img="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+          data-caption="KYOTO · GION"
+          data-days="ДНІ 4, 6"
+        >
+          <button
+            type="button"
+            class="route-toggle w-full text-left py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base text-ink/50">02</span>
+              <h3 class="route-city-title font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                КІОТО
+              </h3>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-6 pl-8 md:pl-0">
+              <span class="font-mono text-xs sm:text-sm tracking-wider uppercase text-ink/70">
+                SHINKANSEN · GION · TEA CEREMONY
+              </span>
+              <span class="route-plus font-mono text-xl w-8 h-8 border border-ink rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="pb-8 pl-0 sm:pl-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-widest inline-block bg-sakura px-2 py-0.5">
+                    ДНІ 4 ТА 6
+                  </div>
+                  <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    Швидкісний поїзд Shinkansen переносить нас у колишню столицю імперії. Деревʼяні
+                    вулички Гіону, традиційна чайна церемонія, сяйво Золотого павільйону, спокій
+                    дзен-садів та магія сучасного цифрового мистецтва в інсталяціях teamLab.
+                  </p>
+                </div>
+                <div class="md:col-span-4 border border-ink p-1.5 bg-paper md:hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+                    alt="Кіото"
+                    class="w-full aspect-[16/10] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 03: NARA -->
+        <article
+          class="route-row transition-opacity duration-300 cursor-pointer"
+          data-img="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80"
+          data-caption="NARA · TODAI-JI"
+          data-days="ДЕНЬ 5"
+        >
+          <button
+            type="button"
+            class="route-toggle w-full text-left py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base text-ink/50">03</span>
+              <h3 class="route-city-title font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                НАРА
+              </h3>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-6 pl-8 md:pl-0">
+              <span class="font-mono text-xs sm:text-sm tracking-wider uppercase text-ink/70">
+                TODAI-JI · DEER PARK · GARDENS
+              </span>
+              <span class="route-plus font-mono text-xl w-8 h-8 border border-ink rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="pb-8 pl-0 sm:pl-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-widest inline-block bg-sakura px-2 py-0.5">
+                    ДЕНЬ 5
+                  </div>
+                  <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    Гармонія природи та давньої історії. Ввічливі плямисті олені, які вільно гуляють
+                    весняним парком і кланяються гостям. Величний деревʼяний храм Todai-ji з
+                    гігантським бронзовим Буддою та тихі старовинні сади.
+                  </p>
+                </div>
+                <div class="md:col-span-4 border border-ink p-1.5 bg-paper md:hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80"
+                    alt="Нара"
+                    class="w-full aspect-[16/10] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 04: OSAKA -->
+        <article
+          class="route-row transition-opacity duration-300 cursor-pointer"
+          data-img="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80"
+          data-caption="OSAKA · DOTONBORI"
+          data-days="ДНІ 7–8"
+        >
+          <button
+            type="button"
+            class="route-toggle w-full text-left py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base text-ink/50">04</span>
+              <h3 class="route-city-title font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                ОСАКА
+              </h3>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-6 pl-8 md:pl-0">
+              <span class="font-mono text-xs sm:text-sm tracking-wider uppercase text-ink/70">
+                DOTONBORI · UNIVERSAL STUDIOS
+              </span>
+              <span class="route-plus font-mono text-xl w-8 h-8 border border-ink rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="pb-8 pl-0 sm:pl-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-widest inline-block bg-sakura px-2 py-0.5">
+                    ДНІ 7–8
+                  </div>
+                  <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    Неонове серце Японії: вечірній Дотонборі, легендарний Glico Man та найкращий
+                    стрітфуд (такоякі). А наступного дня — цілий день у Universal Studios Japan з
+                    Express Pass без черг: Super Nintendo World та Wizarding World of Harry Potter.
+                  </p>
+                </div>
+                <div class="md:col-span-4 border border-ink p-1.5 bg-paper md:hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80"
+                    alt="Осака"
+                    class="w-full aspect-[16/10] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — ВАРТІСТЬ (Interactive JR Pass + Checklist)
+         ========================================================= -->
+    <section
+      id="pricing"
+      data-section="pricing"
+      class="relative py-16 sm:py-24 border-b border-ink"
+    >
+      <span class="reg-mark reg-bl"></span>
+      <span class="reg-mark reg-br"></span>
+
+      <!-- Vertical Japanese Margin Caption -->
+      <div class="jp-vertical hidden lg:block absolute right-3 top-20 font-mono text-xs">
+        料金
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start lg:pr-10">
+        <!-- Left Column: Interactive Stylized JR Pass Ticket -->
+        <div class="lg:col-span-6 lg:sticky lg:top-24">
+          <div class="font-mono text-xs tracking-[0.15em] uppercase text-ink/60 mb-3 flex items-center justify-between">
+            <span>ВАРТІСТЬ ПОДОРОЖІ</span>
+            <span class="text-[10px] text-ink/50">НАТИСНІТЬ НА КВИТОК ДЛЯ ШТАМПУ</span>
+          </div>
+
+          <!-- Outer Ticket Wrapper -->
+          <div
+            id="jr-ticket"
+            role="button"
+            tabindex="0"
+            aria-label="Поставити штамп на квиток Point Camp Pass"
+            class="ticket-wrapper relative select-none cursor-pointer group"
+          >
+            <div class="relative flex flex-row items-stretch">
+              <!-- Main Ticket Body -->
+              <div class="relative flex-1 bg-paper border border-ink border-r-0 overflow-hidden">
+                <span class="reg-mark reg-tl"></span>
+                <span class="reg-mark reg-bl"></span>
+
+                <!-- Top Sakura Band -->
+                <div class="bg-sakura border-b border-ink px-5 py-2.5 flex items-center justify-between font-mono text-xs font-semibold tracking-[0.14em] uppercase">
+                  <span>POINT CAMP PASS</span>
+                  <span>NO. 0427</span>
+                </div>
+
+                <!-- Price & Dates -->
+                <div class="p-6 sm:p-8 relative">
+                  <!-- Stamp Overlay (pops on click) -->
+                  <div
+                    id="ticket-stamp"
+                    class="ticket-stamp absolute right-4 top-4 border-2 border-ink rounded-full w-24 h-24 flex flex-col items-center justify-center text-center bg-sakura/90 backdrop-blur-[1px] z-10"
+                  >
+                    <span class="font-mono text-[9px] font-semibold tracking-widest uppercase">SPRING '27</span>
+                    <span class="font-display font-black text-xs tracking-tight uppercase border-y border-ink my-0.5 px-1">PASS</span>
+                    <span class="font-mono text-[8px] tracking-widest">APPROVED</span>
+                  </div>
+
+                  <div class="font-display font-black text-4xl sm:text-6xl tracking-tight text-ink">
+                    3150 €
+                  </div>
+                  <div class="mt-2 font-mono text-xs sm:text-sm tracking-wider uppercase text-ink/80">
+                    10 ДНІВ / 9 НОЧЕЙ · 1–10 КВІТНЯ
+                  </div>
+
+                  <div class="mt-6 pt-4 border-t border-ink/20 font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase flex items-center justify-between">
+                    <span>TOKYO → KYOTO → OSAKA</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Perforated Tear-Off Barcode Stub -->
+              <div class="ticket-stub relative w-20 sm:w-24 bg-paper border border-ink border-l-dashed flex flex-col items-center justify-between py-3 px-2" style="border-left-style: dashed;">
+                <!-- Top & Bottom Semicircle Notches -->
+                <div class="absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-paper border-b border-ink"></div>
+                <div class="absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-paper border-t border-ink"></div>
+                <span class="reg-mark reg-tr"></span>
+                <span class="reg-mark reg-br"></span>
+
+                <div class="bg-sakura w-full text-center py-1 font-mono text-[9px] font-semibold tracking-widest border border-ink">
+                  JP·27
+                </div>
+
+                <!-- Crisp Vertical SVG Barcode -->
+                <svg viewBox="0 0 40 110" class="w-8 h-24 my-2" aria-hidden="true">
+                  <rect x="2" y="0" width="36" height="3" fill="#111111" />
+                  <rect x="2" y="6" width="36" height="1.5" fill="#111111" />
+                  <rect x="2" y="10" width="36" height="4" fill="#111111" />
+                  <rect x="2" y="17" width="36" height="1.5" fill="#111111" />
+                  <rect x="2" y="21" width="36" height="2.5" fill="#111111" />
+                  <rect x="2" y="27" width="36" height="5" fill="#111111" />
+                  <rect x="2" y="35" width="36" height="1.5" fill="#111111" />
+                  <rect x="2" y="39" width="36" height="3" fill="#111111" />
+                  <rect x="2" y="45" width="36" height="2" fill="#111111" />
+                  <rect x="2" y="50" width="36" height="4.5" fill="#111111" />
+                  <rect x="2" y="58" width="36" height="1.5" fill="#111111" />
+                  <rect x="2" y="62" width="36" height="3" fill="#111111" />
+                  <rect x="2" y="68" width="36" height="2" fill="#111111" />
+                  <rect x="2" y="73" width="36" height="5" fill="#111111" />
+                  <rect x="2" y="81" width="36" height="1.5" fill="#111111" />
+                  <rect x="2" y="86" width="36" height="3.5" fill="#111111" />
+                  <rect x="2" y="93" width="36" height="2" fill="#111111" />
+                  <rect x="2" y="98" width="36" height="4" fill="#111111" />
+                  <rect x="2" y="105" width="36" height="2" fill="#111111" />
+                </svg>
+
+                <div class="font-mono text-[9px] tracking-widest text-ink/60">
+                  ADMIT 1
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Animated Checklist + Extras + CTA -->
+        <div class="lg:col-span-6">
+          <h2 class="font-display font-black text-3xl sm:text-5xl tracking-[-0.03em] uppercase leading-tight">
+            УСЕ<br />
+            <span id="pricing-highlight" class="sakura-highlight">ВКЛЮЧЕНО</span>
+          </h2>
+
+          <!-- Editorial Checklist -->
+          <ul id="pricing-checklist" class="mt-8 border-t border-ink divide-y divide-ink">
+            <li class="checklist-row py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-sakura/20 px-2 -mx-2 transition-colors">
+              <span class="text-sm sm:text-base font-medium">Готелі 3–4★ у центрі та сніданки</span>
+              <span class="editorial-checkbox shrink-0">
+                <svg class="w-3 h-3 text-ink" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6.5L4.5 9L10 3" stroke-linecap="square" />
+                </svg>
+              </span>
+            </li>
+            <li class="checklist-row py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-sakura/20 px-2 -mx-2 transition-colors">
+              <span class="text-sm sm:text-base font-medium">Shinkansen, метро та всі переїзди</span>
+              <span class="editorial-checkbox shrink-0">
+                <svg class="w-3 h-3 text-ink" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6.5L4.5 9L10 3" stroke-linecap="square" />
+                </svg>
+              </span>
+            </li>
+            <li class="checklist-row py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-sakura/20 px-2 -mx-2 transition-colors">
+              <span class="text-sm sm:text-base font-medium">Квитки: teamLab, Shibuya Sky, USJ (Express Pass)</span>
+              <span class="editorial-checkbox shrink-0">
+                <svg class="w-3 h-3 text-ink" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6.5L4.5 9L10 3" stroke-linecap="square" />
+                </svg>
+              </span>
+            </li>
+            <li class="checklist-row py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-sakura/20 px-2 -mx-2 transition-colors">
+              <span class="text-sm sm:text-base font-medium">Супровід 24/7 командою Point Camp</span>
+              <span class="editorial-checkbox shrink-0">
+                <svg class="w-3 h-3 text-ink" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6.5L4.5 9L10 3" stroke-linecap="square" />
+                </svg>
+              </span>
+            </li>
+            <li class="checklist-row py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-sakura/20 px-2 -mx-2 transition-colors">
+              <span class="text-sm sm:text-base font-medium">Страхування, вечірні рефлексії та мерч</span>
+              <span class="editorial-checkbox shrink-0">
+                <svg class="w-3 h-3 text-ink" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6.5L4.5 9L10 3" stroke-linecap="square" />
+                </svg>
+              </span>
+            </li>
+          </ul>
+
+          <!-- Expandable Extras Accordion -->
+          <div class="mt-4 border-y border-ink/30">
+            <button
+              id="extras-toggle"
+              type="button"
+              aria-expanded="false"
+              class="w-full py-3.5 flex items-center justify-between font-mono text-xs tracking-wider uppercase text-ink/75 hover:text-ink"
+            >
+              <span>Що оплачується окремо</span>
+              <span id="extras-icon" class="text-base transition-transform duration-300">+</span>
+            </button>
+            <div id="extras-content" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-4 space-y-2.5 text-sm font-mono">
+                  <div class="flex justify-between border-b border-ink/10 pb-1.5">
+                    <span class="text-ink/70 font-sans">Переліт</span>
+                    <span>від 2000 €</span>
+                  </div>
+                  <div class="flex justify-between border-b border-ink/10 pb-1.5">
+                    <span class="text-ink/70 font-sans">Добирання до аеропорту</span>
+                    <span>~310 €</span>
+                  </div>
+                  <div class="flex justify-between border-b border-ink/10 pb-1.5">
+                    <span class="text-ink/70 font-sans">Оформлення візи</span>
+                    <span>120 €</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-ink/70 font-sans">Кишенькові витрати</span>
+                    <span>300 €</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Magnetic CTA (hovering detaches the JR Pass stub!) -->
+          <div class="mt-8">
+            <a
+              id="pricing-cta"
+              href="#contact"
+              class="magnetic-btn inline-flex items-center justify-center rounded-full bg-ink text-paper px-8 py-4 text-sm font-medium tracking-wide hover:bg-ink/90 active:scale-95"
+            >
+              Забронювати місце
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 — ЗАЯВКА (Editorial Form + Sakura Petal Burst)
+         ========================================================= -->
+    <section
+      id="contact"
+      data-section="contact"
+      class="relative py-16 sm:py-24"
+    >
+      <!-- Vertical Japanese Margin Caption -->
+      <div class="jp-vertical hidden lg:block absolute right-3 top-20 font-mono text-xs">
+        連絡
+      </div>
+
+      <div class="max-w-xl mx-auto">
+        <div class="relative border border-ink bg-paper p-6 sm:p-10">
+          <span class="reg-mark reg-tl"></span>
+          <span class="reg-mark reg-tr"></span>
+          <span class="reg-mark reg-bl"></span>
+          <span class="reg-mark reg-br"></span>
+
+          <div class="font-mono text-xs tracking-[0.15em] uppercase text-ink/60 mb-2">
+            SPRING 2027 · WAITLIST & BOOKING
+          </div>
+          <h2 class="font-display font-black text-2xl sm:text-4xl tracking-[-0.03em] uppercase">
+            ЗАЛИШИТИ <span id="contact-highlight" class="sakura-highlight">ЗАЯВКУ</span>
+          </h2>
+          <p class="mt-3 text-sm text-ink/70">
+            Залиште контакти — ми звʼяжемося з вами, розкажемо деталі весняної подорожі та допоможемо
+            з квитками й візою.
+          </p>
+
+          <!-- Form -->
+          <form id="booking-form" class="mt-8 space-y-5">
+            <div>
+              <label for="f-name" class="block font-mono text-[11px] tracking-widest uppercase mb-1.5">
+                Імʼя
+              </label>
+              <input
+                id="f-name"
+                type="text"
+                required
+                placeholder="Олена"
+                class="w-full h-11 px-3.5 bg-paper border border-ink text-sm focus:outline-none focus:bg-sakura/20 transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-phone" class="block font-mono text-[11px] tracking-widest uppercase mb-1.5">
+                  Телефон
+                </label>
+                <input
+                  id="f-phone"
+                  type="tel"
+                  required
+                  placeholder="+38 099 221 73 73"
+                  class="w-full h-11 px-3.5 bg-paper border border-ink text-sm focus:outline-none focus:bg-sakura/20 transition-colors"
+                />
+              </div>
+              <div>
+                <label for="f-email" class="block font-mono text-[11px] tracking-widest uppercase mb-1.5">
+                  E-mail
+                </label>
+                <input
+                  id="f-email"
+                  type="email"
+                  required
+                  placeholder="hello@example.com"
+                  class="w-full h-11 px-3.5 bg-paper border border-ink text-sm focus:outline-none focus:bg-sakura/20 transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-who" class="block font-mono text-[11px] tracking-widest uppercase mb-1.5">
+                Хто планує поїздку?
+              </label>
+              <textarea
+                id="f-who"
+                rows="3"
+                required
+                placeholder="Напр.: Софія, 14 років або родина з 3 осіб"
+                class="w-full p-3.5 bg-paper border border-ink text-sm focus:outline-none focus:bg-sakura/20 transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="magnetic-btn w-full rounded-full bg-ink text-paper py-4 text-sm font-medium tracking-wide hover:bg-ink/90 active:scale-[0.99]"
+            >
+              Надіслати заявку
+            </button>
+          </form>
+
+          <!-- Confirmation State (hidden initially) -->
+          <div id="form-success" class="hidden mt-8 py-8 text-center border-t border-ink">
+            <div class="inline-block font-mono text-xs tracking-[0.18em] uppercase bg-sakura border border-ink px-3 py-1 mb-4">
+              ЗАЯВКУ ОТРИМАНО · 春
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl uppercase">
+              Дякуємо! Ми на звʼязку
+            </h3>
+            <p class="mt-2 text-sm text-ink/70 max-w-sm mx-auto">
+              Команда Point Camp звʼяжеться з вами найближчим часом, щоб обговорити всі деталі весняної
+              Японії 2027.
+            </p>
+            <button
+              id="form-reset-btn"
+              type="button"
+              class="mt-6 font-mono text-xs uppercase tracking-widest underline underline-offset-4 hover:bg-sakura px-2 py-1"
+            >
+              Надіслати ще одну заявку
+            </button>
+          </div>
+        </div>
+
+        <footer class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-ink/50 uppercase tracking-wider">
+          <span>© 2027 POINT CAMP · JAPAN</span>
+          <span>TOKYO · KYOTO · NARA · OSAKA</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FLOATING BOTTOM NAVIGATION PILL DOCK
+       ========================================================= -->
+  <nav
+    aria-label="Швидка навігація"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-24px)]"
+  >
+    <div class="flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full border border-ink bg-paper/90 backdrop-blur-md">
+      <a
+        href="#hero"
+        data-dock="hero"
+        class="dock-link font-mono text-[10px] sm:text-xs tracking-wider uppercase px-3 py-2 rounded-full transition-colors whitespace-nowrap bg-sakura text-ink font-semibold"
+      >
+        01 HERO
+      </a>
+      <a
+        href="#route"
+        data-dock="route"
+        class="dock-link font-mono text-[10px] sm:text-xs tracking-wider uppercase px-3 py-2 rounded-full transition-colors whitespace-nowrap text-ink/75 hover:text-ink"
+      >
+        02 МАРШРУТ
+      </a>
+      <a
+        href="#pricing"
+        data-dock="pricing"
+        class="dock-link font-mono text-[10px] sm:text-xs tracking-wider uppercase px-3 py-2 rounded-full transition-colors whitespace-nowrap text-ink/75 hover:text-ink"
+      >
+        03 ВАРТІСТЬ
+      </a>
+      <a
+        href="#contact"
+        data-dock="contact"
+        class="font-mono text-[10px] sm:text-xs tracking-wider uppercase px-4 py-2 rounded-full bg-ink text-paper font-semibold hover:bg-ink/85 transition-colors whitespace-nowrap"
+      >
+        ЗАЯВКА
+      </a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       INTERACTIVE MICRO-INTERACTIONS SCRIPT
+       ========================================================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const isTouchDevice =
+        window.matchMedia("(hover: none)").matches ||
+        window.matchMedia("(pointer: coarse)").matches;
+
+      /* -------------------------------------------------------
+         1. READING PROGRESS BAR
+         ------------------------------------------------------- */
+      const progressBar = document.getElementById("reading-progress");
+      const updateProgress = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      /* -------------------------------------------------------
+         2. SAKURA HIGHLIGHTER DRAW ANIMATION
+         ------------------------------------------------------- */
+      setTimeout(() => {
+        document.getElementById("hero-highlight")?.classList.add("is-drawn");
+      }, 250);
+
+      const highlightObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-drawn");
+              highlightObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      document
+        .querySelectorAll("#pricing-highlight, #contact-highlight")
+        .forEach((el) => highlightObserver.observe(el));
+
+      /* -------------------------------------------------------
+         3. HERO PHOTO SWITCHER + LIVE COORDINATE SCRAMBLE
+         ------------------------------------------------------- */
+      const heroScenes = [
+        {
+          img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85",
+          coords: "35.0116° N · KYOTO",
+          label: "KYOTO · HIGASHIYAMA",
+          counter: "01/03",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=85",
+          coords: "35.6595° N · TOKYO",
+          label: "TOKYO · SHIBUYA",
+          counter: "02/03",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1000&q=85",
+          coords: "34.6851° N · NARA",
+          label: "NARA · DEER PARK",
+          counter: "03/03",
+        },
+      ];
+
+      let currentScene = 0;
+      const heroImg = document.getElementById("hero-photo-img");
+      const heroCoords = document.getElementById("hero-coords");
+      const heroLabel = document.getElementById("hero-scene-label");
+      const heroCounter = document.getElementById("hero-photo-counter");
+      const heroDots = document.querySelectorAll(".hero-dot");
+
+      let scrambleInterval = null;
+      const scrambleText = (el, targetText) => {
+        const chars = "0123456789°NSEW·ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let iteration = 0;
+        clearInterval(scrambleInterval);
+        scrambleInterval = setInterval(() => {
+          el.textContent = targetText
+            .split("")
+            .map((char, idx) => {
+              if (char === " " || char === "·" || char === "°") return char;
+              if (idx < iteration) return targetText[idx];
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join("");
+          iteration += 1.2;
+          if (iteration >= targetText.length) {
+            el.textContent = targetText;
+            clearInterval(scrambleInterval);
+          }
+        }, 22);
+      };
+
+      const setHeroScene = (index) => {
+        currentScene = (index + heroScenes.length) % heroScenes.length;
+        const scene = heroScenes[currentScene];
+        heroImg.style.opacity = "0.65";
+        setTimeout(() => {
+          heroImg.src = scene.img;
+          heroImg.style.opacity = "1";
+        }, 120);
+        heroLabel.textContent = scene.label;
+        heroCounter.textContent = scene.counter;
+        scrambleText(heroCoords, scene.coords);
+
+        heroDots.forEach((dot, i) => {
+          if (i === currentScene) {
+            dot.classList.add("bg-sakura", "font-semibold");
+            dot.classList.remove("bg-paper");
+          } else {
+            dot.classList.remove("bg-sakura", "font-semibold");
+            dot.classList.add("bg-paper");
+          }
+        });
+      };
+
+      document.getElementById("hero-photo-trigger").addEventListener("click", () => {
+        setHeroScene(currentScene + 1);
+      });
+      heroDots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setHeroScene(Number(dot.dataset.scene));
+        });
+      });
+
+      /* -------------------------------------------------------
+         4. MAGNETIC CTA BUTTONS (Desktop)
+         ------------------------------------------------------- */
+      if (!isTouchDevice) {
+        document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.22}px, ${y * 0.28}px)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "translate(0px, 0px)";
+          });
+        });
+      }
+
+      /* -------------------------------------------------------
+         5. ROUTE ACCORDION + DESKTOP HOVER-TO-REVEAL & CUSTOM CURSOR
+         ------------------------------------------------------- */
+      const routeRows = document.querySelectorAll(".route-row");
+      const customCursor = document.getElementById("custom-cursor");
+      const previewCard = document.getElementById("route-preview-card");
+      const previewImg = document.getElementById("route-preview-img");
+      const previewCaption = document.getElementById("route-preview-caption");
+      const previewDays = document.getElementById("route-preview-days");
+
+      // Accordion click/tap handler
+      routeRows.forEach((row) => {
+        const toggleBtn = row.querySelector(".route-toggle");
+        const content = row.querySelector(".accordion-content");
+        const plusIcon = row.querySelector(".route-plus");
+
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = row.classList.contains("is-open");
+
+          // Close all others for crisp editorial focus
+          routeRows.forEach((other) => {
+            other.classList.remove("is-open");
+            other.querySelector(".accordion-content").classList.remove("is-open");
+            other.querySelector(".route-toggle").setAttribute("aria-expanded", "false");
+            other.querySelector(".route-plus").style.transform = "rotate(0deg)";
+          });
+
+          if (!isOpen) {
+            row.classList.add("is-open");
+            content.classList.add("is-open");
+            toggleBtn.setAttribute("aria-expanded", "true");
+            plusIcon.style.transform = "rotate(45deg)";
+          }
+        });
+      });
+
+      // Desktop Lerp Inertia for Custom Cursor & Floating Photo Preview
+      if (!isTouchDevice) {
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let cardX = 0;
+        let cardY = 0;
+        let isHoveringRoute = false;
+
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
+
+        const animateFloating = () => {
+          // Smooth lerp inertia
+          cursorX += (mouseX - cursorX) * 0.18;
+          cursorY += (mouseY - cursorY) * 0.18;
+          cardX += (mouseX + 170 - cardX) * 0.11;
+          cardY += (mouseY - 20 - cardY) * 0.11;
+
+          if (isHoveringRoute) {
+            customCursor.style.left = `${cursorX}px`;
+            customCursor.style.top = `${cursorY}px`;
+            // Keep preview card inside viewport bounds
+            const clampedX = Math.min(window.innerWidth - 160, Math.max(160, cardX));
+            const clampedY = Math.min(window.innerHeight - 140, Math.max(140, cardY));
+            previewCard.style.left = `${clampedX}px`;
+            previewCard.style.top = `${clampedY}px`;
+          }
+          requestAnimationFrame(animateFloating);
+        };
+        requestAnimationFrame(animateFloating);
+
+        routeRows.forEach((row) => {
+          row.addEventListener("mouseenter", () => {
+            isHoveringRoute = true;
+            previewImg.src = row.dataset.img;
+            previewCaption.textContent = row.dataset.caption;
+            previewDays.textContent = row.dataset.days;
+            customCursor.classList.add("is-active");
+            previewCard.classList.add("is-visible");
+          });
+          row.addEventListener("mouseleave", () => {
+            isHoveringRoute = false;
+            customCursor.classList.remove("is-active");
+            previewCard.classList.remove("is-visible");
+          });
+        });
+      }
+
+      /* -------------------------------------------------------
+         6. JR PASS TICKET MICRO-INTERACTIONS (Detach Stub + Stamp)
+         ------------------------------------------------------- */
+      const jrTicket = document.getElementById("jr-ticket");
+      const ticketStamp = document.getElementById("ticket-stamp");
+      const pricingCta = document.getElementById("pricing-cta");
+
+      // Hovering CTA detaches the right perforated stub
+      pricingCta.addEventListener("mouseenter", () => {
+        jrTicket.classList.add("is-detaching");
+      });
+      pricingCta.addEventListener("mouseleave", () => {
+        jrTicket.classList.remove("is-detaching");
+      });
+
+      // Clicking ticket stamps the authentic Japanese seal
+      jrTicket.addEventListener("click", () => {
+        ticketStamp.classList.toggle("is-stamped");
+      });
+
+      /* -------------------------------------------------------
+         7. PRICING CHECKLIST (Staggered Scroll Fill + Interactive)
+         ------------------------------------------------------- */
+      const checklistRows = document.querySelectorAll(".checklist-row");
+      const checklistObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              checklistRows.forEach((row, i) => {
+                setTimeout(() => {
+                  row.querySelector(".editorial-checkbox").classList.add("is-checked");
+                }, i * 160);
+              });
+              checklistObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      checklistObserver.observe(document.getElementById("pricing-checklist"));
+
+      checklistRows.forEach((row) => {
+        row.addEventListener("click", () => {
+          row.querySelector(".editorial-checkbox").classList.toggle("is-checked");
+        });
+      });
+
+      // Extras Accordion
+      const extrasToggle = document.getElementById("extras-toggle");
+      const extrasContent = document.getElementById("extras-content");
+      const extrasIcon = document.getElementById("extras-icon");
+      extrasToggle.addEventListener("click", () => {
+        const open = extrasContent.classList.toggle("is-open");
+        extrasToggle.setAttribute("aria-expanded", String(open));
+        extrasIcon.style.transform = open ? "rotate(45deg)" : "rotate(0deg)";
+      });
+
+      /* -------------------------------------------------------
+         8. FLOATING BOTTOM DOCK ACTIVE SECTION TRACKING
+         ------------------------------------------------------- */
+      const dockLinks = document.querySelectorAll(".dock-link");
+      const sections = document.querySelectorAll("section[data-section]");
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.dataset.section;
+              dockLinks.forEach((link) => {
+                if (link.dataset.dock === id) {
+                  link.classList.add("bg-sakura", "text-ink", "font-semibold");
+                  link.classList.remove("text-ink/75");
+                } else {
+                  link.classList.remove("bg-sakura", "text-ink", "font-semibold");
+                  link.classList.add("text-ink/75");
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -45% 0px" }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      /* -------------------------------------------------------
+         9. FORM SUBMIT + REFINED SAKURA PETALS BURST
+         ------------------------------------------------------- */
+      const form = document.getElementById("booking-form");
+      const formSuccess = document.getElementById("form-success");
+      const formResetBtn = document.getElementById("form-reset-btn");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        form.classList.add("hidden");
+        formSuccess.classList.remove("hidden");
+        triggerSakuraPetals();
+      });
+
+      formResetBtn.addEventListener("click", () => {
+        form.reset();
+        formSuccess.classList.add("hidden");
+        form.classList.remove("hidden");
+      });
+
+      // Canvas Sakura Petals Animation (only runs for ~4.5s on submit)
+      function triggerSakuraPetals() {
+        const canvas = document.getElementById("sakura-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const petals = Array.from({ length: 24 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          size: 7 + Math.random() * 7,
+          speedY: 1.4 + Math.random() * 1.8,
+          speedX: -0.7 + Math.random() * 1.4,
+          angle: Math.random() * Math.PI * 2,
+          spin: -0.03 + Math.random() * 0.06,
+          opacity: 0.85,
+        }));
+
+        let startTime = performance.now();
+        function draw(now) {
+          const elapsed = now - startTime;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          let active = false;
+          petals.forEach((p) => {
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.y * 0.015) * 0.6;
+            p.angle += p.spin;
+            if (elapsed > 2800) {
+              p.opacity = Math.max(0, p.opacity - 0.015);
+            }
+            if (p.opacity > 0 && p.y < canvas.height + 30) {
+              active = true;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.angle);
+              ctx.globalAlpha = p.opacity;
+              ctx.fillStyle = "#F7C6D0";
+              ctx.strokeStyle = "rgba(17,17,17,0.25)";
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.bezierCurveTo(p.size, -p.size * 0.5, p.size * 0.8, p.size, 0, p.size);
+              ctx.bezierCurveTo(-p.size * 0.8, p.size, -p.size, -p.size * 0.5, 0, -p.size);
+              ctx.fill();
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          if (active && elapsed < 5000) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+    });
+  </script>
+</body>
+</html>

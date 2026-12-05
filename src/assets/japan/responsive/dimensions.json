@@ -1,0 +1,78 @@
+{
+  "photo-coast": [
+    640,
+    640
+  ],
+  "photo-group-jump": [
+    800,
+    1067
+  ],
+  "photo-group-kyoto": [
+    640,
+    640
+  ],
+  "photo-group-tokyo": [
+    1200,
+    900
+  ],
+  "photo-kyoto-yasaka": [
+    1200,
+    800
+  ],
+  "photo-moment-01": [
+    1000,
+    1250
+  ],
+  "photo-moment-02": [
+    900,
+    1125
+  ],
+  "photo-moment-03": [
+    1000,
+    1250
+  ],
+  "photo-moment-04": [
+    1000,
+    1250
+  ],
+  "photo-moment-05": [
+    900,
+    1125
+  ],
+  "photo-moment-06": [
+    1000,
+    1250
+  ],
+  "photo-moment-07": [
+    900,
+    1125
+  ],
+  "photo-moment-08": [
+    900,
+    1125
+  ],
+  "photo-omotenashi": [
+    810,
+    1080
+  ],
+  "photo-tokyo-akihabara": [
+    1200,
+    800
+  ],
+  "photo-tokyo-neon": [
+    1200,
+    800
+  ],
+  "photo-tokyo-shibuya": [
+    810,
+    1080
+  ],
+  "photo-tokyo-skyline": [
+    1200,
+    800
+  ],
+  "photo-tokyo-teamlab": [
+    1200,
+    800
+  ]
+}
