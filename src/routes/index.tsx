@@ -1,34 +1,17 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Dock } from "@/components/japan/Dock";
-import { Header } from "@/components/japan/Header";
-import { Hero } from "@/components/japan/Hero";
 import { FAQ } from "@/lib/faq";
 
 /*
- * Code splitting (as in pointcamp-winter): every section after the Hero is a lazy chunk.
- * They are still prerendered into the HTML (text for crawlers and AI search) and hydrate
- * when their chunk arrives.
+ * «/» renders one of two pages, chosen by SITE_STAGE in src/lib/trip.ts: the «coming soon»
+ * teaser or the whole landing. Both are lazy chunks, so the build ships only the JS of the
+ * page it shows first; either way the page is prerendered into the HTML.
  */
-const lazySection = <K extends string>(load: () => Promise<Record<K, () => ReactNode>>, name: K) =>
+const lazyPage = <K extends string>(load: () => Promise<Record<K, () => ReactNode>>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] })));
 
-const About = lazySection(() => import("@/components/japan/About"), "About");
-const WhyUs = lazySection(() => import("@/components/japan/WhyUs"), "WhyUs");
-const Reviews = lazySection(() => import("@/components/japan/Reviews"), "Reviews");
-const WhyJapan = lazySection(() => import("@/components/japan/WhyJapan"), "WhyJapan");
-const RouteSection = lazySection(() => import("@/components/japan/Route"), "Route");
-const Program = lazySection(() => import("@/components/japan/Program"), "Program");
-const Price = lazySection(() => import("@/components/japan/Price"), "Price");
-const Moments = lazySection(() => import("@/components/japan/Moments"), "Moments");
-const Faq = lazySection(() => import("@/components/japan/Faq"), "Faq");
-const FinalCTA = lazySection(() => import("@/components/japan/FinalCTA"), "FinalCTA");
-const Footer = lazySection(() => import("@/components/japan/Footer"), "Footer");
-
-/** One Suspense boundary per lazy section, so each hydrates independently. */
-function Deferred({ children }: { children: ReactNode }) {
-  return <Suspense fallback={null}>{children}</Suspense>;
-}
+const Teaser = lazyPage(() => import("@/components/japan/Teaser"), "Teaser");
+const FullPage = lazyPage(() => import("@/components/japan/FullPage"), "FullPage");
 
 import ogImagePath from "@/assets/japan/og-image.jpg";
 import { BUILD_DATE } from "@/lib/buildDate.generated";
@@ -42,8 +25,11 @@ import {
   PRICE_EUR,
   PRICE_EXTRAS,
   TRIP_DAYS,
-  SEARCH_INDEXABLE,
+  PAGE_INDEXABLE,
+  SITE_STAGE,
   START_ISO,
+  TEASER_PAGE_DESCRIPTION,
+  TEASER_PAGE_TITLE,
   TRIP_SUMMARY,
   TRIP_TITLE,
   ageRange,
@@ -51,6 +37,10 @@ import {
 } from "@/lib/trip";
 
 const SITE_URL = "https://japan.pointcamp.com.ua/";
+const IS_TEASER = SITE_STAGE === "teaser";
+/** Title and description of the page that is actually shown. */
+const META_TITLE = IS_TEASER ? TEASER_PAGE_TITLE : PAGE_TITLE;
+const META_DESCRIPTION = IS_TEASER ? TEASER_PAGE_DESCRIPTION : PAGE_DESCRIPTION;
 const ORG_ID = "https://pointcamp.com.ua/#organization";
 const PAGE_ID = `${SITE_URL}#webpage`;
 const EVENT_ID = `${SITE_URL}#event`;
@@ -84,7 +74,7 @@ function structuredData() {
   const age = ageRange(PARTICIPANT_AGE);
   const capacity = groupSize(MAX_GROUP_SIZE);
 
-  return {
+  const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -112,8 +102,8 @@ function structuredData() {
         "@type": "WebPage",
         "@id": PAGE_ID,
         url: SITE_URL,
-        name: PAGE_TITLE,
-        description: PAGE_DESCRIPTION,
+        name: META_TITLE,
+        description: META_DESCRIPTION,
         inLanguage: "uk",
         dateModified: BUILD_DATE,
         primaryImageOfPage: {
@@ -122,8 +112,7 @@ function structuredData() {
           width: OG_IMAGE.width,
           height: OG_IMAGE.height,
         },
-        about: { "@id": EVENT_ID },
-        hasPart: { "@id": FAQ_ID },
+        ...(IS_TEASER ? {} : { about: { "@id": EVENT_ID }, hasPart: { "@id": FAQ_ID } }),
         publisher: { "@id": ORG_ID },
       },
       {
@@ -190,31 +179,33 @@ function structuredData() {
       },
     ],
   };
+  // The teaser states no trip facts: only the brand and the page itself.
+  return IS_TEASER ? { ...graph, "@graph": graph["@graph"].slice(0, 2) } : graph;
 }
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: PAGE_TITLE },
-      { name: "description", content: PAGE_DESCRIPTION },
+      { title: META_TITLE },
+      { name: "description", content: META_DESCRIPTION },
       // Bing Webmaster Tools site verification: keep permanently (removing it unverifies the site).
       { name: "msvalidate.01", content: "BF4250F50D78E77F8D1A4C8F71BA2B54" },
-      // Until launch: LAUNCHED = false or placeholders left (NOINDEX_REASONS in trip.ts).
-      ...(SEARCH_INDEXABLE ? [] : [{ name: "robots", content: "noindex, follow" }]),
+      // PAGE_INDEXABLE in trip.ts: teaser → TEASER_INDEXABLE; full → LAUNCHED and no placeholders.
+      ...(PAGE_INDEXABLE ? [] : [{ name: "robots", content: "noindex, follow" }]),
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Point Camp" },
       { property: "og:locale", content: "uk_UA" },
       { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: PAGE_TITLE },
-      { property: "og:description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: META_TITLE },
+      { property: "og:description", content: META_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE.url },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: String(OG_IMAGE.width) },
       { property: "og:image:height", content: String(OG_IMAGE.height) },
       { property: "og:image:alt", content: OG_IMAGE.alt },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: PAGE_TITLE },
-      { name: "twitter:description", content: PAGE_DESCRIPTION },
+      { name: "twitter:title", content: META_TITLE },
+      { name: "twitter:description", content: META_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE.url },
       { name: "twitter:image:alt", content: OG_IMAGE.alt },
     ],
@@ -230,46 +221,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return (
-    <div className="relative min-h-screen overflow-x-clip text-ink">
-      <Header />
-      <main className="mx-auto max-w-7xl border-x border-gridline bg-paper/60">
-        <Hero />
-        <Deferred>
-          <About />
-        </Deferred>
-        <Deferred>
-          <WhyUs />
-        </Deferred>
-        <Deferred>
-          <Reviews />
-        </Deferred>
-        <Deferred>
-          <WhyJapan />
-        </Deferred>
-        <Deferred>
-          <RouteSection />
-        </Deferred>
-        <Deferred>
-          <Program />
-        </Deferred>
-        <Deferred>
-          <Price />
-        </Deferred>
-        <Deferred>
-          <Moments />
-        </Deferred>
-        <Deferred>
-          <Faq />
-        </Deferred>
-        <Deferred>
-          <FinalCTA />
-        </Deferred>
-      </main>
-      <Deferred>
-        <Footer />
-      </Deferred>
-      <Dock />
-    </div>
-  );
+  return <Suspense fallback={null}>{IS_TEASER ? <Teaser /> : <FullPage />}</Suspense>;
 }

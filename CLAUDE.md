@@ -3,10 +3,16 @@
 ## Repo facts
 - Landing: family trip to Japan (parents with children), one group, 1–10 April 2027, Tokyo → Kawaguchiko → Kyoto → Tokyo.
 - Built 05.12.2026 from a copy of `DimaKhatko/korea` (commit b5c9b2d) without history · Stack: TanStack Start (Lovable config) + React 19 + Tailwind v4 + Bun.
-- **Repository and domain are not decided yet** (question to Dima, 05.12.2026): either this build replaces the autumn site in `DimaKhatko/japan` on `japan.pointcamp.com.ua`, or it gets its own repo and subdomain. Until then the code assumes `japan`: `LANDING = "japan"`, `SITE_URL` `https://japan.pointcamp.com.ua/`, Firebase target `japan` → site `pointcamp-japan`. If a new subdomain is chosen, change: `SITE_URL` (`src/routes/index.tsx`, `scripts/write-seo.mjs`), `LANDING` (`src/lib/lead.ts`), `public/robots.txt`, `.firebaserc`, `firebase.json`, the `deploy` script.
+- Repo: `DimaKhatko/japan`, branch **`main`** (new history, first pushed 06.12.2026) · domain `japan.pointcamp.com.ua` · `LANDING = "japan"` · Firebase target `japan` → site `pointcamp-japan`.
+- **The autumn 2026 landing is kept** in the same repo: branch `dev` and tag `autumn-2026` (commit `46f3f2e`). Never delete or rewrite them. `main` and `dev` share no history: do not merge them. To put the autumn site back: in Dima's local folder `git checkout autumn-2026`, `bun install`, `rm -rf dist && bun run build`, `firebase deploy --only hosting:japan` (its form needs the local `.env` with the Telegram variables, which is not in git). To come back here: `git checkout main`, `bun install`, build, deploy.
 - Build output: `dist/client`. Firebase project `pointcamp-a1a24`.
 - Default branch: `main`. Lockfile: `bun.lock` only.
 - Config wrapper `@lovable.dev/vite-tanstack-config` 2.x with `nitro: false`; `bun run build` prerenders `/` with its full content to `dist/client/index.html`.
+
+## Site stage (what «/» shows)
+- `SITE_STAGE` in `src/lib/trip.ts`: **`"teaser"` now** — the «coming soon» page `src/components/japan/Teaser.tsx` (06.12.2026, Dima's task): announces the new family spring programme (квітень 2027, сезон сакури, Токіо та Кіото), two subscribe buttons to the Telegram channel `t.me/pointcamp` and Instagram `instagram.com/point_camp` in the first screen and again at the end, three «Що вже відомо» cards, footer without «Розділи». No prices, no dates beyond the month, no form, no pop-up (decided: a pop-up would cover the announcement on phones and in the Instagram in-app browser). Meta: `TEASER_PAGE_TITLE` / `TEASER_PAGE_DESCRIPTION`; JSON-LD is Organization + WebPage only; indexable (`TEASER_INDEXABLE = true`, because it replaces a page that is already in search) and listed in `sitemap.xml`.
+- `"full"` — the whole landing `src/components/japan/FullPage.tsx` (all sections below). Switch only when the trip facts are real and Dima said «ок», then rebuild; indexing then follows `LAUNCHED` and the placeholders (`SEARCH_INDEXABLE`).
+- `src/routes/index.tsx` loads the page of the current stage as a lazy chunk, so the teaser build does not ship the full landing's JS. `PAGE_INDEXABLE` is what the built page sends to search engines.
 
 ## Design source
 - `_reference/japan-spring-design/` is the approved design system «Neo-Tokyo Editorial» (05.12.2026). Read `HANDOFF.md` first: foundations, the 19 signature details, what was changed against the drafts and why. `tokens.json` has the values; `drafts/` holds Dima's two HTML drafts (visual source only: their copy, photos, prices and route are outdated).
@@ -22,7 +28,7 @@
 - `src/lib/faq.ts`: 8 provisional questions; every amount is a `trip.ts` constant.
 - The page is `noindex, follow` and absent from `sitemap.xml` while `LAUNCHED` is false or any `[…]` placeholder remains (`NOINDEX_REASONS`; printed on every build).
 
-## Page structure (`src/routes/index.tsx`, components in `src/components/japan/`)
+## Page structure of the full landing (`src/components/japan/FullPage.tsx`)
 Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` · WhyJapan `#why-japan` + `#omotenashi` · Route `#route` · Program `#program` · Price `#price` · Moments `#moments` · Faq `#faq` · FinalCTA `#contact` (form `#form`) · Footer · Dock.
 - Header is sticky at every width (64 px bar + 2 px sakura reading progress; `--header-h: 66px`, `scroll-padding-top` = header + 10 px). Mono nav from xl, CTA from md, burger + lazy `MobileMenu` (Radix Dialog) below xl. Below md the CTA lives in the hero and in the dock.
 - Every section after the Hero is a `React.lazy` chunk in its own Suspense boundary, still prerendered into the HTML.
@@ -55,7 +61,8 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 
 ## Pending
 - **Design review, block by block** (agreed with Dima 05.12.2026): walk the page in order and settle the remarks in `_reference/japan-spring-design/HANDOFF.md` §6 (small mono text, page length on phones, cold tone and English labels, desktop-only effects, sakura implication, family photos). Change nothing from that list without going through the block with Dima.
-- **Decide repo and domain** (see Repo facts), then push. If it goes into `DimaKhatko/japan`: that repo's default branch is still `dev`, its form sends leads through a Telegram token in the client and the live site shows the sold-out autumn 2026 trip; replacing it is a deletion of the old page and needs Dima's «ок».
+- **Deploy the teaser** to `japan.pointcamp.com.ua` after Dima's «ок» (it replaces the sold-out autumn page). Not checked yet in the real Instagram in-app browser.
+- GitHub default branch of the repo is still `dev`: Dima can switch it to `main` in the repository settings.
 - **Content from Dima / Trips**: price and advance, age range, group size, meals, final route and day programme, escort composition, departure and return dates from Ukraine, confirmation of the «paid separately» amounts for April 2027.
 - **Photos**: Kawaguchiko / Fuji, shinkansen day, Arashiyama or tea ceremony; licences of the stock-looking photos (`PHOTO-CREDITS.md`); final `og-image.jpg` from the finished hero.
 - **Copy pass** with Content by `pointcamp-voice`; confirm Japanese place-name spelling; check the source of «7/10 мандрівників відвідують Японію вдруге».

@@ -1,8 +1,9 @@
 // Runs before every `build` (see package.json), with --experimental-strip-types so it can
 // import src/lib/trip.ts directly (the same rule the page uses).
 // - Writes public/sitemap.xml: the page with today's <lastmod> (Europe/Kyiv), or an empty
-//   urlset while the page is noindex (LAUNCHED = false or placeholders left; a sitemap must
-//   not list a noindex page).
+//   urlset while the page is noindex (PAGE_INDEXABLE in trip.ts: the teaser stage follows
+//   TEASER_INDEXABLE, the full stage needs LAUNCHED = true and no placeholders; a sitemap
+//   must not list a noindex page).
 // - Prints a loud warning while noindex is on.
 // - Writes src/lib/buildDate.generated.ts (BUILD_DATE, Kyiv calendar day; gitignored): the
 //   JSON-LD WebPage dateModified and Offer validFrom read it, so the prerendered HTML and
@@ -12,7 +13,8 @@
 import { writeFileSync } from "node:fs";
 import {
   NOINDEX_REASONS,
-  SEARCH_INDEXABLE,
+  PAGE_INDEXABLE,
+  SITE_STAGE,
   TG_CONFIRM_READY,
   TG_CONFIRM_URL,
 } from "../src/lib/trip.ts";
@@ -48,7 +50,7 @@ writeFileSync(
     `// Calendar date of the build in Europe/Kyiv (JSON-LD dateModified, Offer validFrom).\n` +
     `export const BUILD_DATE = "${today}";\n`,
 );
-const urls = SEARCH_INDEXABLE
+const urls = PAGE_INDEXABLE
   ? `  <url>\n    <loc>${SITE_URL}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`
   : `  <!-- Empty while the page is noindex (see NOINDEX_REASONS in src/lib/trip.ts). -->\n`;
 
@@ -57,8 +59,13 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`,
 );
 
-if (SEARCH_INDEXABLE) {
+console.log(`seo: SITE_STAGE = "${SITE_STAGE}"`);
+if (PAGE_INDEXABLE) {
   console.log(`seo: indexable, sitemap.xml lists ${SITE_URL} (lastmod ${today})`);
+} else if (SITE_STAGE === "teaser") {
+  console.warn(
+    `!! NOINDEX: the teaser is built with noindex (TEASER_INDEXABLE = false in src/lib/trip.ts).`,
+  );
 } else {
   const line = "!".repeat(72);
   console.warn(
@@ -72,7 +79,7 @@ if (SEARCH_INDEXABLE) {
 }
 
 // The Telegram confirmation button is hidden until this landing's SendPulse flow link is set.
-if (!TG_CONFIRM_READY) {
+if (SITE_STAGE === "full" && !TG_CONFIRM_READY) {
   console.warn(
     `!! TELEGRAM: the success screen has no «Підтвердити в Telegram» button yet.\n` +
       `!!   TG_CONFIRM_URL in src/lib/trip.ts is a placeholder: ${TG_CONFIRM_URL}\n` +

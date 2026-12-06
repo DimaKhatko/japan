@@ -4,6 +4,26 @@
  * Bracketed placeholders stay visible on the page until Dima sends the real value.
  */
 
+/**
+ * What the site shows at «/»:
+ * - "teaser": the short «coming soon» page (Teaser.tsx) — announcement of the new family
+ *   programme with links to the Telegram channel and Instagram. No prices, no form.
+ * - "full": the whole landing (FullPage.tsx).
+ * Switch to "full" only when the facts below are real and Dima said «ок»; then rebuild.
+ */
+export const SITE_STAGE: "teaser" | "full" = "teaser";
+
+/** Teaser copy reused by the page, meta tags and JSON-LD. */
+export const TEASER_SEASON = "квітень 2027";
+export const TEASER_PAGE_TITLE = "Сімейна подорож до Японії навесні 2027 — скоро | PointCamp";
+export const TEASER_PAGE_DESCRIPTION =
+  "Нова програма PointCamp: подорож до Японії для батьків із дітьми, квітень 2027. Програму й вартість опублікуємо на цій сторінці — анонс у Telegram та Instagram.";
+/**
+ * The teaser replaces a page that is already in search (the autumn 2026 landing on the
+ * same address), so it stays indexable. Set to false to send «noindex, follow» instead.
+ */
+export const TEASER_INDEXABLE = true;
+
 /** Trip dates in Japan as shown on the page (Hero, About, Price, dock). */
 export const TRIP_DATES = "1–10 квітня 2027";
 /** Short form for tight places (mobile dock). */
@@ -125,6 +145,9 @@ export const NOINDEX_REASONS: string[] = [
 ];
 
 export const SEARCH_INDEXABLE = NOINDEX_REASONS.length === 0;
+
+/** What the built page actually sends to search engines, for the current SITE_STAGE. */
+export const PAGE_INDEXABLE = SITE_STAGE === "teaser" ? TEASER_INDEXABLE : SEARCH_INDEXABLE;
 
 /* ---------- Telegram confirmation (success screen of the lead form) */
 

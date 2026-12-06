@@ -1,11 +1,14 @@
-import { TRIP_DATES } from "@/lib/trip";
+import { SITE_STAGE, TRIP_DATES } from "@/lib/trip";
 import { Logo } from "./Logo";
 
 /* ---------- Copy and data (edit here) */
 
 const COPY = {
   motto: "Подорож, яку згадуватимуть усією родиною.",
-  description: `Сімейна подорож до Японії: Токіо, Кавагутіко, Кіото. ${TRIP_DATES}.`,
+  description:
+    SITE_STAGE === "teaser"
+      ? "Сімейна подорож до Японії навесні 2027. Програма зʼявиться на цій сторінці."
+      : `Сімейна подорож до Японії: Токіо, Кавагутіко, Кіото. ${TRIP_DATES}.`,
   copyright: "© 2026 PointCamp. Усі права захищені.",
   privacy: {
     href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
@@ -67,14 +70,18 @@ function LinkList({ items }: { items: { href: string; text: string }[] }) {
 
 /**
  * Footer on ink: brand column, sections, contacts, socials as bordered mono chips, other
- * programmes and the personal-data link. Extra bottom padding below md leaves room for the
- * floating dock.
+ * programmes and the personal-data link. On the full page, extra bottom padding below md
+ * leaves room for the floating dock; on the teaser there is no «Розділи» column.
  */
 export function Footer() {
   return (
-    <footer className="ed-cv bg-ink pb-24 text-paper [--cv-h:1100px] md:pb-12 md:[--cv-h:620px] lg:[--cv-h:520px]">
+    <footer
+      className={`ed-cv bg-ink text-paper [--cv-h:1100px] md:pb-12 md:[--cv-h:620px] lg:[--cv-h:520px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
+    >
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr] lg:gap-12">
+        <div
+          className={`grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12 ${SITE_STAGE === "full" ? "lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr]" : "lg:grid-cols-[1.4fr_1.1fr_1.1fr]"}`}
+        >
           <div>
             <Logo label="PointCamp" className="h-7 text-paper" />
             <p className="mt-5 mb-0 text-base font-semibold">
@@ -88,10 +95,13 @@ export function Footer() {
             </p>
           </div>
 
-          <div>
-            <h3 className={HEADING}>Розділи</h3>
-            <LinkList items={SECTIONS} />
-          </div>
+          {/* The teaser has no sections to link to. */}
+          {SITE_STAGE === "full" && (
+            <div>
+              <h3 className={HEADING}>Розділи</h3>
+              <LinkList items={SECTIONS} />
+            </div>
+          )}
 
           <div>
             <h3 className={HEADING}>Контакти</h3>

@@ -63,6 +63,8 @@ The idea in one line: a printed travel magazine about Tokyo. Warm paper, hairlin
 
 Header (sticky, mono nav from xl, CTA from md, burger below xl) · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` · WhyJapan `#why-japan` + Omotenashi `#omotenashi` · Route `#route` · Program `#program` · Price `#price` · Moments `#moments` · Faq `#faq` · FinalCTA `#contact` (form `#form`) · Footer · Dock.
 
+**Teaser («coming soon») page**, 06.12.2026: the same system on one short page — sticky bar with the logo and a «Telegram-канал» pill, hero with the status pill «Скоро · нова програма», the display h1, a mono fact line, lead and two subscribe pills (Telegram ink, Instagram ghost), the framed Kyoto photo with the red round «СКОРО» seal (the only red element) and the coordinate pill, three kanji cards «Що вже відомо» (春 家 旅), a closing bordered band with the same two buttons and the phone, the ink footer. No pop-up.
+
 ## 5. Open design points
 
 - Photos for Kawaguchiko / Fuji, the shinkansen day and Arashiyama (three «[ФОТО]» slots + hero scene 02).
