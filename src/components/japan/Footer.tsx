@@ -83,7 +83,7 @@ export function Footer() {
           className={`grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12 ${SITE_STAGE === "full" ? "lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr]" : "lg:grid-cols-[1.4fr_1.1fr_1.1fr]"}`}
         >
           <div>
-            <Logo label="PointCamp" className="h-7 text-paper" />
+            <Logo label="PointCamp" className="text-paper [--logo-h:28px]" />
             <p className="mt-5 mb-0 text-base font-semibold">
               <span lang="ja" className="font-jp">
                 心に残る旅

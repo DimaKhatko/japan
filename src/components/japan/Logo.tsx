@@ -19,18 +19,30 @@ const markup = rawLogo
   .replace(/#452B70/gi, "currentColor");
 
 type LogoProps = {
-  /** Height (and any colour) classes, e.g. "h-6 text-ink". Width follows the aspect ratio. */
+  /**
+   * Colour and size classes. The size is the `--logo-h` variable (default 24px), e.g.
+   * "text-ink [--logo-h:22px] sm:[--logo-h:24px]".
+   */
   className?: string;
   /** Accessible name; omit when the surrounding link already has one. */
   label?: string;
 };
 
+/**
+ * Both dimensions are explicit (height = --logo-h, width = height × aspect). Do not size
+ * it with a height class + `aspect-ratio`: as a flex item in iOS Safari / Chrome the box
+ * then takes the inline SVG's 300 px fallback as its minimum width (the wordmark still
+ * draws at the right size, but the box pushes its neighbours off the screen).
+ */
 export function Logo({ className = "", label }: LogoProps) {
   return (
     <span
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
-      className={`block ${className}`}
-      style={{ aspectRatio: ASPECT }}
+      className={`block flex-none ${className}`}
+      style={{
+        height: "var(--logo-h, 24px)",
+        width: `calc(var(--logo-h, 24px) * ${ASPECT.toFixed(4)})`,
+      }}
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );

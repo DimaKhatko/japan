@@ -88,7 +88,7 @@ export function Header() {
           aria-label="PointCamp — на початок сторінки"
           className="flex shrink-0 items-center gap-2.5 no-underline"
         >
-          <Logo className="h-[22px] text-ink sm:h-6" />
+          <Logo className="text-ink [--logo-h:22px] sm:[--logo-h:24px]" />
           <span aria-hidden="true" className="hidden h-4 w-px bg-ink/25 sm:block" />
           <span className="hidden font-mono text-[10px] tracking-[0.16em] text-muted uppercase sm:block">
             Japan · Spring 2027
@@ -112,7 +112,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            className="ed-btn hidden min-h-10 px-5 py-2 text-xs md:inline-flex"
+            className="ed-btn hidden min-h-10 flex-none px-5 py-2 text-xs whitespace-nowrap md:inline-flex"
             data-magnetic=""
             href="#form"
           >
