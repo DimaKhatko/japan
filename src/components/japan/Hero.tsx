@@ -98,9 +98,11 @@ export function Hero() {
           </p>
 
           <h1 className="mt-6 mb-0 text-[clamp(2.25rem,11.5vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.025em] uppercase sm:text-6xl xl:text-[72px]">
+            {/* The trailing space keeps the words apart for crawlers and copy-paste: the lines are
+                    block spans, so without it the heading text reads as one word. */}
             {TRIP_TITLE_LINES.slice(0, -1).map((line) => (
               <span key={line} className="block">
-                {line}
+                {line}{" "}
               </span>
             ))}
             <span className="block">
