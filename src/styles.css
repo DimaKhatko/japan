@@ -77,16 +77,12 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    /* Anchor jumps land below the sticky header. */
+    /* Anchor jumps land below the sticky header. Smooth scrolling is done by
+       src/lib/smooth-anchors.ts, never by a global scroll-behavior (it broke the
+       Instagram in-app browser on winter). */
     scroll-padding-top: calc(var(--header-h) + 10px);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
 
   body {
     margin: 0;
