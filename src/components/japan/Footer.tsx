@@ -1,5 +1,6 @@
 import { SITE_STAGE, TRIP_DATES } from "@/lib/trip";
 import { Logo } from "./Logo";
+import { Subscribe } from "./Subscribe";
 
 /* ---------- Copy and data (edit here) */
 
@@ -76,7 +77,7 @@ function LinkList({ items }: { items: { href: string; text: string }[] }) {
 export function Footer() {
   return (
     <footer
-      className={`ed-cv bg-ink text-paper [--cv-h:1100px] md:pb-12 md:[--cv-h:620px] lg:[--cv-h:520px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
+      className={`ed-cv bg-ink text-paper [--cv-h:1250px] md:pb-12 md:[--cv-h:1000px] lg:[--cv-h:680px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
     >
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
         <div
@@ -128,6 +129,8 @@ export function Footer() {
             <LinkList items={OTHER_PROGRAMS} />
           </div>
         </div>
+
+        <Subscribe placement="footer" />
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-paper/15 pt-6 font-mono text-[11px] text-paper/55 sm:flex-row sm:items-center">
           <span>{COPY.copyright}</span>

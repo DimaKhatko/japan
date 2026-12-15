@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { TEASER_SEASON, TRIP_TITLE_LINES, TRIP_TITLE_MARK } from "@/lib/trip";
 import { Logo } from "./Logo";
 import { Eyebrow, H2, Marginalia, Photo, Reg } from "./ui";
+import { Subscribe } from "./Subscribe";
 
 const Footer = lazy(() => import("./Footer").then((m) => ({ default: m.Footer })));
 
@@ -124,6 +125,7 @@ export function Teaser() {
                   Підписатися в Instagram
                 </a>
               </div>
+              <Subscribe placement="hero" />
             </div>
 
             <div className="lg:col-span-5">
