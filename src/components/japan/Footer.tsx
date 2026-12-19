@@ -1,5 +1,5 @@
 import { Phone, Send, MessageCircle, MessageSquare, Mail, Instagram, Facebook } from "lucide-react";
-import logoJapan from "@/assets/logo-japan.png";
+import logoJapan from "@/assets/logo-japan.svg";
 
 const navLinks = [
   { href: "#about", label: "Про подорож" },
@@ -42,7 +42,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-3 lg:gap-12">
           {/* Brand */}
           <div>
-            <img src={logoJapan} alt="Point Camp Japan" className="h-10 w-auto" />
+            <img src={logoJapan} width={351} height={246} alt="Point Camp Japan" className="h-10 w-auto" />
             <p className="mt-5 font-display text-lg font-bold text-white">
               心に残る旅 · Подорож, яку згадуватимуть усе життя.
             </p>

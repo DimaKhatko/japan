@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import logoJapan from "@/assets/logo-japan.png";
-import logoJapanDark from "@/assets/logo-japan-dark.png";
+import logoJapan from "@/assets/logo-japan.svg";
+import logoJapanDark from "@/assets/logo-japan-dark.svg";
 
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: "#about", label: "Про подорож" },
@@ -47,6 +47,8 @@ export function Header() {
           <span className="relative inline-block h-8 md:h-10 group-hover:scale-105 transition-transform">
             <img
               src={logoJapan}
+              width={351}
+              height={246}
               alt="Point Camp Japan"
               className={`h-8 md:h-10 w-auto transition-opacity duration-300 ${
                 scrolled ? "opacity-0" : "opacity-100"
@@ -54,6 +56,8 @@ export function Header() {
             />
             <img
               src={logoJapanDark}
+              width={351}
+              height={246}
               alt=""
               aria-hidden
               className={`absolute left-0 top-0 h-8 md:h-10 w-auto transition-opacity duration-300 ${
