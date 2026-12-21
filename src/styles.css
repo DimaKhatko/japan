@@ -516,6 +516,7 @@
     text-transform: uppercase;
   }
   .ed-field > input,
+  .ed-field > .sb-open,
   .ed-field > textarea {
     width: 100%;
     min-height: 44px;
@@ -533,12 +534,24 @@
   .ed-field > textarea::placeholder {
     color: rgba(17, 17, 17, 0.4);
   }
+  .ed-field > .sb-open {
+    text-align: left;
+    cursor: text;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ed-field > .sb-open.is-empty {
+    color: rgba(17, 17, 17, 0.4);
+  }
   .ed-field > input:focus,
+  .ed-field > .sb-open:focus-visible,
   .ed-field > textarea:focus {
     outline: none;
     background: color-mix(in srgb, var(--sakura) 20%, var(--paper));
     box-shadow: 0 0 0 1px var(--ink);
   }
+  .ed-field--error > .sb-open,
   .ed-field--error > input {
     border-color: var(--jpred);
   }
