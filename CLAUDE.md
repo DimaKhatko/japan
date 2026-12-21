@@ -1,5 +1,10 @@
 # CLAUDE.md — PointCamp Japan spring 2027 landing
 
+## No address since 21.12.2026 — read first
+- Dima gave `japan.pointcamp.com.ua` (Firebase site `pointcamp-japan`) to the summer teen landing, repo `DimaKhatko/japan-summer`. This family trip has no public page for now: recruiting is undecided.
+- The deploy target here is now `japan-family` → site `pointcamp-japan-family`, which does **not exist** on purpose: a deploy from this branch fails instead of overwriting the summer landing. Never point it back to `pointcamp-japan`, and never deploy the branches `autumn-2026` or `dev` (their config still says `pointcamp-japan`); the restore steps below are out of date for the same reason.
+- To bring the family trip back: Dima picks an address → create the site, connect the domain, then change `SITE_URL` (`src/routes/index.tsx`, `scripts/write-seo.mjs`) and the Sitemap line in `public/robots.txt`, which still say `japan.pointcamp.com.ua`.
+
 ## Repo facts
 - Landing: family trip to Japan (parents with children), one group, 1–10 April 2027, Tokyo → Kawaguchiko → Kyoto → Tokyo.
 - Built 05.12.2026 from a copy of `DimaKhatko/korea` (commit b5c9b2d) without history · Stack: TanStack Start (Lovable config) + React 19 + Tailwind v4 + Bun.
