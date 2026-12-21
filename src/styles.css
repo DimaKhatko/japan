@@ -541,6 +541,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* The browser's own width of the e-mail input, so the row does not jump when it opens. */
+  @media (min-width: 640px) {
+    .ed-field > .sb-open {
+      min-width: 246px;
+    }
+  }
   .ed-field > .sb-open.is-empty {
     color: rgba(17, 17, 17, 0.4);
   }
