@@ -14,34 +14,47 @@ import { Arrow, Marginalia, Photo, Reg, prefersReducedMotion } from "./ui";
 
 const STATUS = "Весна 2027 · набір триває";
 
-/** Scenes of the framed photo: button label, photo (null = «[ФОТО]»), alt, coordinate pill. */
+/**
+ * Scenes of the framed photo, in the order of the trip: button label, photo (null = «[ФОТО]»),
+ * a wide photo for phones where the main one is too tall, alt, coordinate pill. Bright shots of
+ * places that are in the programme (Dima, 26.12.2026).
+ */
 const SCENES: {
   label: string;
   photo: string | null;
+  phone?: string;
   alt: string;
   coords: string;
   position?: string;
 }[] = [
   {
-    label: "Кіото",
-    photo: "photo-kyoto-pagoda",
-    alt: "Пагода Ясака в Кіото ввечері",
-    coords: "34.9985° N · KYOTO",
-    position: "object-[50%_38%] lg:object-center",
+    label: "Токіо",
+    photo: "photo-loc-asakusa-tall",
+    phone: "photo-loc-asakusa",
+    alt: "Храм Сенсо-дзі в Асакусі, Токіо",
+    coords: "35.7148° N · TOKYO",
+    position: "object-[50%_70%]",
   },
   {
-    label: "Токіо",
-    photo: "photo-group-jump",
-    alt: "Група PointCamp стрибає на площі в Токіо на тлі хмарочосів",
-    coords: "35.6852° N · TOKYO",
-    position: "object-[50%_62%] lg:object-center",
+    label: "Осака",
+    photo: "photo-loc-osaka",
+    alt: "Хмарочоси Осаки, вигляд з району Умеда",
+    coords: "34.7055° N · OSAKA",
+    position: "object-[35%_60%]",
   },
   {
     label: "Нара",
-    photo: "photo-nara-deer-tall",
-    alt: "Олень у парку Нари серед учасників поїздки",
+    photo: "photo-loc-nara-deer",
+    alt: "Олень перед брамою храму в Нарі",
     coords: "34.6851° N · NARA",
-    position: "object-[50%_78%] lg:object-center",
+    position: "object-[50%_62%] lg:object-[50%_100%]",
+  },
+  {
+    label: "Кіото",
+    photo: "photo-loc-daigoji",
+    alt: "Павільйон і червоний місток над ставком у храмі Дайго-дзі",
+    coords: "34.9511° N · KYOTO",
+    position: "object-[50%_25%]",
   },
 ];
 
@@ -51,9 +64,9 @@ const SCRAMBLE_POOL = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  * Hero (#top): status pill, display h1 with the sakura highlighter, the ticket line (dates,
  * price, request button), lead and trust line. On phones the photo comes right after the h1 and
  * the ticket line after it, so the first screen holds the picture, the dates and the price (as
- * on the summer Japan landing). From lg: text on the left, the framed 4:5 photo on the right, a three-scene switcher and a coordinate pill whose
+ * on the summer Japan landing). From lg: text on the left, the framed 4:5 photo on the right, a four-scene switcher and a coordinate pill whose
  * text scrambles into place on every switch. A tap on the photo itself shows the next scene
- * (counter «1/3» in the corner), so the trick works on phones too.
+ * (tag «1/4 · Осака →» in the corner), so the trick works on phones too.
  */
 export function Hero() {
   const [scene, setScene] = useState(0);
@@ -135,6 +148,8 @@ export function Hero() {
               <Photo
                 key={current.label}
                 name={current.photo}
+                tall={current.phone}
+                phoneSizes="calc(100vw - 62px)"
                 alt={current.alt}
                 sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
                 className="aspect-[16/11] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
@@ -145,7 +160,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="absolute top-3 right-3 border border-ink bg-paper/95 px-2.5 py-1 font-mono text-[11px] tracking-widest"
               >
-                {scene + 1}/{SCENES.length} →
+                {scene + 1}/{SCENES.length} · {SCENES[(scene + 1) % SCENES.length].label} →
               </span>
               <span className="absolute bottom-3 left-3 m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper/95 px-3.5 py-1.5">
                 <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-jpred" />
@@ -161,7 +176,7 @@ export function Hero() {
             <div
               role="group"
               aria-label="Фото з маршруту"
-              className="mt-3 hidden grid-cols-3 gap-2 font-mono text-[11px] tracking-wider uppercase sm:grid"
+              className="mt-3 hidden grid-cols-4 gap-2 font-mono text-[11px] tracking-wider uppercase sm:grid"
             >
               {SCENES.map((item, i) => (
                 <button
@@ -169,7 +184,7 @@ export function Hero() {
                   type="button"
                   aria-pressed={i === scene}
                   onClick={() => setScene(i)}
-                  className={`min-h-11 cursor-pointer border border-ink px-2 py-2 uppercase transition-colors ${
+                  className={`min-h-11 cursor-pointer border border-ink px-1 py-2 uppercase transition-colors ${
                     i === scene ? "bg-sakura font-semibold" : "bg-paper hover:bg-sakura/40"
                   }`}
                 >

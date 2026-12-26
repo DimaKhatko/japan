@@ -70,8 +70,10 @@ export function Mark({ children, className = "" }: { children: ReactNode; classN
 type PhotoProps = {
   /** Base name of a photo in src/assets/japan (e.g. "photo-kyoto-yasaka"), or null for the placeholder. */
   name: string | null;
-  /** Vertical crop of the same scene for phones (below md). */
+  /** Another crop for phones (below md): vertical in the photo strips, wide in the hero. */
   tall?: string;
+  /** `sizes` of the phone crop. */
+  phoneSizes?: string;
   /** Large kanji on the sakura gradient where there is no photo of the place yet. */
   kanji?: string;
   alt: string;
@@ -92,6 +94,7 @@ type PhotoProps = {
 export function Photo({
   name,
   tall,
+  phoneSizes = "270px",
   kanji,
   alt,
   sizes,
@@ -138,7 +141,7 @@ export function Photo({
           <source
             media="(max-width: 767px)"
             srcSet={phone.srcSet}
-            sizes="270px"
+            sizes={phoneSizes}
             width={phone.width}
             height={phone.height}
           />
