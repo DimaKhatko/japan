@@ -74,3 +74,5 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-otagi-tall | YvLgETa8kz4 | Deepavali Gaind | Kyoto; recognised as Otagi Nenbutsu-ji |
 | photo-loc-tea | tJ6GNCJ1gyM | Motoki Tonn | not a place: a bowl of matcha |
 | photo-loc-tea-tall | VhPtiipk0tE | adrien lopes | not a place: whisking matcha |
+| photo-loc-ginza | zvewwET4K_U | kiki (@yungchi1104) | Ginza, Tokyo |
+| photo-loc-ginza-tall | s5ygId1gxoQ | tatsuki shibuya | Ginza, Tokyo |

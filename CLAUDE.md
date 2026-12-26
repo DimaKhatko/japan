@@ -41,6 +41,7 @@ Header · Hero `#top` · Ticker · Highlights `#highlights` · About `#about` ·
 - **Second pass through the summer Japan landing** (26.12.2026, Dima's task): its worked-out mechanics in this style. Rule from there: each fact once, each block one job (no fact cards that repeat the hero).
   - Hero: phones show h1, photo, dates, price and the request button in the first screen; `Ticker` below names only programme items that the lead does not.
   - Hero scenes (Dima, 26.12.2026: add Osaka, brighter photos): Токіо (Senso-ji), Осака (Umeda skyline), Нара (deer), Кіото (Daigo-ji), all stock photos of places that are in the programme. The former scenes (`photo-group-jump`, pagoda at night) are off the hero.
+  - Dima, 26.12.2026: «we are an urban programme». The hero shows big-city Japan first: Tokyo = Ginza high-rises (`photo-loc-ginza` on phones, `photo-loc-ginza-tall` from md; wire them when the files are in the repo), Osaka = the Umeda skyline (approved). Ginza is not in the day-by-day programme: do not caption it as a visit until Dima adds it.
   - Highlights «Що чекає»: photo grid from md, a swipe strip of tall crops (`tall` prop of `Photo`) on phones. It took over the former «Моменти» filmstrip.
   - About = positioning + comfort facts (merged with the former WhyJapan). WhyUs = Dima and the guide.
   - Reviews: set, order and trip dates of the summer landing, rating chips open the source, video review «Ліза» (`VideoReview.tsx`, mp4 loads on the first tap, `video_play` / `review_liza`), the first request button after the hero.

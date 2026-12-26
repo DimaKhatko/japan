@@ -14,6 +14,8 @@ const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/a
 const PHOTOS = [
   ["photo-loc-asakusa", "photo-1763774978899-74480eee6ff9", 1600],
   ["photo-loc-asakusa-tall", "photo-1762996737524-886359f1dabb", 1200],
+  ["photo-loc-ginza", "photo-1706596416486-8d400cc14a8a", 1600],
+  ["photo-loc-ginza-tall", "photo-1696323753995-14f8faa8a7b4", 1200],
   ["photo-loc-disneyland", "photo-1565839751802-33cd9264527c", 1600],
   ["photo-loc-disneyland-tall", "photo-1694733761493-cb5943470a15", 1200],
   ["photo-loc-kawaguchiko", "photo-1618278942403-e973260cc425", 1600],
