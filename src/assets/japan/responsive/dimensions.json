@@ -47,6 +47,82 @@
     1200,
     800
   ],
+  "photo-loc-asakusa": [
+    1200,
+    800
+  ],
+  "photo-loc-asakusa-tall": [
+    1100,
+    1955
+  ],
+  "photo-loc-daigoji": [
+    700,
+    1048
+  ],
+  "photo-loc-disneyland": [
+    1200,
+    900
+  ],
+  "photo-loc-disneyland-tall": [
+    1000,
+    1333
+  ],
+  "photo-loc-ginkakuji": [
+    1200,
+    800
+  ],
+  "photo-loc-kawaguchiko": [
+    1200,
+    900
+  ],
+  "photo-loc-kawaguchiko-tall": [
+    1000,
+    1328
+  ],
+  "photo-loc-meiji": [
+    1200,
+    824
+  ],
+  "photo-loc-nara-deer": [
+    1200,
+    1797
+  ],
+  "photo-loc-osaka": [
+    1200,
+    900
+  ],
+  "photo-loc-oshino": [
+    1200,
+    800
+  ],
+  "photo-loc-otagi": [
+    1200,
+    800
+  ],
+  "photo-loc-otagi-tall": [
+    900,
+    1350
+  ],
+  "photo-loc-shibuya": [
+    1200,
+    798
+  ],
+  "photo-loc-shibuya-sky": [
+    1200,
+    800
+  ],
+  "photo-loc-tea": [
+    1200,
+    896
+  ],
+  "photo-loc-tea-tall": [
+    1200,
+    1800
+  ],
+  "photo-loc-todaiji": [
+    1200,
+    800
+  ],
   "photo-luggage": [
     1200,
     750

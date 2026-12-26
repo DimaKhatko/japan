@@ -1,4 +1,3 @@
-import { hasPhoto, placePhoto } from "@/lib/responsive";
 import { Eyebrow, H2, LEAD, Mark, Photo, Section } from "./ui";
 
 /* ---------- Copy and data (edit here): only what is in the programme */
@@ -14,10 +13,6 @@ type Tile = {
   area: string;
 };
 
-/** Until the stock photos are in the repo the grid keeps its former eleven tiles. */
-const PLACES = hasPhoto("photo-loc-kawaguchiko");
-const place = (tile: Omit<Tile, "area">): Tile[] => (PLACES ? [{ ...tile, area: "" }] : []);
-
 const TILES: Tile[] = [
   {
     caption: "Перехрестя Сібуя",
@@ -27,22 +22,18 @@ const TILES: Tile[] = [
   },
   {
     caption: "Tokyo Disneyland",
-    ...placePhoto(
-      {
-        photo: "photo-loc-disneyland",
-        tall: "photo-loc-disneyland-tall",
-        alt: "Замок Tokyo Disneyland",
-      },
-      { kanji: "夢", alt: "Tokyo Disneyland" },
-    ),
+    photo: "photo-loc-disneyland",
+    tall: "photo-loc-disneyland-tall",
+    alt: "Замок Tokyo Disneyland",
     area: "",
   },
-  ...place({
+  {
     caption: "Асакуса, старий Токіо",
     photo: "photo-loc-asakusa",
     tall: "photo-loc-asakusa-tall",
     alt: "Храм Сенсо-дзі в Асакусі",
-  }),
+    area: "",
+  },
   {
     caption: "teamLab Planets",
     photo: "photo-teamlab-lamps",
@@ -73,22 +64,18 @@ const TILES: Tile[] = [
   },
   {
     caption: "Чайна церемонія",
-    ...placePhoto(
-      {
-        photo: "photo-loc-tea",
-        tall: "photo-loc-tea-tall",
-        alt: "Чаша зеленого чаю матча",
-      },
-      { kanji: "茶", alt: "Чайна церемонія" },
-    ),
+    photo: "photo-loc-tea",
+    tall: "photo-loc-tea-tall",
+    alt: "Чаша зеленого чаю матча",
     area: "",
   },
-  ...place({
+  {
     caption: "Храм Дайго-дзі в Кіото",
     photo: "photo-loc-daigoji",
     tall: "photo-loc-daigoji",
     alt: "Павільйон і червоний місток над ставком у храмі Дайго-дзі",
-  }),
+    area: "",
+  },
   {
     caption: "Сінкансен",
     photo: "photo-shinkansen",
@@ -102,23 +89,19 @@ const TILES: Tile[] = [
     alt: "Учасниці PointCamp на оглядовому майданчику над Токіо",
     area: "",
   },
-  ...place({
+  {
     caption: "Статуї храму Отагі",
     photo: "photo-loc-otagi",
     tall: "photo-loc-otagi-tall",
     alt: "Камʼяні статуї храму Отагі в Кіото",
-  }),
+    area: "",
+  },
   {
     caption: "Фудзі, якщо дозволить погода",
-    ...placePhoto(
-      {
-        photo: "photo-loc-kawaguchiko",
-        tall: "photo-loc-kawaguchiko-tall",
-        alt: "Озеро Кавагутіко і гора Фудзі",
-      },
-      { photo: "photo-fuji-window", alt: "Засніжена вершина Фудзі, фото з вікна" },
-    ),
-    area: PLACES ? "md:col-span-2" : "",
+    photo: "photo-loc-kawaguchiko",
+    tall: "photo-loc-kawaguchiko-tall",
+    alt: "Озеро Кавагутіко і гора Фудзі",
+    area: "md:col-span-2",
   },
   {
     caption: "Час на покупки",
