@@ -51,7 +51,7 @@ Second pass, 26.12.2026, also from `japan-summer`: photo-review-3, -4, -5, -6 (r
 
 ## Stock photos of places (chosen 26.12.2026, Dima: Unsplash is fine)
 
-Unsplash License (free for commercial use, credit not required), checked on every photo page on 26.12.2026. Files: `node scripts/stock-photos.mjs`, then `node scripts/images.mjs`. The licence does not cover trademarks and people: do not use the Disneyland photos or recognisable faces in paid ads.
+Unsplash License (free for commercial use, credit not required), checked on every photo page on 26.12.2026. Files: `node scripts/stock-photos.mjs`, then `node scripts/images.mjs`. The licence does not cover trademarks and people: do not use the Disneyland and Ginza photos (shop signs) or recognisable faces in paid ads.
 
 | File | Unsplash photo | Author | Place (as given on Unsplash) |
 |---|---|---|---|

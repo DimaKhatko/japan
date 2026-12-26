@@ -55,7 +55,7 @@ const OG_IMAGE = {
   url: new URL(ogImagePath, SITE_URL).href,
   width: 1200,
   height: 630,
-  alt: "PointCamp Japan 2027: сімейна подорож до Японії навесні. Храм Сенсо-дзі в Асакусі, Токіо",
+  alt: "PointCamp Japan 2027: сімейна подорож до Японії навесні. Висотки на вулиці Гіндза в Токіо",
 };
 
 /** «Переліт (від 1200 €); оформлення візи — 100 €; …» from the Price list. */

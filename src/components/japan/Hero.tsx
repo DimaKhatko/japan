@@ -17,7 +17,7 @@ const STATUS = "Весна 2027 · набір триває";
 /**
  * Scenes of the framed photo, in the order of the trip: button label, photo (null = «[ФОТО]»),
  * a wide photo for phones where the main one is too tall, alt, coordinate pill. Bright shots of
- * places that are in the programme (Dima, 26.12.2026).
+ * places, big cities first: «we are an urban programme» (Dima, 26.12.2026).
  */
 const SCENES: {
   label: string;
@@ -29,11 +29,11 @@ const SCENES: {
 }[] = [
   {
     label: "Токіо",
-    photo: "photo-loc-asakusa-tall",
-    phone: "photo-loc-asakusa",
-    alt: "Храм Сенсо-дзі в Асакусі, Токіо",
-    coords: "35.7148° N · TOKYO",
-    position: "object-[50%_70%]",
+    photo: "photo-loc-ginza-tall",
+    phone: "photo-loc-ginza",
+    alt: "Висотки на вулиці Гіндза в Токіо",
+    coords: "35.6717° N · TOKYO",
+    position: "object-[50%_50%] md:object-[50%_90%]",
   },
   {
     label: "Осака",
