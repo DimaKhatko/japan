@@ -27,6 +27,7 @@ import {
   TRIP_DAYS,
   PAGE_INDEXABLE,
   SITE_STAGE,
+  SITE_URL,
   START_ISO,
   TEASER_PAGE_DESCRIPTION,
   TEASER_PAGE_TITLE,
@@ -36,7 +37,6 @@ import {
   groupSize,
 } from "@/lib/trip";
 
-const SITE_URL = "https://japan.pointcamp.com.ua/";
 const IS_TEASER = SITE_STAGE === "teaser";
 /** Title and description of the page that is actually shown. */
 const META_TITLE = IS_TEASER ? TEASER_PAGE_TITLE : PAGE_TITLE;
@@ -55,7 +55,7 @@ const OG_IMAGE = {
   url: new URL(ogImagePath, SITE_URL).href,
   width: 1200,
   height: 630,
-  alt: "PointCamp Japan 2027: сімейна подорож до Японії навесні. Вулиця старого Кіото з пагодою Ясака",
+  alt: "PointCamp Japan 2027: сімейна подорож до Японії навесні. Пагода Ясака в Кіото ввечері",
 };
 
 /** «Переліт (від 1200 €); оформлення візи — 100 €; …» from the Price list. */
@@ -160,7 +160,7 @@ function structuredData() {
                 availability: "https://schema.org/InStock",
                 url: `${SITE_URL}#form`,
                 validFrom: BUILD_DATE,
-                description: `${PRICE_EUR} € за ${TRIP_DAYS} днів у Японії. Окремо оплачуються: ${extrasText}.`,
+                description: `${PRICE_EUR} € за людину у двомісному номері, ${TRIP_DAYS} днів у Японії. Окремо оплачуються: ${extrasText}.`,
               },
             }
           : {}),

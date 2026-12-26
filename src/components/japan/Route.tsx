@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ROUTE_LEGS, ROUTE_STOPS, type RouteStop } from "@/lib/program";
+import { TRIP_ROUTE } from "@/lib/trip";
 import { responsive } from "@/lib/responsive";
-import { Eyebrow, H2, PHOTO_PLACEHOLDER, Reg, Section } from "./ui";
+import { Eyebrow, H2, Photo, Reg, Section, prefersReducedMotion } from "./ui";
 
 /** Schematic map of the route (decorative: the same stops are in the text). */
 function MiniMap({ active }: { active: number }) {
-  const line = [...ROUTE_STOPS, ROUTE_STOPS[0]].map((s) => `${s.node.x},${s.node.y}`).join(" L");
+  const at = (id: string) => ROUTE_STOPS.find((s) => s.id === id)!.node;
+  const [tokyo, fuji, osaka, nara, kyoto] = ["tokyo", "fuji", "osaka", "nara", "kyoto"].map(at);
   return (
     <svg
       viewBox="0 0 320 180"
@@ -19,19 +21,38 @@ function MiniMap({ active }: { active: number }) {
         strokeWidth="18"
         strokeLinecap="round"
       />
-      <path d={`M${line}`} fill="none" stroke="#111111" strokeWidth="1.5" strokeDasharray="4 3" />
+      <path
+        d={`M${tokyo.x},${tokyo.y} Q190,132 ${osaka.x},${osaka.y}`}
+        fill="none"
+        stroke="#111111"
+        strokeWidth="1.5"
+      />
+      {[
+        [tokyo, fuji],
+        [osaka, nara],
+        [osaka, kyoto],
+      ].map(([a, b]) => (
+        <path
+          key={`${b.x}`}
+          d={`M${a.x},${a.y} L${b.x},${b.y}`}
+          fill="none"
+          stroke="#111111"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+        />
+      ))}
       {ROUTE_STOPS.map((stop, i) => (
         <g key={stop.id}>
           <circle
             cx={stop.node.x}
             cy={stop.node.y}
-            r={i === active ? 7 : 4}
-            fill={i === active ? "#F7C6D0" : "#F8F6F1"}
+            r={i === active ? 7 : stop.base ? 5 : 3.5}
+            fill={i === active ? "#F7C6D0" : stop.base ? "#111111" : "#F8F6F1"}
             stroke="#111111"
             strokeWidth="1.5"
           />
           <text
-            x={stop.node.x}
+            x={stop.node.x + stop.node.labelDx}
             y={stop.node.y + stop.node.labelDy}
             textAnchor="middle"
             fontFamily="JetBrains Mono, monospace"
@@ -48,17 +69,59 @@ function MiniMap({ active }: { active: number }) {
 }
 
 /**
- * Route (#route): heading, route chip and the stops as large hairline rows. A row opens an
- * accordion (one at a time) with the days, a short text and the mini map. On fine
- * pointers the other rows dim, a «ДИВИТИСЬ» cursor pill follows the pointer with inertia
- * and a tilted preview photo floats beside it.
+ * Route (#route): heading, how we travel, and the five places as large hairline rows on a
+ * sakura thread. A row opens an accordion (one at a time) with the dates, a short text, the
+ * photo (phones) and the mini map (md+).
+ * - Thread: a line at the left edge that draws itself with the scroll; bases are filled
+ *   squares, day trips are hollow. Prerendered fully drawn.
+ * - Fine pointers: the other rows dim, a «ДИВИТИСЬ» cursor pill follows the pointer with
+ *   inertia and a tilted preview photo floats beside it.
+ * - Touch: the row nearest to the middle of the screen gets the same highlight and the
+ *   others dim («live focus»), so the effect does not need a hover.
  */
 export function Route() {
   const [open, setOpen] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [focus, setFocus] = useState<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLSpanElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || prefersReducedMotion()) return;
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const box = list.getBoundingClientRect();
+      const share = Math.min(1, Math.max(0, (vh * 0.62 - box.top) / box.height));
+      if (threadRef.current) threadRef.current.style.transform = `scaleY(${share})`;
+      if (!touch) return;
+      const middle = vh * 0.5;
+      const inside = box.top < middle && box.bottom > middle;
+      const index = inside
+        ? Array.from(list.querySelectorAll("[data-route-row]")).findIndex(
+            (row) => row.getBoundingClientRect().bottom > middle,
+          )
+        : -1;
+      setFocus(index < 0 ? null : index);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (hovered === null) return;
@@ -90,46 +153,61 @@ export function Route() {
     return () => cancelAnimationFrame(frame);
   }, [hovered]);
 
-  const previewStop: RouteStop | null = hovered === null ? null : ROUTE_STOPS[hovered];
+  // No cursor pill or floating photo over an open row: they would cover its text and map.
+  const previewStop: RouteStop | null =
+    hovered === null || hovered === open ? null : ROUTE_STOPS[hovered];
 
   return (
     <Section id="route" jp="旅程">
       <div className="flex flex-col justify-between gap-4 border-b border-ink pb-8 md:flex-row md:items-end lg:mr-8">
         <div>
           <Eyebrow jp="旅程">Маршрут</Eyebrow>
-          <h2 className={`mt-3 ${H2}`}>Наш маршрут Японією</h2>
-          <ul className="mt-4 mb-0 flex list-none flex-col gap-1 p-0 font-mono text-[11px] tracking-wider text-muted uppercase sm:text-xs">
+          <h2 className={`mt-3 ${H2}`}>Дві бази, пʼять місць</h2>
+          <ul className="mt-4 mb-0 flex list-none flex-col gap-1 p-0 font-mono text-xs tracking-wide text-muted uppercase">
             {ROUTE_LEGS.map((leg) => (
-              <li key={leg.from}>
-                {leg.from} → {leg.to}: {leg.how}
+              <li key={leg.route}>
+                {leg.route}: {leg.how}
               </li>
             ))}
           </ul>
         </div>
         <p className="m-0 self-start border border-ink bg-paper px-3.5 py-2 font-mono text-[11px] tracking-wider uppercase sm:text-xs md:self-auto">
-          {[...ROUTE_STOPS, ROUTE_STOPS[0]].map((s) => s.name).join(" → ")}
+          {TRIP_ROUTE}
         </p>
       </div>
 
       <div
-        className="ed-route-list divide-y divide-ink lg:mr-8"
+        ref={listRef}
+        className="ed-route-list relative divide-y divide-ink pl-6 sm:pl-8 lg:mr-8"
+        data-live={focus !== null && open === null ? "" : undefined}
         onMouseMove={(event) => {
           pointer.current = { x: event.clientX, y: event.clientY };
         }}
         onMouseLeave={() => setHovered(null)}
       >
+        <span
+          ref={threadRef}
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 left-[5px] w-[3px] origin-top border-0 bg-sakura"
+        />
         {ROUTE_STOPS.map((stop, i) => {
           const isOpen = open === i;
           return (
             <article
               key={stop.id}
-              className="ed-route-row"
+              className="ed-route-row relative"
+              data-route-row=""
+              data-focus={focus === i ? "" : undefined}
               data-open={isOpen ? "" : undefined}
               onMouseEnter={(event) => {
                 pointer.current = { x: event.clientX, y: event.clientY };
                 setHovered(i);
               }}
             >
+              <span
+                aria-hidden="true"
+                className={`absolute top-10 -left-6 size-[13px] border border-ink sm:top-12 sm:-left-8 ${stop.base ? "bg-ink" : "bg-paper"}`}
+              />
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -137,17 +215,14 @@ export function Route() {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="flex w-full cursor-pointer flex-col justify-between gap-3 border-0 bg-transparent px-0 py-7 text-left text-ink sm:py-9 md:flex-row md:items-center"
               >
-                <span className="flex items-baseline gap-4 sm:gap-6">
-                  <span className="font-mono text-sm text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                <span className="flex items-baseline">
                   <span className="ed-city text-3xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">
                     {stop.name}
                   </span>
                 </span>
-                <span className="flex items-center justify-between gap-5 pl-8 md:justify-end md:pl-0">
-                  <span className="font-mono text-[11px] tracking-wider text-muted uppercase sm:text-xs">
-                    {stop.tags}
+                <span className="flex items-center justify-between gap-5 md:justify-end">
+                  <span className="font-mono text-xs tracking-wide text-muted uppercase">
+                    {stop.role}
                   </span>
                   <span
                     aria-hidden="true"
@@ -159,7 +234,7 @@ export function Route() {
               </button>
               <div id={`route-${stop.id}`} className="ed-acc" data-open={isOpen ? "" : undefined}>
                 <div>
-                  <div className="grid grid-cols-1 items-center gap-6 pb-8 sm:pl-11 md:grid-cols-12">
+                  <div className="grid grid-cols-1 items-start gap-6 pb-8 md:grid-cols-12">
                     <div className="space-y-3 md:col-span-7">
                       <span className="ed-chip">{stop.days}</span>
                       <p className="m-0 text-sm leading-relaxed text-muted sm:text-base">
@@ -167,7 +242,17 @@ export function Route() {
                       </p>
                     </div>
                     <div className="md:col-span-5">
-                      <MiniMap active={i} />
+                      <div className="border border-ink bg-paper p-1.5 md:hidden">
+                        <Photo
+                          name={stop.photo}
+                          alt={stop.alt}
+                          sizes="calc(100vw - 80px)"
+                          className="aspect-[16/10]"
+                        />
+                      </div>
+                      <div className="hidden md:block">
+                        <MiniMap active={i} />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -194,13 +279,9 @@ export function Route() {
       >
         <Reg />
         <div className="ed-photo aspect-[4/3] w-full border border-ink/20">
-          {previewStop?.photo ? (
-            <img src={responsive(previewStop.photo, 480).src} alt="" />
-          ) : (
-            <span className="ed-photo__empty">{PHOTO_PLACEHOLDER}</span>
-          )}
+          {previewStop && <img src={responsive(previewStop.photo, 480).src} alt="" />}
         </div>
-        <div className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-wider uppercase">
+        <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] tracking-wide uppercase">
           <span>{previewStop?.en ?? ""} · Japan</span>
           <span className="bg-sakura px-1.5 py-0.5">{previewStop?.days ?? ""}</span>
         </div>

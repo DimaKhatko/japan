@@ -15,11 +15,11 @@ import {
   NOINDEX_REASONS,
   PAGE_INDEXABLE,
   SITE_STAGE,
+  SITE_URL,
   TG_CONFIRM_READY,
   TG_CONFIRM_URL,
 } from "../src/lib/trip.ts";
 
-const SITE_URL = "https://japan.pointcamp.com.ua/";
 
 function kyivToday() {
   for (const timeZone of ["Europe/Kyiv", "Europe/Kiev"]) {

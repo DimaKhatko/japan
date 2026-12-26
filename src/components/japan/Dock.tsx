@@ -11,7 +11,7 @@ const LINKS: { id: string; label: string }[] = [
 
 /**
  * Floating bottom pill. Appears after the hero and leaves when the lead form comes into
- * view. From md: numbered section links (the current one on sakura) + «Заявка». Below md:
+ * view; on phones it also hides while a section's own request button is visible. From md: numbered section links (the current one on sakura) + «Заявка». Below md:
  * dates (and the price once it is approved) + «Заявка». Also wires the magnetic buttons
  * (`data-magnetic`) for the whole page: one delegated listener, fine pointers only.
  */
@@ -26,7 +26,14 @@ export function Dock() {
       const vh = window.innerHeight;
       const contact = document.getElementById("contact");
       const contactInView = contact ? contact.getBoundingClientRect().top < vh * 0.85 : false;
-      setVisible(window.scrollY > vh * 0.75 && !contactInView);
+      // Phones: the dock steps aside while another «Залишити заявку» button is on the screen.
+      const ownButton =
+        window.innerWidth < 768 &&
+        Array.from(document.querySelectorAll('main .ed-btn[href="#form"]')).some((el) => {
+          const box = el.getBoundingClientRect();
+          return box.bottom > 66 && box.top < vh;
+        });
+      setVisible(window.scrollY > vh * 0.75 && !contactInView && !ownButton);
       // The current section: the last one whose top has passed 40% of the viewport.
       let current: string | null = null;
       for (const link of LINKS) {

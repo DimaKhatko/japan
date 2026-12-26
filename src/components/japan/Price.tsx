@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  ADVANCE_TEXT,
+  BALANCE_TEXT,
+  HOTELS,
   PRICE_EXTRAS,
   PRICE_INCLUDED,
   PRICE_TEXT,
+  SINGLE_ROOM_EUR,
   TRIP_DATES,
   TRIP_DAYS,
   TRIP_NIGHTS,
@@ -23,6 +27,28 @@ export function Price() {
   const [stamped, setStamped] = useState(false);
   const [lift, setLift] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
+  const ticketRef = useRef<HTMLButtonElement>(null);
+
+  // Touch screens: the seal lands by itself once the whole ticket is in view (a tap toggles it).
+  useEffect(() => {
+    const ticket = ticketRef.current;
+    if (!ticket || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+    if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        timer = window.setTimeout(() => setStamped(true), 450);
+        observer.disconnect();
+      },
+      { threshold: 0.95 },
+    );
+    observer.observe(ticket);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const list = listRef.current;
@@ -55,12 +81,13 @@ export function Price() {
         <aside className="lg:sticky lg:top-24 lg:col-span-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <Eyebrow jp="料金">Вартість</Eyebrow>
-            <span className="hidden font-mono text-[10px] tracking-wider text-muted uppercase sm:block">
-              Натисніть на квиток — поставимо штамп
+            <span className="hidden font-mono text-[11px] tracking-wide text-muted uppercase lg:block">
+              Натисніть на квиток
             </span>
           </div>
 
           <button
+            ref={ticketRef}
             type="button"
             aria-pressed={stamped}
             aria-label="Квиток Point Camp Pass: поставити штамп"
@@ -73,7 +100,7 @@ export function Price() {
               <span className="relative block flex-1 border border-r-0 border-ink bg-paper">
                 <Reg corners="tl bl" />
                 <span className="block border-b border-ink bg-sakura px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase">
-                  Point Camp Pass · Spring 2027
+                  Point Camp Pass
                 </span>
                 <span className="relative block p-6 sm:p-7">
                   <span
@@ -92,11 +119,16 @@ export function Price() {
                   <span className="block text-5xl leading-none font-extrabold tracking-tight whitespace-nowrap sm:text-6xl">
                     {PRICE_TEXT}
                   </span>
-                  <span className="mt-2 block font-mono text-xs tracking-wider text-ink/80 uppercase">
-                    {TRIP_DAYS} днів / {TRIP_NIGHTS} ночей · {TRIP_DATES}
+                  <span className="mt-2 block text-sm text-muted">
+                    за людину у двомісному номері, без перельоту
+                  </span>
+                  <span className="mt-4 block font-mono text-xs tracking-wide text-ink/80 uppercase">
+                    {TRIP_DATES}
+                    <br />
+                    {TRIP_DAYS} днів / {TRIP_NIGHTS} ночей
                   </span>
                   <span className="mt-6 block border-t border-gridline pt-4 font-mono text-[11px] font-semibold tracking-wider uppercase">
-                    Tokyo → Kawaguchiko → Kyoto
+                    Tokyo ↔ Osaka
                   </span>
                 </span>
               </span>
@@ -107,6 +139,8 @@ export function Price() {
                 style={{ borderLeft: "1px dashed var(--ink)" }}
               >
                 <Reg corners="tr br" />
+                <span className="ed-notch ed-notch--top" />
+                <span className="ed-notch ed-notch--bottom" />
                 <span className="w-full border border-ink bg-sakura py-0.5 text-center font-mono text-[9px] font-semibold">
                   JP·27
                 </span>
@@ -131,6 +165,20 @@ export function Price() {
           >
             Забронювати місце
           </a>
+          <dl className="mt-5 mb-0 divide-y divide-gridline text-sm">
+            <div className="flex justify-between gap-4 py-2.5">
+              <dt className="text-muted">Аванс, бронює місце</dt>
+              <dd className="m-0 font-semibold whitespace-nowrap">{ADVANCE_TEXT}</dd>
+            </div>
+            <div className="flex justify-between gap-4 py-2.5">
+              <dt className="text-muted">Решта, після отримання візи</dt>
+              <dd className="m-0 font-semibold whitespace-nowrap">{BALANCE_TEXT}</dd>
+            </div>
+            <div className="flex justify-between gap-4 py-2.5">
+              <dt className="text-muted">Одномісне розміщення, за бажанням</dt>
+              <dd className="m-0 font-semibold whitespace-nowrap">+{SINGLE_ROOM_EUR} €</dd>
+            </div>
+          </dl>
         </aside>
 
         <div className="lg:col-span-7">
@@ -162,9 +210,23 @@ export function Price() {
           </ul>
 
           <div className="mt-12">
+            <h3 className="m-0 text-2xl font-bold">Де живемо</h3>
+            <ul className="mt-5 mb-0 grid list-none grid-cols-1 border-t border-l border-ink bg-paper p-0 sm:grid-cols-2">
+              {HOTELS.map((hotel) => (
+                <li key={hotel.name} className="border-r border-b border-ink p-5">
+                  <span className="ed-chip">{hotel.nights}</span>
+                  <span className="mt-3 block text-base leading-snug font-bold">{hotel.name}</span>
+                  <span className="mt-1 block text-sm text-muted">{hotel.city}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-12">
             <h3 className="m-0 text-2xl font-bold">Оплачується окремо</h3>
             <p className="mt-1 mb-0 text-sm text-muted">
-              Допоможемо з квитками, дорогою до міста вильоту та оформленням візи.
+              Суми на людину, орієнтовні на грудень 2026 року. З рейсом і документами на візу
+              допоможемо.
             </p>
             <dl className="mt-5 mb-0 divide-y divide-ink border border-ink bg-paper">
               {PRICE_EXTRAS.map((item) => (

@@ -18,22 +18,22 @@ const PHONE = { href: "tel:+380992217373", text: "+38 099 221 73 73" };
 /** Scenes of the framed photo: button label, photo (null = «[ФОТО]»), alt, coordinate pill. */
 const SCENES: { label: string; photo: string | null; alt: string; coords: string }[] = [
   {
-    label: "Tokyo",
+    label: "Кіото",
+    photo: "photo-kyoto-pagoda",
+    alt: "Пагода Ясака в Кіото ввечері",
+    coords: "34.9985° N · KYOTO",
+  },
+  {
+    label: "Токіо",
     photo: "photo-group-jump",
     alt: "Група PointCamp стрибає на площі в Токіо на тлі хмарочосів",
     coords: "35.6852° N · TOKYO",
   },
   {
-    label: "Fuji",
-    photo: null,
-    alt: "Озеро Кавагутіко з видом на Фудзі",
-    coords: "35.5171° N · KAWAGUCHIKO",
-  },
-  {
-    label: "Kyoto",
-    photo: "photo-kyoto-yasaka",
-    alt: "Вулиця старого Кіото з пагодою Ясака на заході сонця",
-    coords: "34.9985° N · KYOTO",
+    label: "Нара",
+    photo: "photo-nara-deer-tall",
+    alt: "Олень у парку Нари серед учасників поїздки",
+    coords: "34.6851° N · NARA",
   },
 ];
 
@@ -42,7 +42,8 @@ const SCRAMBLE_POOL = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /**
  * Hero (#top): status pill, display h1 with the sakura highlighter, mono fact line, lead,
  * CTAs, and the framed 4:5 photo with a three-scene switcher and a coordinate pill whose
- * text scrambles into place on every switch.
+ * text scrambles into place on every switch. A tap on the photo itself shows the next scene
+ * (counter «1/3» in the corner), so the trick works on phones too.
  */
 export function Hero() {
   const [scene, setScene] = useState(0);
@@ -92,7 +93,7 @@ export function Hero() {
 
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:pr-8">
         <div className="lg:col-span-7">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase sm:text-[11px]">
+          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase sm:text-[11px]">
             <span aria-hidden="true" className="size-2 flex-none rounded-full bg-jpred" />
             <span>{STATUS}</span>
           </p>
@@ -133,7 +134,12 @@ export function Hero() {
         <div className="lg:col-span-5">
           <div className="ed-frame p-2.5 sm:p-3">
             <Reg />
-            <div className="relative">
+            <button
+              type="button"
+              aria-label="Наступне фото"
+              onClick={() => setScene((scene + 1) % SCENES.length)}
+              className="relative block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink"
+            >
               <Photo
                 key={current.label}
                 name={current.photo}
@@ -142,7 +148,13 @@ export function Hero() {
                 className="aspect-[4/5] w-full"
                 priority={scene === 0}
               />
-              <p className="absolute bottom-3 left-3 m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper/95 px-3.5 py-1.5">
+              <span
+                aria-hidden="true"
+                className="absolute top-3 right-3 border border-ink bg-paper/95 px-2.5 py-1 font-mono text-[11px] tracking-widest"
+              >
+                {scene + 1}/{SCENES.length} →
+              </span>
+              <span className="absolute bottom-3 left-3 m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper/95 px-3.5 py-1.5">
                 <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-jpred" />
                 <span
                   ref={coordsRef}
@@ -150,13 +162,13 @@ export function Hero() {
                 >
                   {current.coords}
                 </span>
-              </p>
-            </div>
+              </span>
+            </button>
 
             <div
               role="group"
               aria-label="Фото з маршруту"
-              className="mt-3 grid grid-cols-3 gap-2 font-mono text-[10px] tracking-wider uppercase"
+              className="mt-3 grid grid-cols-3 gap-2 font-mono text-[11px] tracking-wider uppercase"
             >
               {SCENES.map((item, i) => (
                 <button

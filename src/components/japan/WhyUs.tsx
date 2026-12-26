@@ -5,14 +5,13 @@ import { Eyebrow, H2, LEAD, Photo, Section } from "./ui";
 const COPY = {
   title: "Чому з нами",
   intro:
-    "Організовуємо табори й подорожі для дітей і молоді з 2011 року. У 2026 році провели три групи в Японії.",
-  quote:
-    "А ще щовечора група разом проживає й проговорює день. Саме ця рефлексія перетворює яскраву поїздку на справжній досвід.",
+    "Організовуємо кемпи й подорожі з 2011 року. У 2026-му провели в Японії три групи й урахували цей досвід у новому маршруті.",
+  host: "Групу веде Дима Хатько, засновник PointCamp, — від першого вечора в Сінагаві до аеропорту. 2, 3 і 7 квітня до нього приєднується місцевий гід.",
 };
 
 const STATS: { value: string; text: string; accent?: boolean }[] = [
-  { value: "15", text: "років організовуємо табори й подорожі" },
-  { value: "6000+", text: "учасників побували в наших таборах і подорожах" },
+  { value: "15", text: "років організовуємо кемпи й подорожі" },
+  { value: "6000+", text: "учасників побували в наших кемпах і подорожах" },
   { value: "51", text: "мандрівник уже побував з нами в Японії" },
   { value: "3", text: "групи в Японії у 2026 році", accent: true },
 ];
@@ -21,7 +20,7 @@ const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean; dr
   {
     photo: "photo-group-tokyo",
     alt: "Група PointCamp на вечірній вулиці в Токіо",
-    caption: "Наша група в Токіо",
+    caption: "Токіо",
   },
   {
     photo: "photo-group-kyoto",
@@ -30,16 +29,16 @@ const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean; dr
     drop: true,
   },
   {
-    photo: "photo-coast",
-    alt: "Учасники PointCamp на узбережжі океану в Японії",
-    caption: "Узбережжя океану",
+    photo: "photo-dima-group",
+    alt: "Дима Хатько, засновник PointCamp, з учасниками поїздки до Японії",
+    caption: "Дима з учасниками поїздки",
     wide: true,
   },
 ];
 
 /**
  * Why us (#why): three-photo gallery (two squares, the second dropped by 32 px from sm,
- * and a wide one), heading, 2×2 stat grid with shared ink borders, and the reflection quote.
+ * and a wide one), heading, 2×2 stat grid with shared ink borders, and who leads the group.
  */
 export function WhyUs() {
   return (
@@ -59,9 +58,10 @@ export function WhyUs() {
                     ? "(min-width: 1024px) 560px, calc(100vw - 58px)"
                     : "(min-width: 1024px) 270px, calc(50vw - 45px)"
                 }
-                className={item.wide ? "aspect-[16/9]" : "aspect-square"}
+                className={item.wide ? "aspect-[16/10]" : "aspect-square"}
+                imgClassName={item.wide ? "object-[50%_12%]" : ""}
               />
-              <figcaption className="mt-2 font-mono text-[10px] tracking-widest text-muted uppercase">
+              <figcaption className="mt-2 font-mono text-[11px] tracking-wider text-muted uppercase">
                 {String(i + 1).padStart(2, "0")} · {item.caption}
               </figcaption>
             </figure>
@@ -91,9 +91,9 @@ export function WhyUs() {
             ))}
           </div>
 
-          <blockquote className="mx-0 mt-8 mb-0 border-l-2 border-ink pl-5 text-base leading-relaxed text-ink/85 sm:text-lg">
-            {COPY.quote}
-          </blockquote>
+          <p className="mx-0 mt-8 mb-0 border-l-2 border-ink pl-5 text-base leading-relaxed text-ink/85 sm:text-lg">
+            {COPY.host}
+          </p>
         </div>
       </div>
     </Section>

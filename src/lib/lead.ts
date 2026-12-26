@@ -14,7 +14,7 @@
  * also pushed with `lead_submit`, so a browser and a server event can be deduplicated.
  */
 
-export const LANDING = "japan";
+export const LANDING = "japan_spring";
 export const WEBHOOK_URL = "https://hook.eu1.make.com/29wyg57rzqxtajir3fw537ce1vrs2ev2";
 
 /** Wait before the single retry. */

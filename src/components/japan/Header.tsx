@@ -85,7 +85,7 @@ export function Header() {
         >
           <Logo className="text-ink [--logo-h:22px] sm:[--logo-h:24px]" />
           <span aria-hidden="true" className="hidden h-4 w-px bg-ink/25 sm:block" />
-          <span className="hidden font-mono text-[10px] tracking-[0.16em] text-muted uppercase sm:block">
+          <span className="hidden font-mono text-[11px] tracking-[0.14em] text-muted uppercase sm:block">
             Japan · Spring 2027
           </span>
         </a>

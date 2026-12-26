@@ -1,5 +1,5 @@
 import {
-  MAX_GROUP_SIZE,
+  GROUP_RANGE,
   PARTICIPANT_AGE,
   TRIP_DATES,
   TRIP_DAYS,
@@ -20,19 +20,19 @@ const CARDS: { kanji: string; title: string; lines: string[] }[] = [
     kanji: "誰",
     title: "Для кого",
     lines: [
-      `Для батьків із дітьми ${PARTICIPANT_AGE}: ви їдете разом із дитиною`,
-      `У групі до ${MAX_GROUP_SIZE} учасників`,
+      `Мами й тати з дітьми ${PARTICIPANT_AGE}, пари, дорослі без компанії`,
+      `У групі ${GROUP_RANGE} гостей`,
     ],
   },
   {
     kanji: "旅",
     title: "Маршрут",
-    lines: [TRIP_ROUTE, "5 ночей у Токіо, 1 біля Фудзі, 3 в Кіото"],
+    lines: [TRIP_ROUTE, "На день: Фудзі, Нара й Кіото"],
   },
   {
     kanji: "伴",
     title: "Супровід",
-    lines: ["Команда PointCamp з групою на всьому маршруті", "Організацію беремо на себе"],
+    lines: ["Дима Хатько, засновник PointCamp, з групою всю поїздку", "Місцевий гід — 3 дні"],
   },
 ];
 
@@ -49,20 +49,22 @@ export function About() {
       <div className="max-w-2xl lg:pr-8">
         <Eyebrow jp="はじめに">Знайомство</Eyebrow>
         <h2 className={`mt-3 ${H2}`}>
-          Японія навесні — <Mark>разом</Mark> із дитиною
+          Доросла подорож, у яку можна взяти <Mark>дітей</Mark>
         </h2>
         <p className={`mt-5 ${LEAD}`}>
-          Сімейна подорож у спокійному темпі: невелика група, продуманий маршрут і команда, яка бере
-          організацію на себе.
+          Ви бачите Японію, про яку мріяли, а дитина — свою: Disneyland, teamLab і оленів у Нарі.
+          Готелі, переїзди, квитки й валізи — на нас.
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:pr-8 xl:grid-cols-4">
+      <div className="mt-10 grid grid-cols-1 gap-3 md:mt-12 md:gap-6 md:grid-cols-2 lg:pr-8 xl:grid-cols-4">
         {CARDS.map((card, i) => (
-          <article key={card.title} className="ed-frame p-7">
+          <article key={card.title} className="ed-frame flex gap-4 p-5 md:block md:p-7">
             <Reg />
-            <div className="flex items-center justify-between border-b border-gridline pb-4">
-              <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+            <div className="flex-none md:flex md:items-center md:justify-between md:border-b md:border-gridline md:pb-4">
+              <span className="hidden font-mono text-xs text-muted md:inline">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <span
                 lang="ja"
                 aria-hidden="true"
@@ -71,17 +73,14 @@ export function About() {
                 {card.kanji}
               </span>
             </div>
-            <h3 className="mt-5 mb-0 text-xl font-bold sm:text-2xl">{card.title}</h3>
-            <ul className="mt-4 mb-0 list-none space-y-2.5 p-0 text-sm text-muted sm:text-base">
-              {card.lines.map((line) => (
-                <li key={line} className="flex gap-2.5">
-                  <span aria-hidden="true" className="text-ink">
-                    —
-                  </span>
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="m-0 text-xl font-bold sm:text-2xl md:mt-5">{card.title}</h3>
+              <ul className="mt-2 mb-0 list-none space-y-1.5 p-0 text-[15px] text-muted sm:text-base md:mt-4 md:space-y-2.5">
+                {card.lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>

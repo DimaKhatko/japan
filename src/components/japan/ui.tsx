@@ -70,6 +70,8 @@ export function Mark({ children, className = "" }: { children: ReactNode; classN
 type PhotoProps = {
   /** Base name of a photo in src/assets/japan (e.g. "photo-kyoto-yasaka"), or null for the placeholder. */
   name: string | null;
+  /** Large kanji on the sakura gradient where there is no photo of the place yet. */
+  kanji?: string;
   alt: string;
   /** `sizes` attribute: the rendered width of the photo. */
   sizes: string;
@@ -87,12 +89,22 @@ type PhotoProps = {
  */
 export function Photo({
   name,
+  kanji,
   alt,
   sizes,
   className = "",
   imgClassName = "",
   priority,
 }: PhotoProps) {
+  if (!name && kanji) {
+    return (
+      <div role="img" aria-label={alt} className={`ed-photo ${className}`}>
+        <span lang="ja" aria-hidden="true" className="ed-photo__kanji">
+          {kanji}
+        </span>
+      </div>
+    );
+  }
   if (!name) {
     return (
       <div role="img" aria-label={`${alt} (фото буде додано)`} className={`ed-photo ${className}`}>

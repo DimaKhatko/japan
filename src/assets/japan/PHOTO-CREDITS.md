@@ -22,3 +22,27 @@ Licence column: «PointCamp» = own photo from the 2026 Japan trips; «неві�
 Missing (the page shows «[ФОТО]»): Kawaguchiko / Fuji (Hero scene 02, Route preview, Programme day 5), road to Kyoto / shinkansen (day 6), Arashiyama or tea ceremony (day 8).
 
 `og-image.jpg` (1200×630) is a provisional crop of photo-kyoto-yasaka: replace it with a screenshot of the finished desktop hero before launch.
+
+
+## Update of 26.12.2026
+
+Added from `DimaKhatko/japan-summer` (PointCamp's own photos of the 2026 trips; parents' consent for publishing: always there, Dima 22.12.2026; paid ads: ask Dima):
+
+| File | Where on the page | File in japan-summer |
+|---|---|---|
+| photo-kyoto-pagoda | Hero scene 01, Route Kyoto, 7 April, og-image | photo-moment-4 |
+| photo-nara-deer-tall | Hero scene 03 | photo-nara-deer-tall |
+| photo-nara-deer | Route Nara | photo-nara-deer |
+| photo-nara-todaiji | 6 April | photo-day-05 |
+| photo-shibuya-group | Route Tokyo | photo-day-03 |
+| photo-fuji-window | Route Fuji, 5 April | photo-day-10 before 22.12.2026 (set 24), cropped |
+| photo-osaka-evening | Route Osaka | photo-day-07 |
+| photo-arrival | 1 April | photo-day-01 |
+| photo-teamlab-lamps | 2 April | photo-teamlab |
+| photo-akihabara-group | 3 April | photo-akihabara |
+| photo-shinkansen | 9 April | photo-shinkansen |
+| photo-departure | 10 April | photo-day-departure |
+| photo-dima-group | WhyUs, wide photo | photo-moment-7 |
+| photo-shopping | spare | photo-shopping |
+
+No longer on the full page (files kept): photo-kyoto-yasaka (still on the teaser), photo-tokyo-neon, photo-tokyo-akihabara, photo-tokyo-shibuya, photo-tokyo-teamlab, photo-tokyo-skyline, photo-coast. 4 and 8 April have no own photo: kanji plates. `og-image.jpg` is a shot of the finished desktop hero without the price.

@@ -125,7 +125,9 @@ export function Subscribe({ placement }: { placement: SubscribePlacement }) {
         >
           {COPY.title}
         </Heading>
-        <p className={`m-0 text-sm leading-relaxed sm:text-base ${dark ? "text-paper/65" : "text-muted"}`}>
+        <p
+          className={`m-0 text-sm leading-relaxed sm:text-base ${dark ? "text-paper/65" : "text-muted"}`}
+        >
           {COPY.text}
         </p>
       </div>
@@ -199,18 +201,20 @@ export function Subscribe({ placement }: { placement: SubscribePlacement }) {
             </button>
           </div>
           {error && (
-            <span
-              id={`${id}-msg`}
-              role="alert"
-              className={`ed-msg${dark ? " !text-sakura" : ""}`}
-            >
+            <span id={`${id}-msg`} role="alert" className={`ed-msg${dark ? " !text-sakura" : ""}`}>
               {error}
             </span>
           )}
           {/* Honeypot: invisible to people, left empty by them; bots tend to fill it. */}
           {open && (
             <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
-              <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+              <input
+                id={`${id}-website`}
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
             </div>
           )}
         </form>

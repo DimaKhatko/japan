@@ -11,7 +11,7 @@
  * - "full": the whole landing (FullPage.tsx).
  * Switch to "full" only when the facts below are real and Dima said «ок»; then rebuild.
  */
-export const SITE_STAGE: "teaser" | "full" = "teaser";
+export const SITE_STAGE = "full" as "teaser" | "full";
 
 /** Teaser copy reused by the page, meta tags and JSON-LD. */
 export const TEASER_SEASON = "квітень 2027";
@@ -23,6 +23,19 @@ export const TEASER_PAGE_DESCRIPTION =
  * same address), so it stays indexable. Set to false to send «noindex, follow» instead.
  */
 export const TEASER_INDEXABLE = true;
+
+/**
+ * Public address, used by canonical, OG, JSON-LD and the sitemap. PROVISIONAL: proposed by the
+ * Trips department, Dima has not chosen it yet and the subdomain does not exist. Change it here
+ * and in the Sitemap line of public/robots.txt.
+ */
+export const SITE_URL = "https://sakura.pointcamp.com.ua/";
+
+/*
+ * Facts below: «Семейная Япония 1–10.04.2027: контекст для лендинга» (25.12.2026),
+ * https://claude.ai/artifact/6n8MgKc23piQCwxsJxTwFw. Price and payment order approved by Dima
+ * on 25.12.2026.
+ */
 
 /** Trip dates in Japan as shown on the page (Hero, About, Price, dock). */
 export const TRIP_DATES = "1–10 квітня 2027";
@@ -37,52 +50,66 @@ export const END_ISO = "2027-04-10";
 export const TRIP_DAYS = 10;
 export const TRIP_NIGHTS = 9;
 
-/** Children's age for the family group: pending. */
-export const PARTICIPANT_AGE = "[ВІК]";
+/** One price for adults and children from this age; younger children are priced per family. */
+export const PARTICIPANT_AGE = "від 6 років";
 
-/** Maximum group size, the number only: pending. */
-export const MAX_GROUP_SIZE = "[N]";
+/** Group size: the range on the page, the maximum (number only) for the JSON-LD. */
+export const GROUP_RANGE = "12–16";
+export const MAX_GROUP_SIZE = "16";
 
-/**
- * Trip price in euros: not approved yet (the costing is with the Trips department).
- * A number here switches the page from «[ЦІНА]» to «3150 €» style and adds the JSON-LD Offer.
- */
-export const PRICE_EUR: number | null = null;
+/** Price per person in a twin room, in euros. A number here also adds the JSON-LD Offer. */
+export const PRICE_EUR: number | null = 3890;
 export const PRICE_PLACEHOLDER = "[ЦІНА]";
-/** «3150 €» or the placeholder. Rendered with `whitespace-nowrap`. */
+/** «3890 €» or the placeholder. Rendered with `whitespace-nowrap`. */
 export const PRICE_TEXT = PRICE_EUR === null ? PRICE_PLACEHOLDER : `${PRICE_EUR} €`;
+/** Extra for a single room. */
+export const SINGLE_ROOM_EUR = 1470;
+
+/** Payment: the advance books the place, the rest is paid once the visa is issued. */
+export const ADVANCE_EUR = 1500;
+export const BALANCE_EUR = (PRICE_EUR ?? 0) - ADVANCE_EUR;
+export const ADVANCE_TEXT = `${ADVANCE_EUR} €`;
+export const BALANCE_TEXT = `${BALANCE_EUR} €`;
 
 /**
- * Paid separately. Amounts come from the approved drafts (they repeat the autumn 2026
- * page): confirm them for April 2027 together with the price.
+ * Paid separately. Estimates of 25.12.2026 (flight: Google Flights from Warsaw; meals: the
+ * Trips department's estimate; visa: as on the summer Japan landing). Dima confirms them
+ * before launch.
  */
-export const FLIGHT_FROM_EUR = 2000;
-export const VISA_EUR = 120;
-export const POCKET_MONEY_EUR = 300;
-export const DEPARTURE_TRANSFER_EUR = 310;
-/** Advance payment: pending. */
-export const ADVANCE_TEXT = "[АВАНС]";
+export const FLIGHT_TEXT = "1200–1500 €";
+export const VISA_EUR = 150;
+export const MEALS_EUR = 250;
 
 export const PRICE_EXTRAS: { text: string; note: string }[] = [
-  { text: "Переліт", note: `від ${FLIGHT_FROM_EUR} €` },
-  {
-    text: "Дорога до міста вильоту і назад",
-    note: `близько ${DEPARTURE_TRANSFER_EUR} € — Київ ↔ Будапешт / Варшава`,
-  },
-  { text: "Оформлення візи", note: `${VISA_EUR} €` },
-  { text: "Кишенькові витрати", note: `близько ${POCKET_MONEY_EUR} €` },
+  { text: "Переліт Варшава — Токіо і назад", note: `≈ ${FLIGHT_TEXT}` },
+  { text: "Віза з оформленням", note: `≈ ${VISA_EUR} €` },
+  { text: "Решта обідів і вечерь", note: `≈ ${MEALS_EUR} €` },
+  { text: "Медична страховка", note: "оформлюєте самі" },
+  { text: "Дорога до міста вильоту", note: "залежить від міста" },
+  { text: "Інтернет, покупки, особисті витрати", note: "на ваш розсуд" },
 ];
 
-/** Included in the price (Price checklist; FAQ reads the first items). Provisional copy. */
+/** Included in the price (Price checklist). */
 export const PRICE_INCLUDED: string[] = [
-  "Проживання у двомісних номерах, готелі 3–4 зірки",
-  "Харчування: [ХАРЧУВАННЯ]",
-  "Увесь транспорт у Японії: сінкансен, автобуси, метро",
-  "Вхідні квитки за програмою",
-  "Команда PointCamp з групою на всьому маршруті",
-  "Страхування на час поїздки",
-  "Організація та координація поїздки",
-  "Мерч PointCamp",
+  `${TRIP_NIGHTS} ночей у двомісних номерах, зі сніданками`,
+  "4 спільні обіди й вечері: суші на Сібуї, обід біля Фудзі, обід у Нарі, прощальна вечеря",
+  "Сінкансен Токіо — Осака — Токіо",
+  "Свій автобус до Фудзі та до храмів Кіото",
+  "Картка Suica з поповненням на метро й поїзди за програмою",
+  "Доставка валіз між готелями: одна з Токіо, дві назад",
+  "Квитки: Tokyo Disneyland, teamLab Planets, Shibuya Sky, канатна дорога, село Сайко, храми",
+  "Чайна церемонія в Кіото",
+  "Дима Хатько з групою всю поїздку і місцевий гід на 3 дні",
+];
+
+/** Hotels, in order of the stay. Booked for all nine nights. */
+export const HOTELS: { city: string; name: string; nights: string }[] = [
+  {
+    city: "Токіо, Сінагава",
+    name: "Shinagawa Prince Hotel, Main Tower",
+    nights: "1–6 і 9–10 квітня",
+  },
+  { city: "Осака, Умеда", name: "Villa Fontaine Grand Osaka Umeda", nights: "6–9 квітня" },
 ];
 
 /* ---------- Page copy reused by the page, meta tags and JSON-LD (one source each) */
@@ -93,21 +120,23 @@ export const TRIP_TITLE_MARK = "Японії";
 export const TRIP_TITLE = `${TRIP_TITLE_LINES.join(" ")} ${TRIP_TITLE_MARK}`;
 
 /** Route as shown on the page. */
-export const TRIP_ROUTE = "Токіо — Кавагутіко — Кіото — Токіо";
+export const TRIP_ROUTE = "Токіо — Осака — Токіо";
 
 /** Hero lead under the h1; also the JSON-LD Event description. */
-export const TRIP_SUMMARY = `${TRIP_DAYS} днів у Японії для батьків із дітьми: Токіо, озеро Кавагутіко біля Фудзі та Кіото. Невелика група, з нею весь маршрут — команда PointCamp.`;
+export const TRIP_SUMMARY =
+  "Перша Японія без поспіху — для батьків із дітьми, пар і дорослих. Токіо й Осака, а на день — Фудзі, Нара та Кіото.";
 
 /** <title>, og:title, twitter:title, WebPage name. */
-export const PAGE_TITLE = "Сімейна подорож до Японії, квітень 2027 | PointCamp";
+export const PAGE_TITLE = "Сімейна подорож до Японії, 1–10 квітня 2027 | PointCamp";
 
 /** Meta description (≤ 160 characters), og/twitter description, WebPage description. */
-export const PAGE_DESCRIPTION = `Сімейна подорож до Японії ${TRIP_DATES}: Токіо, Кавагутіко біля Фудзі та Кіото. ${TRIP_DAYS} днів для батьків із дітьми, невелика група з командою PointCamp.`;
+export const PAGE_DESCRIPTION = `Подорож до Японії для сімей і дорослих, ${TRIP_DATES}: Токіо, Осака, Фудзі, Нара, Кіото. ${TRIP_DAYS} днів, група до ${MAX_GROUP_SIZE} гостей, ${PRICE_TEXT} без перельоту.`;
 
 /** Cities of the route (JSON-LD Event locations), in order of the first visit. */
 export const CITIES: { name: string; alternateName: string }[] = [
   { name: "Токіо", alternateName: "Tokyo" },
-  { name: "Кавагутіко", alternateName: "Fujikawaguchiko" },
+  { name: "Осака", alternateName: "Osaka" },
+  { name: "Нара", alternateName: "Nara" },
   { name: "Кіото", alternateName: "Kyoto" },
 ];
 

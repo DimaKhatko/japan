@@ -83,7 +83,6 @@
     scroll-padding-top: calc(var(--header-h) + 10px);
   }
 
-
   body {
     margin: 0;
     color: var(--ink);
@@ -301,9 +300,9 @@
     background: color-mix(in srgb, var(--sakura) 55%, var(--paper));
     padding: 4px 10px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.2;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .ed-chip {
@@ -343,6 +342,20 @@
     color: rgba(17, 17, 17, 0.55);
   }
 
+  /* Kanji plate: a day without a photo of the place yet (decorative, like the About tiles). */
+  .ed-photo__kanji {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-jp);
+    font-size: 104px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+
   /* ---------- Accordion body: grid rows 0fr → 1fr */
   .ed-acc {
     display: grid;
@@ -380,12 +393,22 @@
     transform-origin: left center;
     transition: transform 0.38s var(--ease-editorial);
   }
+  .ed-route-row[data-focus] .ed-city::before,
   .ed-route-row:hover .ed-city::before,
   .ed-route-row[data-open] .ed-city::before {
     transform: scaleX(1);
   }
   .ed-route-row {
     transition: opacity 0.3s ease;
+  }
+  /* Touch: «live focus» on the row in the middle of the screen (Route.tsx). */
+  @media (hover: none), (pointer: coarse) {
+    .ed-route-list[data-live] .ed-route-row {
+      opacity: 0.45;
+    }
+    .ed-route-list[data-live] .ed-route-row[data-focus] {
+      opacity: 1;
+    }
   }
   .ed-plus {
     transition: transform 0.3s var(--ease-editorial);
@@ -468,6 +491,26 @@
   }
   .ed-ticket[data-lift] .ed-stub {
     transform: rotate(4.5deg) translate(7px, -7px);
+  }
+  /* Half-round cut-outs on the perforation; the outer half hides the ticket border. */
+  .ed-notch {
+    position: absolute;
+    left: -9px;
+    z-index: 3;
+    width: 17px;
+    height: 9px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .ed-notch--top {
+    top: -1px;
+    border-top: 0;
+    border-radius: 0 0 9px 9px;
+  }
+  .ed-notch--bottom {
+    bottom: -1px;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
   }
   .ed-seal {
     opacity: 0;

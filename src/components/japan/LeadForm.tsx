@@ -3,6 +3,7 @@ import { TG_CONFIRM_READY, TG_CONFIRM_URL } from "@/lib/trip";
 import { Reg, prefersReducedMotion } from "./ui";
 import { submitLead, type LeadData } from "@/lib/lead";
 import { useReplayWhenHydrated } from "@/lib/prehydration";
+import { TapField, useTapForm } from "@/lib/tap-field";
 
 /* ---------- Copy (edit here) */
 
@@ -10,7 +11,7 @@ import { useReplayWhenHydrated } from "@/lib/prehydration";
 const PRIVACY_URL = "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview";
 
 /** Fallbacks offered when sending fails (same contacts as in the footer). */
-const TELEGRAM_URL = "https://t.me/point_camp";
+const TELEGRAM_URL = "https://t.me/Point_camp_Yana";
 const PHONE = { href: "tel:+380992217373", text: "+38 099 221 73 73" };
 
 const COPY = {
@@ -27,7 +28,7 @@ const COPY = {
     title: "Дякуємо! Заявку отримали.",
     telegramText: "Отримайте підтвердження заявки й деталі поїздки до Японії в Telegram.",
     telegram: "Підтвердити в Telegram",
-    text: "Ми звʼяжемося з вами впродовж робочого дня, щоб відповісти на питання й уточнити деталі.",
+    text: "Зателефонуємо вам протягом доби, відповімо на запитання й розповімо про наступні кроки.",
     another: "Залишити ще одну заявку",
   },
   errors: {
@@ -158,6 +159,8 @@ function launchPetals() {
 export function LeadForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
+  // Text fields mount on the first tap: in-app browsers autofill and scroll to ready ones.
+  const tap = useTapForm();
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
@@ -178,6 +181,7 @@ export function LeadForm() {
     event.preventDefault();
     const form = event.currentTarget;
     if (sendingRef.current) return;
+    tap.openAll();
 
     const next: Errors = {};
     for (const field of FIELD_ORDER) {
@@ -239,7 +243,7 @@ export function LeadForm() {
       >
         <Reg />
         <p className="m-0">
-          <span className="inline-block border border-ink bg-sakura px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase">
+          <span className="inline-block border border-ink bg-sakura px-3 py-1 font-mono text-[11px] tracking-[0.14em] uppercase">
             Point Camp · Spring 2027
           </span>
         </p>
@@ -261,7 +265,7 @@ export function LeadForm() {
         )}
         <p className="m-0 text-sm text-muted sm:text-base">{COPY.success.text}</p>
         <p className="m-0 border-t border-dashed border-ink/40 pt-4 font-mono text-[11px] tracking-widest text-muted uppercase">
-          Tokyo · Kawaguchiko · Kyoto
+          Tokyo · Fuji · Osaka · Nara · Kyoto
         </p>
         <button type="button" className="ed-btn ed-btn--ghost w-full" onClick={another}>
           {COPY.success.another}
@@ -320,7 +324,8 @@ export function LeadForm() {
         <Reg />
         <div className={fieldClass("name")}>
           <label htmlFor={ID.name}>Імʼя</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.name}
             name="name"
             placeholder="Олена"
@@ -335,7 +340,8 @@ export function LeadForm() {
 
         <div className={fieldClass("phone")}>
           <label htmlFor={ID.phone}>Телефон</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.phone}
             name="phone"
             type="tel"
@@ -352,7 +358,8 @@ export function LeadForm() {
 
         <div className={fieldClass("email")}>
           <label htmlFor={ID.email}>E-mail</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.email}
             name="email"
             type="email"
@@ -369,7 +376,10 @@ export function LeadForm() {
 
         <div className="ed-field">
           <label htmlFor={ID.participant}>Хто планує їхати</label>
-          <textarea
+          <TapField
+            as="textarea"
+            closedClass="min-h-[68px]"
+            tap={tap}
             id={ID.participant}
             name="participant"
             rows={2}
@@ -381,7 +391,9 @@ export function LeadForm() {
 
         {/* Honeypot: invisible to people, left empty by them; bots tend to fill it. */}
         <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
-          <input id={ID.website} name="website" type="text" tabIndex={-1} autoComplete="off" />
+          {tap.open && (
+            <input id={ID.website} name="website" type="text" tabIndex={-1} autoComplete="off" />
+          )}
         </div>
 
         <div className="grid gap-1.5">

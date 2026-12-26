@@ -12,8 +12,8 @@ const RATINGS: { value: string; source: string; note: string; ariaLabel: string 
   {
     value: "98%",
     source: "Рекомендують · Facebook",
-    note: "Point Camp · 64 відгуки",
-    ariaLabel: "98% рекомендують у Facebook, 64 відгуки",
+    note: "сторінка Point Camp",
+    ariaLabel: "98% рекомендують у Facebook",
   },
 ];
 

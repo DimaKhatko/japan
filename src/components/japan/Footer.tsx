@@ -5,12 +5,12 @@ import { Subscribe } from "./Subscribe";
 /* ---------- Copy and data (edit here) */
 
 const COPY = {
-  motto: "Подорож, яку згадуватимуть усією родиною.",
+  motto: "Подорож, яку згадуватимете ще довго.",
   description:
     SITE_STAGE === "teaser"
       ? "Сімейна подорож до Японії навесні 2027. Програма зʼявиться на цій сторінці."
-      : `Сімейна подорож до Японії: Токіо, Кавагутіко, Кіото. ${TRIP_DATES}.`,
-  copyright: "© 2026 PointCamp. Усі права захищені.",
+      : `Сімейна подорож до Японії: Токіо, Осака, Фудзі, Нара, Кіото. ${TRIP_DATES}.`,
+  copyright: "© PointCamp, 2011–2026",
   privacy: {
     href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
     text: "Обробка персональних даних",
@@ -26,13 +26,24 @@ const SECTIONS: { href: string; text: string }[] = [
   { href: "#faq", text: "Питання" },
 ];
 
-const CONTACTS: { href: string; text: string }[] = [
-  { href: "tel:+380992217373", text: "+38 099 221 73 73" },
-  { href: "tel:+380662217373", text: "+38 066 221 73 73" },
-  { href: "https://t.me/point_camp", text: "Telegram" },
-  { href: "viber://chat?number=%2B380662217373", text: "Viber" },
-  { href: "https://wa.me/380662217373", text: "WhatsApp" },
-  { href: "mailto:contact@pointcamp.com.ua", text: "contact@pointcamp.com.ua" },
+/** 24×24 stroke icons (the same set as on the summer Japan landing). */
+const ICON = {
+  phone:
+    "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z",
+  telegram: "M22 2 11 13M22 2 15 22 11 13 2 9 22 2z",
+  viber:
+    "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",
+  whatsapp: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
+  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7 12 12 2 7",
+};
+
+const CONTACTS: { href: string; text: string; icon: string }[] = [
+  { href: "tel:+380992217373", text: "+38 099 221 73 73", icon: ICON.phone },
+  { href: "tel:+380662217373", text: "+38 066 221 73 73", icon: ICON.phone },
+  { href: "https://t.me/Point_camp_Yana", text: "Telegram", icon: ICON.telegram },
+  { href: "viber://chat?number=%2B380992217373", text: "Viber", icon: ICON.viber },
+  { href: "https://wa.me/380992217373", text: "WhatsApp", icon: ICON.whatsapp },
+  { href: "mailto:contact@pointcamp.com.ua", text: "contact@pointcamp.com.ua", icon: ICON.mail },
 ];
 
 const SOCIALS: { href: string; text: string }[] = [
@@ -43,24 +54,49 @@ const SOCIALS: { href: string; text: string }[] = [
 
 /** The only place where other programmes are mentioned. */
 const OTHER_PROGRAMS: { href: string; text: string }[] = [
+  { href: "https://japan.pointcamp.com.ua/", text: "Літо в Японії для підлітків" },
   { href: "https://korea.pointcamp.com.ua/", text: "Весняні канікули в Кореї" },
-  { href: "https://croatia.pointcamp.com.ua/", text: "Літній табір у Хорватії" },
-  { href: "https://winter.pointcamp.com.ua/", text: "Зимовий табір у Словаччині" },
+  { href: "https://family.pointcamp.com.ua/", text: "Сімейний кемп у Хорватії" },
+  { href: "https://croatia.pointcamp.com.ua/", text: "Дитячий кемп у Хорватії" },
+  { href: "https://winter.pointcamp.com.ua/", text: "Зимовий кемп у Словаччині" },
 ];
 
 /** http(s) links open in a new tab; anchors, tel:, viber: and mailto: stay in this one. */
 const linkTarget = (href: string) =>
   /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
-const HEADING = "m-0 font-mono text-[11px] font-normal tracking-widest text-sakura uppercase";
+const HEADING = "m-0 font-mono text-xs font-normal tracking-wider text-sakura uppercase";
 const LINK = "text-paper/75 no-underline transition-colors hover:text-paper";
 
-function LinkList({ items }: { items: { href: string; text: string }[] }) {
+function LinkList({ items }: { items: { href: string; text: string; icon?: string }[] }) {
   return (
     <ul className="mt-4 mb-0 list-none space-y-2.5 p-0 text-sm">
       {items.map((item) => (
         <li key={item.href}>
-          <a href={item.href} {...linkTarget(item.href)} className={LINK}>
+          <a
+            href={item.href}
+            {...linkTarget(item.href)}
+            className={`${LINK} inline-flex items-center gap-3`}
+          >
+            {item.icon && (
+              <span
+                aria-hidden="true"
+                className="flex size-8 flex-none items-center justify-center border border-paper/25 text-sakura"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={item.icon} />
+                </svg>
+              </span>
+            )}
             {item.text}
           </a>
         </li>

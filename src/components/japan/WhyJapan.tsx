@@ -1,32 +1,39 @@
+import { MAX_GROUP_SIZE } from "@/lib/trip";
 import { Eyebrow, H2, Mark, Photo, Reg, Section } from "./ui";
 
 /* ---------- Copy and data (edit here) */
 
 const REASONS: { kanji: string; title: string; text: string; tile: string }[] = [
   {
-    kanji: "安",
-    title: "Безпека",
-    text: "Країна, де довіра є основою життя.",
+    kanji: "荷",
+    title: "Валізи їдуть окремо",
+    text: "Між Токіо й Осакою їх везе служба доставки. Ви сідаєте в сінкансен із рюкзаком.",
     tile: "bg-ink text-paper",
   },
   {
-    kanji: "質",
-    title: "Передбачувана якість",
-    text: "Високий рівень сервісу в кожній деталі.",
+    kanji: "車",
+    title: "Свій автобус на два дні",
+    text: "До Фудзі та до храмів Кіото їдемо без пересадок.",
     tile: "bg-sakura text-ink",
   },
   {
-    kanji: "心",
-    title: "Глибина культури",
-    text: "Кожна поїздка відкриває нові грані.",
+    kanji: "組",
+    title: "Невелика група",
+    text: `Від 12 до ${MAX_GROUP_SIZE} гостей. Легко познайомитися, і на жодній станції ніхто не губиться.`,
+    tile: "bg-sakura/40 text-ink",
+  },
+  {
+    kanji: "子",
+    title: "Дітям теж цікаво",
+    text: "Tokyo Disneyland на цілий день, teamLab Planets і олені в Нарі.",
     tile: "bg-paper text-ink",
   },
 ];
 
 /**
- * Why Japan (#why-japan): heading with the «7/10» stat card on the left, three reasons as
- * hairline rows with kanji tiles on the right; then the omotenashi block (tall framed
- * photo + copy) inside the same section rhythm.
+ * Why Japan with us (#why-japan): heading with the «2 готелі» card on the left, four comfort
+ * facts of this trip as hairline rows with kanji tiles on the right (they replaced the generic
+ * reasons and the unsourced «7/10» on 26.12.2026); then the omotenashi block.
  */
 export function WhyJapan() {
   return (
@@ -34,17 +41,17 @@ export function WhyJapan() {
       <Section id="why-japan" jp="日本">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:pr-8">
           <div className="lg:col-span-5">
-            <Eyebrow jp="日本">Чому Японія</Eyebrow>
-            <h2 className={`mt-3 ${H2}`}>Японія — країна, куди хочеться повернутися</h2>
+            <Eyebrow jp="日本">Комфорт</Eyebrow>
+            <h2 className={`mt-3 ${H2}`}>Перша Японія без поспіху</h2>
 
             <div className="ed-frame mt-8 p-7">
               <Reg />
-              <p className="m-0 text-6xl leading-none font-extrabold sm:text-7xl">
-                <Mark>7/10</Mark>
+              <p className="m-0 text-5xl leading-none font-extrabold sm:text-6xl">
+                <Mark>2 готелі</Mark>
               </p>
               <p className="mt-4 mb-0 text-sm leading-relaxed text-muted sm:text-base">
-                мандрівників відвідують Японію вдруге та більше. Це один із найвищих показників у
-                світі.
+                на девʼять ночей. Розкладаєте речі в Токіо, потім в Осаці, а Фудзі, Нару й Кіото
+                дивитеся налегке.
               </p>
             </div>
           </div>
@@ -84,7 +91,7 @@ export function WhyJapan() {
                   sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
                   className="aspect-[4/5]"
                 />
-                <span className="absolute right-3 bottom-3 bg-ink px-3 py-1.5 font-mono text-[10px] tracking-widest text-paper uppercase">
+                <span className="absolute right-3 bottom-3 bg-ink px-3 py-1.5 font-mono text-[11px] tracking-wider text-paper uppercase">
                   Філософія сервісу
                 </span>
               </div>
@@ -92,7 +99,7 @@ export function WhyJapan() {
           </div>
 
           <div className="lg:col-span-7">
-            <Eyebrow jp="おもてなし">Omotenashi</Eyebrow>
+            <Eyebrow jp="おもてなし">Гостинність</Eyebrow>
             <h2 className="mt-3 mb-0 text-4xl leading-[0.98] font-extrabold tracking-[-0.025em] sm:text-6xl">
               <Mark>Омотенаші</Mark>
             </h2>

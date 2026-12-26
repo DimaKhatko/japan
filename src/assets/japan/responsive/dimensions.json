@@ -1,7 +1,27 @@
 {
+  "photo-akihabara-group": [
+    960,
+    720
+  ],
+  "photo-arrival": [
+    960,
+    600
+  ],
   "photo-coast": [
     640,
     640
+  ],
+  "photo-departure": [
+    1200,
+    750
+  ],
+  "photo-dima-group": [
+    1200,
+    960
+  ],
+  "photo-fuji-window": [
+    1040,
+    780
   ],
   "photo-group-jump": [
     800,
@@ -14,6 +34,10 @@
   "photo-group-tokyo": [
     1200,
     900
+  ],
+  "photo-kyoto-pagoda": [
+    1200,
+    960
   ],
   "photo-kyoto-yasaka": [
     1200,
@@ -51,9 +75,41 @@
     900,
     1125
   ],
+  "photo-nara-deer": [
+    1200,
+    600
+  ],
+  "photo-nara-deer-tall": [
+    680,
+    1209
+  ],
+  "photo-nara-todaiji": [
+    1200,
+    750
+  ],
   "photo-omotenashi": [
     810,
     1080
+  ],
+  "photo-osaka-evening": [
+    1200,
+    750
+  ],
+  "photo-shibuya-group": [
+    1200,
+    750
+  ],
+  "photo-shinkansen": [
+    960,
+    720
+  ],
+  "photo-shopping": [
+    1200,
+    600
+  ],
+  "photo-teamlab-lamps": [
+    1200,
+    900
   ],
   "photo-tokyo-akihabara": [
     1200,

@@ -93,8 +93,8 @@ export function Moments() {
             className="m-0 w-[260px] flex-none snap-start border border-ink bg-paper p-2.5 sm:w-[300px]"
           >
             <Photo name={frame.photo} alt={frame.alt} sizes="300px" className="aspect-[4/5]" />
-            <figcaption className="mt-2.5 flex items-center justify-between gap-3 font-mono text-[10px] tracking-widest uppercase">
-              <span className="text-muted">Frame {String(i + 1).padStart(2, "0")}</span>
+            <figcaption className="mt-2.5 flex items-center justify-between gap-3 font-mono text-[11px] tracking-wider uppercase">
+              <span className="text-muted">Кадр {String(i + 1).padStart(2, "0")}</span>
               <span className="font-semibold">{frame.title}</span>
             </figcaption>
           </figure>
