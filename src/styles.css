@@ -254,8 +254,42 @@
       color 0.2s ease;
     will-change: transform;
   }
-  .ed-btn:hover {
-    background: rgba(17, 17, 17, 0.88);
+  /* Hover only where there is a mouse: on touch it used to stick after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .ed-btn:hover {
+      background: rgba(17, 17, 17, 0.88);
+    }
+    .ed-btn--ghost:hover {
+      background: color-mix(in srgb, var(--sakura) 50%, var(--paper));
+    }
+    .ed-btn:hover > svg {
+      transform: translateX(4px);
+    }
+    .ed-round:not(:disabled):hover {
+      background: var(--sakura);
+    }
+  }
+  .ed-btn > svg {
+    flex: none;
+    transition: transform 0.25s var(--ease-editorial);
+  }
+  .ed-btn:active {
+    opacity: 0.8;
+  }
+  /* Request buttons on phones: a soft ring twice when the button appears (Reveal.tsx). */
+  @media (max-width: 767px) {
+    .ed-pulse.is-in {
+      animation: ed-pulse 1.4s var(--ease-editorial) 0.4s 2 backwards;
+    }
+  }
+  @keyframes ed-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--sakura);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 16px transparent;
+    }
   }
   .ed-btn:disabled {
     cursor: progress;
@@ -264,9 +298,6 @@
   .ed-btn--ghost {
     background: var(--paper);
     color: var(--ink);
-  }
-  .ed-btn--ghost:hover {
-    background: color-mix(in srgb, var(--sakura) 50%, var(--paper));
   }
   .ed-btn--mono {
     font-family: var(--font-mono);
@@ -289,8 +320,9 @@
     color: var(--ink);
     transition: background-color 0.2s ease;
   }
-  .ed-round:hover {
-    background: var(--sakura);
+  .ed-round:disabled {
+    cursor: default;
+    opacity: 0.35;
   }
 
   /* ---------- Mono pill tag */
@@ -324,7 +356,11 @@
     overflow: hidden;
     background: linear-gradient(135deg, #eae4d9 0%, var(--sakura) 100%);
   }
-  .ed-photo > img {
+  .ed-photo > picture {
+    display: contents;
+  }
+  .ed-photo > img,
+  .ed-photo > picture > img {
     display: block;
     width: 100%;
     height: 100%;
@@ -645,6 +681,221 @@
     display: none;
   }
 
+  /* ---------- FAQ tabs: radio inputs before the grid items, no JS */
+  .ed-tab {
+    display: flex;
+    min-height: 56px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 6px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .ed-tab__n {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  @media (min-width: 64rem) {
+    .ed-tab {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 14px 18px;
+      font-size: 16px;
+    }
+  }
+  .ed-tabpanel {
+    display: none;
+  }
+  .ed-tabs > #faq-money:checked ~ div [data-tab="money"],
+  .ed-tabs > #faq-trip:checked ~ div [data-tab="trip"],
+  .ed-tabs > #faq-life:checked ~ div [data-tab="life"] {
+    display: block;
+  }
+  .ed-tabs > #faq-money:checked ~ div [for="faq-money"],
+  .ed-tabs > #faq-trip:checked ~ div [for="faq-trip"],
+  .ed-tabs > #faq-life:checked ~ div [for="faq-life"] {
+    background: var(--sakura);
+  }
+  .ed-tabs:has(input:focus-visible) .ed-tab {
+    outline: 1px dashed var(--ink);
+    outline-offset: -5px;
+  }
+
+  /* ---------- Ticker under the hero */
+  .ed-ticker {
+    display: flex;
+    overflow: hidden;
+    border-block: 1px solid var(--ink);
+    background: var(--ink);
+    padding: 13px 0;
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ed-ticker > div {
+    display: flex;
+    flex: none;
+    animation: ed-ticker 34s linear infinite;
+  }
+  .ed-ticker span::after {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 22px 2px;
+    background: var(--sakura);
+    content: "";
+  }
+  @keyframes ed-ticker {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* ---------- Route map */
+  .ed-map-land {
+    fill: color-mix(in srgb, var(--gridline) 62%, var(--paper));
+    stroke: var(--muted);
+    stroke-width: 0.35;
+  }
+  .ed-map-train {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+  .ed-map-trip path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+  }
+  .ed-map-base,
+  .ed-map-day {
+    fill: var(--ink);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  .ed-map-day {
+    fill: var(--paper);
+  }
+  .ed-map-halo {
+    fill: var(--sakura);
+    stroke: var(--ink);
+    stroke-width: 0.8;
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+  .ed-map-stop[data-active] .ed-map-halo {
+    transform: scale(1);
+  }
+  .ed-map-stop text {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Day ribbon (Program.tsx): the card in the centre is the active day */
+  .ed-days {
+    --day-w: min(78vw, 330px);
+    --day-gap: 16px;
+    display: flex;
+    gap: var(--day-gap);
+    margin: 32px -20px 0;
+    overflow-x: auto;
+    padding: 4px calc(50% - var(--day-w) / 2) 10px;
+    scroll-snap-type: x mandatory;
+  }
+  .ed-day {
+    display: flex;
+    width: var(--day-w);
+    flex: none;
+    flex-direction: column;
+    scroll-snap-align: center;
+  }
+  .ed-day__date {
+    margin: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .ed-day__date > span {
+    padding: 2px 8px;
+    transition: background-color 0.25s ease;
+  }
+  .ed-day[data-on] .ed-day__date > span {
+    background: var(--sakura);
+  }
+  .ed-day__rail {
+    position: relative;
+    display: flex;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 12px;
+  }
+  .ed-day__rail::before {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--day-gap) / -2);
+    left: calc(var(--day-gap) / -2);
+    border-top: 1px solid var(--ink);
+    content: "";
+  }
+  .ed-day:first-child .ed-day__rail::before {
+    left: 50%;
+  }
+  .ed-day:last-child .ed-day__rail::before {
+    right: 50%;
+  }
+  .ed-day__rail > i {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition:
+      transform 0.3s var(--ease-editorial),
+      background-color 0.3s ease;
+  }
+  .ed-day[data-on] .ed-day__rail > i {
+    background: var(--sakura);
+    transform: scale(1.55);
+  }
+  .ed-day__card {
+    flex: 1;
+    transition: transform 0.3s var(--ease-editorial);
+  }
+  .ed-day[data-on] .ed-day__card {
+    transform: translateY(-6px);
+  }
+  @media (min-width: 40rem) {
+    .ed-days {
+      margin-inline: -32px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .ed-days {
+      --day-gap: 22px;
+      margin: 48px -40px 0;
+      /* Opens with 1 April (the second card) in the centre and the departure on its left. */
+      padding-left: calc(50% - var(--day-w) * 1.5 - var(--day-gap));
+    }
+  }
+
   /* ---------- Filmstrip */
   .ed-noscroll {
     scrollbar-width: none;
@@ -664,7 +915,11 @@
     .ed-seal,
     .ed-box,
     .ed-box svg,
-    .ed-btn {
+    .ed-btn,
+    .ed-ticker > div,
+    .ed-map-halo,
+    .ed-day__card,
+    .ed-day__rail > i {
       animation: none;
       transition: none;
     }

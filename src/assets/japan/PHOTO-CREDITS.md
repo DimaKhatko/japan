@@ -46,3 +46,5 @@ Added from `DimaKhatko/japan-summer` (PointCamp's own photos of the 2026 trips; 
 | photo-shopping | spare | photo-shopping |
 
 No longer on the full page (files kept): photo-kyoto-yasaka (still on the teaser), photo-tokyo-neon, photo-tokyo-akihabara, photo-tokyo-shibuya, photo-tokyo-teamlab, photo-tokyo-skyline, photo-coast. 4 and 8 April have no own photo: kanji plates. `og-image.jpg` is a shot of the finished desktop hero without the price.
+
+Second pass, 26.12.2026, also from `japan-summer`: photo-review-3, -4, -5, -6 (reviews; 4 and 5 spare), photo-review-video-liza and video/review-liza.mp4 (video review of Ліза, sent by Dima), photo-sushi, photo-luggage (photo-day-10 there), and the vertical crops photo-akihabara-tall, -shinkansen-tall, -shopping-tall, -sushi-tall, -teamlab-tall. photo-shopping is now in «Що чекає». photo-moment-02 … 08 are spare. Coastline of the route map: Natural Earth 1:10m, public domain.

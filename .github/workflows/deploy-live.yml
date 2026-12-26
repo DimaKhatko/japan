@@ -1,0 +1,26 @@
+# LIVE domain https://sakura.pointcamp.com.ua. Only after Dima's "ok".
+# Runs when a line is added to .github/live-releases.md, or by the "Run workflow" button.
+name: Deploy to LIVE domain
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/live-releases.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      config: firebase.json
+      only: hosting:sakura
+    secrets: inherit

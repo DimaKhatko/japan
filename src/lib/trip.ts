@@ -25,9 +25,8 @@ export const TEASER_PAGE_DESCRIPTION =
 export const TEASER_INDEXABLE = true;
 
 /**
- * Public address, used by canonical, OG, JSON-LD and the sitemap. PROVISIONAL: proposed by the
- * Trips department, Dima has not chosen it yet and the subdomain does not exist. Change it here
- * and in the Sitemap line of public/robots.txt.
+ * Public address (Dima, 26.12.2026), used by canonical, OG, JSON-LD and the sitemap. The Sitemap
+ * line of public/robots.txt repeats it. The subdomain is connected on launch day.
  */
 export const SITE_URL = "https://sakura.pointcamp.com.ua/";
 
@@ -76,7 +75,8 @@ export const BALANCE_TEXT = `${BALANCE_EUR} €`;
  * Trips department's estimate; visa: as on the summer Japan landing). Dima confirms them
  * before launch.
  */
-export const FLIGHT_TEXT = "1200–1500 €";
+export const FLIGHT_FROM_EUR = 1200;
+export const FLIGHT_TEXT = `${FLIGHT_FROM_EUR}–1500 €`;
 export const VISA_EUR = 150;
 export const MEALS_EUR = 250;
 
@@ -88,6 +88,12 @@ export const PRICE_EXTRAS: { text: string; note: string }[] = [
   { text: "Дорога до міста вильоту", note: "залежить від міста" },
   { text: "Інтернет, покупки, особисті витрати", note: "на ваш розсуд" },
 ];
+
+/**
+ * «Орієнтовно разом»: price + flight + visa + the other meals, per person. Without the
+ * insurance, the road to the departure city and shopping (no figures for them).
+ */
+export const TRIP_BUDGET = `від ${(PRICE_EUR ?? 0) + FLIGHT_FROM_EUR + VISA_EUR + MEALS_EUR} €`;
 
 /** Included in the price (Price checklist). */
 export const PRICE_INCLUDED: string[] = [

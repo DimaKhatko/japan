@@ -1,7 +1,8 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { Dock } from "./Dock";
 import { Header } from "./Header";
-import { Hero } from "./Hero";
+import { Hero, Ticker } from "./Hero";
+import { Reveal } from "./Reveal";
 
 /*
  * The whole landing (SITE_STAGE = "full"). Every section after the Hero is a lazy chunk;
@@ -14,11 +15,11 @@ const lazySection = <K extends string>(load: () => Promise<Record<K, () => React
 const About = lazySection(() => import("./About"), "About");
 const WhyUs = lazySection(() => import("./WhyUs"), "WhyUs");
 const Reviews = lazySection(() => import("./Reviews"), "Reviews");
-const WhyJapan = lazySection(() => import("./WhyJapan"), "WhyJapan");
+const Highlights = lazySection(() => import("./Highlights"), "Highlights");
+const Omotenashi = lazySection(() => import("./Omotenashi"), "Omotenashi");
 const RouteSection = lazySection(() => import("./Route"), "Route");
 const Program = lazySection(() => import("./Program"), "Program");
 const Price = lazySection(() => import("./Price"), "Price");
-const Moments = lazySection(() => import("./Moments"), "Moments");
 const Faq = lazySection(() => import("./Faq"), "Faq");
 const FinalCTA = lazySection(() => import("./FinalCTA"), "FinalCTA");
 const Footer = lazySection(() => import("./Footer"), "Footer");
@@ -34,6 +35,10 @@ export function FullPage() {
       <Header />
       <main className="mx-auto max-w-7xl border-x border-gridline bg-paper/60">
         <Hero />
+        <Ticker />
+        <Deferred>
+          <Highlights />
+        </Deferred>
         <Deferred>
           <About />
         </Deferred>
@@ -44,19 +49,16 @@ export function FullPage() {
           <Reviews />
         </Deferred>
         <Deferred>
-          <WhyJapan />
-        </Deferred>
-        <Deferred>
           <RouteSection />
         </Deferred>
         <Deferred>
           <Program />
         </Deferred>
         <Deferred>
-          <Price />
+          <Omotenashi />
         </Deferred>
         <Deferred>
-          <Moments />
+          <Price />
         </Deferred>
         <Deferred>
           <Faq />
@@ -69,6 +71,7 @@ export function FullPage() {
         <Footer />
       </Deferred>
       <Dock />
+      <Reveal />
     </div>
   );
 }

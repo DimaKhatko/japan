@@ -3,7 +3,7 @@ import { PRICE_EUR, PRICE_TEXT, TRIP_DATES_SHORT } from "@/lib/trip";
 
 /** Sections tracked by the desktop dock, in page order. */
 const LINKS: { id: string; label: string }[] = [
-  { id: "about", label: "Про подорож" },
+  { id: "highlights", label: "Що чекає" },
   { id: "route", label: "Маршрут" },
   { id: "program", label: "Програма" },
   { id: "price", label: "Вартість" },

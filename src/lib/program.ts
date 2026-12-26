@@ -22,8 +22,6 @@ export type RouteStop = {
   /** Preview photo (src/assets/japan). */
   photo: string;
   alt: string;
-  /** Position on the 320×180 mini map. */
-  node: { x: number; y: number; labelDx: number; labelDy: number };
 };
 
 export const ROUTE_STOPS: RouteStop[] = [
@@ -37,7 +35,6 @@ export const ROUTE_STOPS: RouteStop[] = [
     text: "Живемо в Сінагаві. Звідси їздимо на Сібую, в Асакусу й Акіхабару, у teamLab Planets і Tokyo Disneyland. Сюди ж повертаємося в останній вечір.",
     photo: "photo-shibuya-group",
     alt: "Група PointCamp із прапором Японії на перехресті Сібуя",
-    node: { x: 262, y: 70, labelDx: 0, labelDy: -12 },
   },
   {
     id: "fuji",
@@ -49,7 +46,6 @@ export const ROUTE_STOPS: RouteStop[] = [
     text: "Джерела Осіно-Хаккай, озеро Кавагутіко й село Сайко. Канатна дорога і вид на Фудзі — якщо дозволить погода.",
     photo: "photo-fuji-window",
     alt: "Засніжена вершина Фудзі, фото з вікна",
-    node: { x: 222, y: 80, labelDx: -8, labelDy: -12 },
   },
   {
     id: "osaka",
@@ -61,7 +57,6 @@ export const ROUTE_STOPS: RouteStop[] = [
     text: "Живемо в районі Умеда. Нара й Кіото звідси зовсім близько, тож валізи більше не збираємо. Останній ранок в Осаці вільний.",
     photo: "photo-osaka-evening",
     alt: "Група PointCamp на вечірній набережній в Осаці",
-    node: { x: 112, y: 122, labelDx: -26, labelDy: 4 },
   },
   {
     id: "nara",
@@ -73,7 +68,6 @@ export const ROUTE_STOPS: RouteStop[] = [
     text: "Спільний обід, храм Тодай-дзі та олені, які вільно гуляють парком.",
     photo: "photo-nara-deer",
     alt: "Олень у парку Нари серед учасників поїздки",
-    node: { x: 144, y: 130, labelDx: 18, labelDy: 14 },
   },
   {
     id: "kyoto",
@@ -85,24 +79,18 @@ export const ROUTE_STOPS: RouteStop[] = [
     text: "Перший день — храми зі своїм автобусом і гідом: Дайго-дзі, Стежка філософа, Срібний павільйон. Другий — тиха Оку-Сага й чайна церемонія.",
     photo: "photo-kyoto-pagoda",
     alt: "Пагода Ясака в Кіото ввечері",
-    node: { x: 136, y: 100, labelDx: 0, labelDy: -12 },
   },
 ];
 
-/** How we travel, shown under the route heading. */
-export const ROUTE_LEGS: { route: string; how: string }[] = [
-  { route: "Токіо → Осака → Токіо", how: "сінкансен" },
-  { route: "Фудзі та храми Кіото", how: "свій автобус" },
-  { route: "Нара й Оку-Сага", how: "поїзд" },
-];
-
 export type ProgramDay = {
+  /** Label on the rail above the card. */
   date: string;
-  /** Filter pills: every place this day belongs to. */
+  /** Places of the day; the first one lights up in the place pills. Empty = not in Japan yet. */
   cities: CityId[];
   title: string;
-  text: string;
-  tags: string[];
+  /** How we travel, and «гід» on the guide's days. */
+  how: string;
+  points: string[];
   /** Our own photo, or a kanji plate where there is no photo of the place yet. */
   photo: string | null;
   kanji?: string;
@@ -111,11 +99,24 @@ export type ProgramDay = {
 
 export const PROGRAM_DAYS: ProgramDay[] = [
   {
+    date: "31 березня, ср",
+    cities: [],
+    title: "Виліт з Європи",
+    how: "Літак",
+    points: ["Щоб 1 квітня бути в Токіо, вилітаєте напередодні", "Рейс допоможемо обрати"],
+    photo: "photo-departure",
+    alt: "Учасниці PointCamp в аеропорту перед вильотом",
+  },
+  {
     date: "1 квітня, чт",
     cities: ["tokyo"],
     title: "Приліт і Сінагава",
-    text: "Поїздом з аеропорту їдемо до готелю в Сінагаві. Увечері — коротка прогулянка районом, щоб звикнути до міста.",
-    tags: ["Поїзд", "Suica"],
+    how: "Поїзд з аеропорту",
+    points: [
+      "Картка Suica на метро й поїзди",
+      "Заселення в районі Сінагава",
+      "Коротка вечірня прогулянка",
+    ],
     photo: "photo-arrival",
     alt: "Група PointCamp із валізами на вокзалі в Японії",
   },
@@ -123,8 +124,13 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "2 квітня, пт",
     cities: ["tokyo"],
     title: "teamLab, Харадзюку й Сібуя",
-    text: "Зранку — цифрові інсталяції teamLab Planets. Далі святилище Мейдзі, Харадзюку, перехрестя Сібуя, оглядовий майданчик Shibuya Sky і спільні суші.",
-    tags: ["Гід", "teamLab Planets", "Shibuya Sky"],
+    how: "Метро · з гідом",
+    points: [
+      "Зранку — інсталяції teamLab Planets",
+      "Святилище Мейдзі й Харадзюку",
+      "Перехрестя Сібуя і майданчик Shibuya Sky",
+      "Спільні суші в Sushizanmai",
+    ],
     photo: "photo-teamlab-lamps",
     alt: "Учасники PointCamp серед ламп в інсталяції teamLab",
   },
@@ -132,8 +138,8 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "3 квітня, сб",
     cities: ["tokyo"],
     title: "Асакуса, Уено й Акіхабара",
-    text: "Старий Токіо в Асакусі, парк Уено, а після них — Акіхабара з поверхами аніме, манги та ігор.",
-    tags: ["Гід", "Асакуса", "Акіхабара"],
+    how: "Метро · з гідом",
+    points: ["Асакуса: старий Токіо", "Парк Уено", "Акіхабара: аніме, манга й ігри"],
     photo: "photo-akihabara-group",
     alt: "Група PointCamp біля станції Акіхабара",
   },
@@ -141,8 +147,8 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "4 квітня, нд",
     cities: ["tokyo"],
     title: "Tokyo Disneyland",
-    text: "Цілий день у парку. Квитки входять у вартість, їдемо поїздом.",
-    tags: ["Цілий день", "Квитки включено"],
+    how: "Поїзд",
+    points: ["Цілий день у парку", "Квитки входять у вартість"],
     photo: null,
     kanji: "夢",
     alt: "Tokyo Disneyland",
@@ -151,17 +157,27 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "5 квітня, пн",
     cities: ["fuji"],
     title: "День біля Фудзі",
-    text: "Своїм автобусом: джерела Осіно-Хаккай, озеро Кавагутіко, село Сайко і спільний обід. Канатна дорога й вид на Фудзі — якщо дозволить погода.",
-    tags: ["Свій автобус", "Спільний обід"],
+    how: "Свій автобус",
+    points: [
+      "Джерела Осіно-Хаккай",
+      "Озеро Кавагутіко й село Сайко",
+      "Спільний обід",
+      "Канатна дорога і вид на Фудзі — якщо дозволить погода",
+    ],
     photo: "photo-fuji-window",
     alt: "Засніжена вершина Фудзі, фото з вікна",
   },
   {
     date: "6 квітня, вт",
-    cities: ["osaka", "nara"],
+    cities: ["nara", "osaka"],
     title: "Осака й Нара",
-    text: "Зранку — сінкансен до Осаки, валізи їдуть окремо. Потім поїздом до Нари: спільний обід, храм Тодай-дзі й олені в парку.",
-    tags: ["Сінкансен", "Спільний обід"],
+    how: "Сінкансен і поїзд",
+    points: [
+      "Зранку до Осаки, валізи їдуть окремо",
+      "Спільний обід у Нарі",
+      "Храм Тодай-дзі",
+      "Олені, які вільно гуляють парком",
+    ],
     photo: "photo-nara-todaiji",
     alt: "Група PointCamp біля храму Тодай-дзі в Нарі",
   },
@@ -169,8 +185,13 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "7 квітня, ср",
     cities: ["kyoto"],
     title: "Храми Кіото",
-    text: "Своїм автобусом і з гідом: храм Дайго-дзі, Стежка філософа, Срібний павільйон. Кійомідзу-дера і Гіон — якщо вистачить часу.",
-    tags: ["Гід", "Свій автобус"],
+    how: "Свій автобус · з гідом",
+    points: [
+      "Храм Дайго-дзі",
+      "Стежка філософа",
+      "Срібний павільйон",
+      "Кійомідзу-дера і Гіон — якщо вистачить часу",
+    ],
     photo: "photo-kyoto-pagoda",
     alt: "Пагода Ясака в Кіото ввечері",
   },
@@ -178,8 +199,8 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "8 квітня, чт",
     cities: ["kyoto"],
     title: "Оку-Сага і чайна церемонія",
-    text: "Поїздом до тихої околиці Кіото: храми Отагі й Адасіно. Після них — чайна церемонія.",
-    tags: ["Поїзд", "Чайна церемонія"],
+    how: "Поїзд",
+    points: ["Тиха околиця Кіото", "Храми Отагі й Адасіно", "Чайна церемонія"],
     photo: null,
     kanji: "茶",
     alt: "Чайна церемонія в Кіото",
@@ -188,18 +209,18 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "9 квітня, пт",
     cities: ["osaka", "tokyo"],
     title: "Повернення до Токіо",
-    text: "Вільний ранок в Осаці. Потім сінкансен до Токіо, час на покупки і прощальна вечеря.",
-    tags: ["Сінкансен", "Прощальна вечеря"],
+    how: "Сінкансен",
+    points: ["Вільний ранок в Осаці", "Дорога до Токіо", "Час на покупки", "Прощальна вечеря"],
     photo: "photo-shinkansen",
     alt: "Сінкансен біля платформи",
   },
   {
     date: "10 квітня, сб",
     cities: ["tokyo"],
-    title: "Виліт",
-    text: "Виселяємося з готелю і їдемо поїздом до аеропорту.",
-    tags: ["Поїзд", "Аеропорт"],
-    photo: "photo-departure",
-    alt: "Учасниці PointCamp в аеропорту перед вильотом",
+    title: "Дорога додому",
+    how: "Поїзд в аеропорт",
+    points: ["Виселяємося з готелю", "Їдемо до аеропорту"],
+    photo: "photo-luggage",
+    alt: "Учасники PointCamp із валізами на вокзалі",
   },
 ];

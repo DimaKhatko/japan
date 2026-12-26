@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "target": "japan-family",
+    "target": "sakura",
     "public": "dist/client",
     "ignore": [
       "firebase.json",

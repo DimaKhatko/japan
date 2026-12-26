@@ -10,8 +10,9 @@ const preloadMenu = () => void loadMenu();
 
 /** Section anchors of the desktop nav (from xl) and of the mobile menu. */
 const NAV_LINKS: readonly { href: string; label: string }[] = [
-  { href: "#about", label: "Про подорож" },
-  { href: "#why", label: "Чому з нами" },
+  { href: "#highlights", label: "Що чекає" },
+  { href: "#why", label: "Супровід" },
+  { href: "#reviews", label: "Відгуки" },
   { href: "#route", label: "Маршрут" },
   { href: "#program", label: "Програма" },
   { href: "#price", label: "Вартість" },
@@ -112,6 +113,10 @@ export function Header() {
             href="#form"
           >
             Залишити заявку
+          </a>
+
+          <a className="ed-btn min-h-11 flex-none px-4 py-2 text-sm md:hidden" href="#form">
+            Заявка
           </a>
 
           <button

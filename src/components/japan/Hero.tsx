@@ -8,40 +8,50 @@ import {
   TRIP_TITLE_LINES,
   TRIP_TITLE_MARK,
 } from "@/lib/trip";
-import { Marginalia, Photo, Reg, prefersReducedMotion } from "./ui";
+import { Arrow, Marginalia, Photo, Reg, prefersReducedMotion } from "./ui";
 
 /* ---------- Copy and data (edit here) */
 
 const STATUS = "Весна 2027 · набір триває";
-const PHONE = { href: "tel:+380992217373", text: "+38 099 221 73 73" };
 
 /** Scenes of the framed photo: button label, photo (null = «[ФОТО]»), alt, coordinate pill. */
-const SCENES: { label: string; photo: string | null; alt: string; coords: string }[] = [
+const SCENES: {
+  label: string;
+  photo: string | null;
+  alt: string;
+  coords: string;
+  position?: string;
+}[] = [
   {
     label: "Кіото",
     photo: "photo-kyoto-pagoda",
     alt: "Пагода Ясака в Кіото ввечері",
     coords: "34.9985° N · KYOTO",
+    position: "object-[50%_38%] lg:object-center",
   },
   {
     label: "Токіо",
     photo: "photo-group-jump",
     alt: "Група PointCamp стрибає на площі в Токіо на тлі хмарочосів",
     coords: "35.6852° N · TOKYO",
+    position: "object-[50%_62%] lg:object-center",
   },
   {
     label: "Нара",
     photo: "photo-nara-deer-tall",
     alt: "Олень у парку Нари серед учасників поїздки",
     coords: "34.6851° N · NARA",
+    position: "object-[50%_78%] lg:object-center",
   },
 ];
 
 const SCRAMBLE_POOL = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /**
- * Hero (#top): status pill, display h1 with the sakura highlighter, mono fact line, lead,
- * CTAs, and the framed 4:5 photo with a three-scene switcher and a coordinate pill whose
+ * Hero (#top): status pill, display h1 with the sakura highlighter, the ticket line (dates,
+ * price, request button), lead and trust line. On phones the photo comes right after the h1 and
+ * the ticket line after it, so the first screen holds the picture, the dates and the price (as
+ * on the summer Japan landing). From lg: text on the left, the framed 4:5 photo on the right, a three-scene switcher and a coordinate pill whose
  * text scrambles into place on every switch. A tap on the photo itself shows the next scene
  * (counter «1/3» in the corner), so the trick works on phones too.
  */
@@ -87,18 +97,18 @@ export function Hero() {
     <section
       id="top"
       data-section="top"
-      className="relative border-b border-ink px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24 lg:px-10"
+      className="relative border-b border-ink px-5 pt-5 pb-12 sm:px-8 sm:pt-12 sm:pb-20 lg:px-10"
     >
       <Marginalia>春の日本</Marginalia>
 
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:pr-8">
-        <div className="lg:col-span-7">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase sm:text-[11px]">
+      <div className="grid grid-cols-1 items-center gap-x-10 gap-y-6 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:pr-8">
+        <div className="lg:col-span-7 lg:row-start-2">
+          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase">
             <span aria-hidden="true" className="size-2 flex-none rounded-full bg-jpred" />
             <span>{STATUS}</span>
           </p>
 
-          <h1 className="mt-6 mb-0 text-[clamp(2.25rem,11.5vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.025em] uppercase sm:text-6xl xl:text-[72px]">
+          <h1 className="mt-4 mb-0 text-[clamp(2.1rem,10.6vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.025em] uppercase sm:mt-6 sm:text-6xl xl:text-[72px]">
             {/* The trailing space keeps the words apart for crawlers and copy-paste: the lines are
                     block spans, so without it the heading text reads as one word. */}
             {TRIP_TITLE_LINES.slice(0, -1).map((line) => (
@@ -111,28 +121,10 @@ export function Hero() {
               <span className="ed-mark ed-mark--intro">{TRIP_TITLE_MARK}</span>
             </span>
           </h1>
-
-          <p className="mt-7 mb-0 border-y border-ink/25 py-3 font-mono text-xs font-medium tracking-[0.08em] uppercase sm:text-sm">
-            {TRIP_DATES} · {TRIP_DAYS} днів / {TRIP_NIGHTS} ночей ·{" "}
-            <span className="whitespace-nowrap">{PRICE_TEXT}</span>
-          </p>
-
-          <p className="mt-5 mb-0 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {TRIP_SUMMARY}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-            <a className="ed-btn" data-magnetic="" href="#form">
-              Залишити заявку
-            </a>
-            <a className="ed-btn ed-btn--ghost ed-btn--mono" href={PHONE.href}>
-              {PHONE.text}
-            </a>
-          </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="ed-frame p-2.5 sm:p-3">
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1">
+          <div className="ed-frame p-2 sm:p-3">
             <Reg />
             <button
               type="button"
@@ -145,7 +137,8 @@ export function Hero() {
                 name={current.photo}
                 alt={current.alt}
                 sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
-                className="aspect-[4/5] w-full"
+                className="aspect-[16/11] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
+                imgClassName={current.position}
                 priority={scene === 0}
               />
               <span
@@ -168,7 +161,7 @@ export function Hero() {
             <div
               role="group"
               aria-label="Фото з маршруту"
-              className="mt-3 grid grid-cols-3 gap-2 font-mono text-[11px] tracking-wider uppercase"
+              className="mt-3 hidden grid-cols-3 gap-2 font-mono text-[11px] tracking-wider uppercase sm:grid"
             >
               {SCENES.map((item, i) => (
                 <button
@@ -186,7 +179,78 @@ export function Hero() {
             </div>
           </div>
         </div>
+
+        <div className="lg:col-span-7 lg:row-start-3">
+          {/* Ticket line: when, how much, the request button. In the first phone screen. */}
+          <div className="ed-frame grid grid-cols-2 sm:grid-cols-[1.25fr_1fr_auto] lg:grid-cols-2 xl:grid-cols-[1.25fr_1fr_auto]">
+            <Reg />
+            <p className="m-0 p-4 sm:p-5">
+              <span className="block text-[13px] text-muted">Коли</span>
+              <span className="mt-1 block text-lg leading-tight font-extrabold sm:whitespace-nowrap">
+                {TRIP_DATES}
+              </span>
+              <span className="mt-1 block text-[13px] text-muted">
+                {TRIP_DAYS} днів / {TRIP_NIGHTS} ночей
+              </span>
+            </p>
+            <p className="m-0 border-l border-gridline p-4 sm:p-5">
+              <span className="block text-[13px] text-muted">Вартість</span>
+              <span className="mt-1 block text-lg leading-tight font-extrabold whitespace-nowrap">
+                {PRICE_TEXT}
+              </span>
+              <span className="mt-1 block text-[13px] text-muted">переліт і віза окремо</span>
+            </p>
+            <div className="col-span-2 flex flex-col items-center justify-center gap-2.5 border-t border-dashed border-ink bg-sakura/30 p-4 sm:col-span-1 sm:border-t-0 sm:border-l sm:p-5 lg:col-span-2 lg:border-t lg:border-l-0 xl:col-span-1 xl:border-t-0 xl:border-l">
+              <a className="ed-btn ed-pulse w-full whitespace-nowrap" data-magnetic="" href="#form">
+                Залишити заявку <Arrow />
+              </a>
+              <a
+                className="text-sm font-semibold text-ink underline decoration-1 underline-offset-4"
+                href="#program"
+              >
+                Програма по днях
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-6 mb-0 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            {TRIP_SUMMARY}
+          </p>
+          <p className="mt-4 mb-0 flex flex-col gap-1 text-[15px] text-muted sm:flex-row sm:gap-6">
+            <span>
+              <b className="text-ink">З 2011 року</b> організовуємо кемпи й подорожі
+            </span>
+            <span>
+              <b className="text-ink">51 мандрівник</b> був із нами в Японії
+            </span>
+          </p>
+        </div>
       </div>
     </section>
+  );
+}
+
+/** Not repeated from the lead (the cities are there). */
+const TICKER = [
+  "Tokyo Disneyland",
+  "Сінкансен",
+  "teamLab Planets",
+  "Олені в Нарі",
+  "Чайна церемонія",
+  "Shibuya Sky",
+];
+
+/** Running line under the hero (decorative; everything in it is in the programme). */
+export function Ticker() {
+  return (
+    <div aria-hidden="true" className="ed-ticker">
+      {[0, 1, 2].map((copy) => (
+        <div key={copy}>
+          {TICKER.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }

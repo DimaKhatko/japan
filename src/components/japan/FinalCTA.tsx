@@ -1,9 +1,13 @@
 import { Eyebrow, H2, Marginalia, Mark } from "./ui";
+
+/** What happens after the request (Dima, 20.12.2026: PointCamp phones every lead). */
+const STEPS = ["Залишаєте контакти", "Телефонуємо вам протягом доби", "Обговорюємо всі деталі"];
+
 import { LeadForm } from "./LeadForm";
 
 /**
- * Final CTA (#contact) with the lead form (#form): centred 576 px column, a soft sakura
- * glow behind the heading, the form in a registered frame.
+ * Final CTA (#contact) with the lead form (#form): heading and the three next steps on the left,
+ * the form in a registered frame on the right (below on phones), a soft sakura glow behind.
  */
 export function FinalCTA() {
   return (
@@ -18,19 +22,25 @@ export function FinalCTA() {
         className="pointer-events-none absolute -top-24 left-1/2 h-[300px] w-[520px] max-w-full -translate-x-1/2 rounded-full bg-sakura/35 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-xl">
-        <div className="text-center">
+      <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 lg:pr-8">
+        <div className="lg:col-span-5">
           <Eyebrow jp="連絡">Заявка</Eyebrow>
-          <h2 className={`mt-3 ${H2}`}>
+          <h2 data-form-heading="" className={`mt-3 ${H2}`}>
             Хочете поїхати з нами до <Mark>Японії</Mark>?
           </h2>
-          <p className="mt-4 mb-0 text-sm text-muted sm:text-base">
-            Залиште заявку — ми зателефонуємо, відповімо на ваші запитання й розкажемо про перший
-            крок: документи на візу.
-          </p>
+          <ol className="mt-7 mb-0 list-none space-y-3.5 p-0">
+            {STEPS.map((step, i) => (
+              <li key={step} className="flex items-center gap-4 text-base font-semibold sm:text-lg">
+                <span className="flex size-9 flex-none items-center justify-center rounded-full border border-ink bg-paper text-sm">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="mt-10">
+        <div className="lg:col-span-7">
           <LeadForm />
         </div>
       </div>

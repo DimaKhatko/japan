@@ -3,6 +3,10 @@
     960,
     720
   ],
+  "photo-akihabara-tall": [
+    668,
+    1188
+  ],
   "photo-arrival": [
     960,
     600
@@ -42,6 +46,10 @@
   "photo-kyoto-yasaka": [
     1200,
     800
+  ],
+  "photo-luggage": [
+    1200,
+    750
   ],
   "photo-moment-01": [
     1000,
@@ -95,6 +103,26 @@
     1200,
     750
   ],
+  "photo-review-3": [
+    670,
+    838
+  ],
+  "photo-review-4": [
+    560,
+    460
+  ],
+  "photo-review-5": [
+    660,
+    550
+  ],
+  "photo-review-6": [
+    640,
+    640
+  ],
+  "photo-review-video-liza": [
+    1080,
+    1920
+  ],
   "photo-shibuya-group": [
     1200,
     750
@@ -103,13 +131,33 @@
     960,
     720
   ],
+  "photo-shinkansen-tall": [
+    720,
+    1280
+  ],
   "photo-shopping": [
     1200,
     600
   ],
+  "photo-shopping-tall": [
+    980,
+    1742
+  ],
+  "photo-sushi": [
+    1200,
+    900
+  ],
+  "photo-sushi-tall": [
+    780,
+    1387
+  ],
   "photo-teamlab-lamps": [
     1200,
     900
+  ],
+  "photo-teamlab-tall": [
+    1080,
+    1920
   ],
   "photo-tokyo-akihabara": [
     1200,

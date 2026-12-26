@@ -7,11 +7,12 @@ import {
   PRICE_INCLUDED,
   PRICE_TEXT,
   SINGLE_ROOM_EUR,
+  TRIP_BUDGET,
   TRIP_DATES,
   TRIP_DAYS,
   TRIP_NIGHTS,
 } from "@/lib/trip";
-import { Eyebrow, H2, Mark, Reg, Section, prefersReducedMotion } from "./ui";
+import { Arrow, Eyebrow, H2, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
 import { Subscribe } from "./Subscribe";
 
 /** Bar heights (px) of the decorative barcode on the ticket stub. */
@@ -157,13 +158,13 @@ export function Price() {
           <a
             href="#form"
             data-magnetic=""
-            className="ed-btn mt-6 w-full"
+            className="ed-btn ed-pulse mt-6 w-full"
             onMouseEnter={() => setLift(true)}
             onMouseLeave={() => setLift(false)}
             onFocus={() => setLift(true)}
             onBlur={() => setLift(false)}
           >
-            Забронювати місце
+            Залишити заявку <Arrow />
           </a>
           <dl className="mt-5 mb-0 divide-y divide-gridline text-sm">
             <div className="flex justify-between gap-4 py-2.5">
@@ -179,6 +180,15 @@ export function Price() {
               <dd className="m-0 font-semibold whitespace-nowrap">+{SINGLE_ROOM_EUR} €</dd>
             </div>
           </dl>
+          <figure className="mt-6 mb-0 hidden border border-ink bg-paper p-2 lg:block">
+            <Photo
+              name="photo-sushi"
+              alt="Учасниці поїздки за обідом із суші"
+              sizes="460px"
+              className="aspect-[16/10]"
+            />
+            <figcaption className="mt-2 text-sm text-muted">Спільний обід, Токіо, 2026</figcaption>
+          </figure>
         </aside>
 
         <div className="lg:col-span-7">
@@ -238,6 +248,12 @@ export function Price() {
                   <dd className="m-0 font-mono text-xs font-semibold sm:text-sm">{item.note}</dd>
                 </div>
               ))}
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-sakura/30 px-5 py-4">
+                <dt className="text-sm text-muted sm:text-base">
+                  Разом із перельотом, візою та їжею, орієнтовно
+                </dt>
+                <dd className="m-0 text-base font-bold whitespace-nowrap">{TRIP_BUDGET}</dd>
+              </div>
             </dl>
           </div>
 

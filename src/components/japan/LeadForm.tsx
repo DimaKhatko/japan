@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
-import { TG_CONFIRM_READY, TG_CONFIRM_URL } from "@/lib/trip";
-import { Reg, prefersReducedMotion } from "./ui";
+import { PRICE_TEXT, TG_CONFIRM_READY, TG_CONFIRM_URL, TRIP_DATES } from "@/lib/trip";
+import { Arrow, Reg, prefersReducedMotion } from "./ui";
 import { submitLead, type LeadData } from "@/lib/lead";
 import { useReplayWhenHydrated } from "@/lib/prehydration";
 import { TapField, useTapForm } from "@/lib/tap-field";
@@ -37,16 +37,17 @@ const COPY = {
     phoneInvalid: "Перевірте номер телефону, наприклад +380\u00a066\u00a0221\u00a073\u00a073.",
     emailEmpty: "Вкажіть e-mail — надішлемо на нього підтвердження заявки.",
     email: "Перевірте e-mail, наприклад olena@gmail.com.",
+    participant: "Напишіть, хто планує їхати.",
     consent: "Потрібна ваша згода на обробку персональних даних.",
   },
 };
 
-type FieldName = "name" | "phone" | "email" | "consent";
+type FieldName = "name" | "phone" | "email" | "participant" | "consent";
 type Errors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
 /** Order in which focus goes to the first invalid field. */
-const FIELD_ORDER: FieldName[] = ["name", "phone", "email", "consent"];
+const FIELD_ORDER: FieldName[] = ["name", "phone", "email", "participant", "consent"];
 
 const ID = {
   name: "lead-name",
@@ -80,6 +81,8 @@ function validateField(field: FieldName, form: HTMLFormElement): string | undefi
     case "email":
       if (!value) return COPY.errors.emailEmpty;
       return isValidEmail(value) ? undefined : COPY.errors.email;
+    case "participant":
+      return value ? undefined : COPY.errors.participant;
     case "consent":
       return data.get("consent") ? undefined : COPY.errors.consent;
   }
@@ -141,6 +144,22 @@ function launchPetals() {
     else canvas.remove();
   };
   requestAnimationFrame(draw);
+}
+
+/**
+ * After sending: the whole answer card under the header, and once more when the phone keyboard
+ * has closed (from japan-summer, 22.12.2026). Instant, never a smooth scroll.
+ */
+function showCard(card: HTMLElement | null) {
+  if (!card) return;
+  card.focus({ preventScroll: true });
+  const place = () => {
+    const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const delta = card.getBoundingClientRect().top - header - 24;
+    if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: "instant" });
+  };
+  place();
+  setTimeout(place, 400);
 }
 
 /**
@@ -215,7 +234,7 @@ export function LeadForm() {
     sendingRef.current = false;
     setStatus(result.ok ? "success" : "error");
     if (result.ok) launchPetals();
-    requestAnimationFrame(() => (result.ok ? successRef : errorRef).current?.focus());
+    requestAnimationFrame(() => showCard((result.ok ? successRef : errorRef).current));
   }
 
   /** Success → an empty form for one more lead (e.g. a second child). */
@@ -322,6 +341,9 @@ export function LeadForm() {
         className="ed-frame grid gap-5 p-6 sm:p-9"
       >
         <Reg />
+        <p className="m-0 border-b border-gridline pb-4 text-[15px] font-semibold">
+          {TRIP_DATES} · <span className="whitespace-nowrap">{PRICE_TEXT}</span>
+        </p>
         <div className={fieldClass("name")}>
           <label htmlFor={ID.name}>Імʼя</label>
           <TapField
@@ -374,7 +396,7 @@ export function LeadForm() {
           {message("email")}
         </div>
 
-        <div className="ed-field">
+        <div className={fieldClass("participant")}>
           <label htmlFor={ID.participant}>Хто планує їхати</label>
           <TapField
             as="textarea"
@@ -385,8 +407,13 @@ export function LeadForm() {
             rows={2}
             placeholder="Наприклад: мама і син, 12 років"
             autoComplete="off"
+            required
+            aria-required="true"
+            onInput={() => revalidate("participant")}
+            {...a11y("participant")}
             className="resize-none"
           />
+          {message("participant")}
         </div>
 
         {/* Honeypot: invisible to people, left empty by them; bots tend to fill it. */}
@@ -427,12 +454,18 @@ export function LeadForm() {
 
         <button
           ref={submitRef}
-          className="ed-btn min-h-14 w-full"
+          className="ed-btn ed-pulse min-h-14 w-full"
           data-magnetic=""
           type="submit"
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? COPY.submitting : COPY.submit}
+          {status === "submitting" ? (
+            COPY.submitting
+          ) : (
+            <>
+              {COPY.submit} <Arrow />
+            </>
+          )}
         </button>
       </form>
     </div>

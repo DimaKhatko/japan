@@ -70,6 +70,8 @@ export function Mark({ children, className = "" }: { children: ReactNode; classN
 type PhotoProps = {
   /** Base name of a photo in src/assets/japan (e.g. "photo-kyoto-yasaka"), or null for the placeholder. */
   name: string | null;
+  /** Vertical crop of the same scene for phones (below md). */
+  tall?: string;
   /** Large kanji on the sakura gradient where there is no photo of the place yet. */
   kanji?: string;
   alt: string;
@@ -89,6 +91,7 @@ type PhotoProps = {
  */
 export function Photo({
   name,
+  tall,
   kanji,
   alt,
   sizes,
@@ -113,21 +116,57 @@ export function Photo({
     );
   }
   const photo = responsive(name);
+  const phone = tall ? responsive(tall) : null;
+  const img = (
+    <img
+      src={photo.src}
+      srcSet={photo.srcSet}
+      sizes={sizes}
+      alt={alt}
+      width={photo.width}
+      height={photo.height}
+      className={imgClassName}
+      {...(priority
+        ? { fetchPriority: "high" as const }
+        : { loading: "lazy" as const, decoding: "async" as const })}
+    />
+  );
   return (
     <div className={`ed-photo ${className}`}>
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes={sizes}
-        alt={alt}
-        width={photo.width}
-        height={photo.height}
-        className={imgClassName}
-        {...(priority
-          ? { fetchPriority: "high" as const }
-          : { loading: "lazy" as const, decoding: "async" as const })}
-      />
+      {phone ? (
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet={phone.srcSet}
+            sizes="270px"
+            width={phone.width}
+            height={phone.height}
+          />
+          {img}
+        </picture>
+      ) : (
+        img
+      )}
     </div>
+  );
+}
+
+/** Arrow of the request buttons: slides on hover (mouse only, see .ed-btn in styles.css). */
+export function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
   );
 }
 

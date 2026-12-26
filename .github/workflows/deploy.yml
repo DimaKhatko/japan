@@ -1,0 +1,68 @@
+# Shared build + deploy. Called by deploy-test.yml and deploy-live.yml, never runs by itself.
+name: Build and deploy
+
+on:
+  workflow_call:
+    inputs:
+      config:
+        description: Firebase config file
+        required: true
+        type: string
+      only:
+        description: Value for firebase deploy --only
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Build
+        run: |
+          bun install --frozen-lockfile
+          rm -rf dist
+          bun run build
+
+      - name: Check the static page
+        run: |
+          grep -q 'id="lead-phone"' dist/client/index.html
+          grep -q 'Обговорюємо' dist/client/index.html
+          grep -q 'GTM-PGJNFD95' dist/client/index.html
+
+      - name: No Firebase key yet
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Built but NOT deployed, the secret FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 is missing"
+
+      # The key exists only in this step, after the site is built.
+      - name: Deploy
+        if: env.HAS_KEY == 'true'
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 }}
+          CONFIG: ${{ inputs.config }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-key.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_KEY
+          npx --yes firebase-tools@16.0.1 deploy --only "$ONLY" --config "$CONFIG" \
+            --project pointcamp-a1a24 --non-interactive -m "${GITHUB_SHA::7}"
+
+      # Live domain only: the test address is noindex.
+      - name: Tell Bing about the update (IndexNow)
+        if: env.HAS_KEY == 'true' && inputs.only == 'hosting:sakura'
+        run: node scripts/indexnow.mjs dist/client

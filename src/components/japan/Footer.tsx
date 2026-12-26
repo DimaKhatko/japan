@@ -18,8 +18,9 @@ const COPY = {
 };
 
 const SECTIONS: { href: string; text: string }[] = [
-  { href: "#about", text: "Про подорож" },
-  { href: "#why", text: "Чому з нами" },
+  { href: "#highlights", text: "Що чекає" },
+  { href: "#why", text: "Супровід" },
+  { href: "#reviews", text: "Відгуки" },
   { href: "#route", text: "Маршрут" },
   { href: "#program", text: "Програма" },
   { href: "#price", text: "Вартість" },
@@ -113,9 +114,16 @@ function LinkList({ items }: { items: { href: string; text: string; icon?: strin
 export function Footer() {
   return (
     <footer
-      className={`ed-cv bg-ink text-paper [--cv-h:1250px] md:pb-12 md:[--cv-h:1000px] lg:[--cv-h:680px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
+      className={`ed-cv relative overflow-hidden bg-ink text-paper [--cv-h:1250px] md:pb-12 md:[--cv-h:1000px] lg:[--cv-h:680px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
     >
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+      <span
+        lang="ja"
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 right-2 font-jp text-[300px] leading-none font-bold text-paper/5 select-none sm:text-[420px]"
+      >
+        春
+      </span>
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
         <div
           className={`grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12 ${SITE_STAGE === "full" ? "lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr]" : "lg:grid-cols-[1.4fr_1.1fr_1.1fr]"}`}
         >

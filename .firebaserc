@@ -5,8 +5,8 @@
   "targets": {
     "pointcamp-a1a24": {
       "hosting": {
-        "japan-family": [
-          "pointcamp-japan-family"
+        "sakura": [
+          "pointcamp-sakura"
         ]
       }
     }

@@ -1,0 +1,22 @@
+# Every push to main goes to https://pointcamp-sakura-test.web.app (noindex).
+name: Deploy to test address
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      config: firebase.test.json
+      only: hosting
+    secrets: inherit

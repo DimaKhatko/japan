@@ -1,9 +1,11 @@
 # CLAUDE.md — PointCamp Japan spring 2027 landing
 
-## Address: not chosen yet — read first
-- `japan.pointcamp.com.ua` (Firebase site `pointcamp-japan`) belongs to the summer teen landing, repo `DimaKhatko/japan-summer`. Never deploy this repo there, and never deploy the branches `autumn-2026` or `dev` (their config still says `pointcamp-japan`).
-- Trip sold again since 25.12.2026 (route and price approved by Dima). Proposed address `sakura.pointcamp.com.ua`: **not confirmed**, the subdomain does not exist. It is written in `SITE_URL` (`src/lib/trip.ts`; read by `src/routes/index.tsx` and `scripts/write-seo.mjs`) and in the Sitemap line of `public/robots.txt`.
-- The deploy target `japan-family` → site `pointcamp-japan-family` does **not exist** on purpose, so a deploy from here fails. When Dima picks the address: create the site, change `.firebaserc`, `firebase.json` and the `deploy` script, connect the domain, add the auto-deploy workflows as in `japan-summer` (board task №203).
+## Address and deploys — read first
+- Address: **`sakura.pointcamp.com.ua`** (Dima, 26.12.2026). **Not connected yet**: the Firebase sites do not exist and there is no key in GitHub. `SITE_URL` in `src/lib/trip.ts` (read by `src/routes/index.tsx` and `scripts/write-seo.mjs`) + the Sitemap line in `public/robots.txt`.
+- Live: `firebase.json`, target `sakura` → site `pointcamp-sakura`. Test: `firebase.test.json` → site `pointcamp-sakura-test` (`pointcamp-sakura-test.web.app`, noindex).
+- **GitHub Actions, same as `japan-summer`** (secret `FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24`; until Dima adds it, a push only builds the site and prints a warning). Every push to `main` goes to the test address; `[skip ci]` in the message skips it. The live domain **only after Dima's «ок» for this release**: add a line to `.github/live-releases.md` (created with the first release) and push it. `scripts/indexnow.mjs` runs after a live deploy.
+- One-time setup by Dima: create both sites (`firebase hosting:sites:create pointcamp-sakura --project pointcamp-a1a24`, the same for `pointcamp-sakura-test`), `firebase init hosting:github` for the key, connect the domain and its DNS record.
+- `japan.pointcamp.com.ua` (site `pointcamp-japan`) belongs to the summer teen landing, repo `DimaKhatko/japan-summer`. Never deploy this repo there, and never deploy the branches `autumn-2026` or `dev` (their config still says `pointcamp-japan`).
 
 ## Repo facts
 - Landing: trip to Japan for families, couples and adults, one group of 12–16, 1–10 April 2027. Bases Tokyo (1–6 and 9–10 April) and Osaka (6–9 April); day trips to Fuji, Nara and Kyoto.
@@ -31,21 +33,32 @@
 - Source of facts: «Семейная Япония 1–10.04.2027: контекст для лендинга» (https://claude.ai/artifact/6n8MgKc23piQCwxsJxTwFw, 25.12.2026). Its section «Чего не обещать» is binding: no promise of sakura, of the Fuji view or the ropeway, of a visa; Kiyomizu-dera and Gion only «якщо вистачить часу»; the guide is there 3 days, no name or language.
 - `src/lib/trip.ts` is the only place for facts: price 3890 € per person in a twin (one price from 6 years), single room +1470 €, advance 1500 €, balance 2390 € after the visa, group 12–16, hotels, «Оплачується окремо» (estimates of December 2026: Dima confirms them before launch; visa ≈ 150 € as on the summer landing).
 - `src/lib/program.ts`: five route stops (`base` = we sleep there) and ten days. Day 5 (Fuji) may change to Kamakura after the bus quote (board №220).
-- `src/lib/faq.ts`: 12 questions; every amount is a `trip.ts` constant.
+- `src/lib/faq.ts`: 15 questions in three tabs; every amount is a `trip.ts` constant.
 - The page is `noindex, follow` while `LAUNCHED` is false or a `[…]` placeholder remains (`NOINDEX_REASONS`).
 
 ## Page structure of the full landing (`src/components/japan/FullPage.tsx`)
-Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` · WhyJapan `#why-japan` + `#omotenashi` · Route `#route` · Program `#program` · Price `#price` · Moments `#moments` · Faq `#faq` · FinalCTA `#contact` (form `#form`) · Footer · Dock.
+Header · Hero `#top` · Ticker · Highlights `#highlights` · About `#about` · WhyUs `#why` · Reviews `#reviews` · Route `#route` · Program `#program` · Omotenashi `#omotenashi` · Price `#price` · Faq `#faq` · FinalCTA `#contact` (form `#form`) · Footer · Dock · Reveal.
+- **Second pass through the summer Japan landing** (26.12.2026, Dima's task): its worked-out mechanics in this style. Rule from there: each fact once, each block one job (no fact cards that repeat the hero).
+  - Hero: phones show h1, photo, dates, price and the request button in the first screen; `Ticker` below names only programme items that the lead does not.
+  - Highlights «Що чекає»: photo grid from md, a swipe strip of tall crops (`tall` prop of `Photo`) on phones. It took over the former «Моменти» filmstrip.
+  - About = positioning + comfort facts (merged with the former WhyJapan). WhyUs = Dima and the guide.
+  - Reviews: set, order and trip dates of the summer landing, rating chips open the source, video review «Ліза» (`VideoReview.tsx`, mp4 loads on the first tap, `video_play` / `review_liza`), the first request button after the hero.
+  - Route: real coastline map (`RouteMap.tsx`, `src/lib/route-map.ts`); the active row is marked on it.
+  - Program: day ribbon (`.ed-days`), the centre card is the active day; opens on 1 April with the departure card peeking on the left; place pills jump to the first day of a place.
+  - Price: quiet last line `TRIP_BUDGET` (price + flight from 1200 + visa + meals).
+  - FAQ: three topic tabs on radio inputs, no JS; JSON-LD reads the flat `FAQ`.
+  - Form: three next steps, dates and price on top, all fields required, `showCard()` after sending.
+  - Buttons: arrow, no hover on touch, a sakura ring twice when a request button appears on phones (`Reveal.tsx`, `.ed-pulse`). Only clickable things react to the pointer.
+  - Not taken on purpose: 1 : 5 escort ratio, parents' channel, rituals, «що помітили батьки» (teen trip only), the hotel photo (another tower of Shinagawa Prince), insurance in the price (here guests buy it themselves).
 - Header is sticky at every width (64 px bar + 2 px sakura reading progress; `--header-h: 66px`, `scroll-padding-top` = header + 10 px). Mono nav from xl, CTA from md, burger + lazy `MobileMenu` (Radix Dialog) below xl. Below md the CTA lives in the hero and in the dock.
 - Every section after the Hero is a `React.lazy` chunk in its own Suspense boundary, still prerendered into the HTML.
 - `Dock.tsx` (main chunk): floating bottom pill (after the hero, hidden when `#contact` is in view, `inert` while hidden) and the delegated magnetic-button listener for `[data-magnetic]`.
 - `Mark` and the Price checklist are prerendered in their final state; after hydration, items still below the fold are armed (`data-armed`) and animate in on intersection. Nothing visible depends on JS.
-- **Tricks from Dima's prototype (drafts/01-compact.html) and their phone versions** (26.12.2026): a tap on the hero photo shows the next scene (counter 1/3); route rows sit on a sakura thread that draws with the scroll, on touch the row in the middle of the screen is highlighted and the others dim (`data-live` / `data-focus`), an open row shows the photo on phones and the mini map from md; the ticket has notches, and on touch the seal lands by itself when the ticket is in view. The cursor pill and the floating photo hide over an open row.
-- **WhyJapan** (26.12.2026): the generic reasons and the «7/10» figure (no source) were replaced by comfort facts of this trip.
-- **Programme on phones** is a horizontal snap row with arrows and a counter; from md a grid. Days without our own photo show a kanji plate (`kanji` in program.ts), never a stock photo.
+- **Tricks from Dima's prototype (drafts/01-compact.html) and their phone versions** (26.12.2026): a tap on the hero photo shows the next scene (counter 1/3); route rows sit on a sakura thread that draws with the scroll, on touch the row in the middle of the screen is highlighted and the others dim (`data-live` / `data-focus`), an open row shows the photo; the ticket has notches, and on touch the seal lands by itself when the ticket is in view. The cursor pill and the floating photo hide over an open row.
+- Days without our own photo show a kanji plate (`kanji` in program.ts), never a stock photo. The «7/10» figure of the drafts had no source and is gone.
 - **Dock on phones** hides while a section's own «#form» button is on the screen (Dima's rule of 20.12.2026).
 - **Lead form text fields use `TapField`** (`src/lib/tap-field.tsx`, from japan-summer): no text input is in the DOM before the first tap, otherwise the Instagram in-app browser autofills it and scrolls to the form. Never render a plain `<input>` there.
-- Program filter hides days with `hidden` (they stay in the HTML). Route accordions keep their text in the HTML too.
+- Route accordions keep their text in the HTML too.
 - Reviews are real and verbatim (from the `japan` and `korea` sites): never edit them.
 - Client JS after the first paint: `scripts/defer-client-js.mjs` (part of `bun run build`). Pre-hydration safety: `src/lib/prehydration.ts` (`PREHYDRATION_GUARD`, `useReplayWhenHydrated`) for the form and the burger.
 - Family format: parents are participants («ви їдете разом із дитиною»). No «діти без батьків», no counsellor ratios. Escort: Дима Хатько (he wants «Дима», not «Дмитро») the whole trip, a local guide on 2, 3 and 7 April. Main positioning (Dima): an adult trip you can bring children on, a first Japan without rush, sakura is a bonus.
@@ -70,7 +83,7 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 - Install: `bun install`
 - Clean build: `rm -rf dist && bun run build`
 - Serve the build locally: `bunx serve dist/client -p 5000`
-- Deploy: none until the address is chosen (see the top of this file); only after Dima's «ок».
+- Deploy: see «Address and deploys» at the top.
 
 ## Conventions
 - Work on `main`. No feature branches, no Firebase preview channels.
@@ -79,8 +92,8 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 - Assets must be committed; nothing is fetched at runtime from outside the repo.
 
 ## Pending (26.12.2026)
-- **Dima decides**: the address; refund terms, also after a visa refusal (not on the page until then); last day to join (proposed 1 March 2027); flying together or meeting at the hotel; rooms for families of 3–4; confirmation of the «paid separately» estimates.
-- **Launch day**: Firebase site and domain, Make branch `japan_spring` (board №16; the approved letter says «Токіо та Кіото» and links to japan.pointcamp.com.ua, both to update), SendPulse flow for `TG_CONFIRM_URL`, `LAUNCHED = true`, Meta conversion «Lead sakura», live `?test=1` and `?qa=1`, check in the real Instagram in-app browser.
+- **Dima decides**: refund terms, also after a visa refusal (not on the page until then); last day to join (proposed 1 March 2027); flying together or meeting at the hotel; rooms for families of 3–4; confirmation of the «paid separately» estimates.
+- **Launch day**: Firebase sites, key and domain (top of this file), Make branch `japan_spring` (board №16; the approved letter says «Токіо та Кіото» and links to japan.pointcamp.com.ua, both to update), SendPulse flow for `TG_CONFIRM_URL`, `LAUNCHED = true`, Meta conversion «Lead sakura», live `?test=1` and `?qa=1`, check in the real Instagram in-app browser.
 - **Photos** (Content, board №54): Disneyland or a parent with a child, Lake Kawaguchi / Fuji from the ground, tea ceremony, Kyoto in spring. Stock-looking photos of the old site are no longer on the page.
 - **Copy**: Dima has not proofread the new texts yet; Cyrillic spelling of place names to confirm.
 - Not run: Lighthouse mobile, pre-hydration submit on Slow 3G.
