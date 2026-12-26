@@ -38,3 +38,16 @@ export function responsive(name: string, fallbackWidth = 800): Responsive {
     height,
   };
 }
+
+/** true when the photo's generated variants are in the repo. */
+export function hasPhoto(name: string): boolean {
+  return name in (DIMENSIONS as Record<string, unknown>);
+}
+
+/**
+ * The stock photo of a place (scripts/stock-photos.mjs), or `own` while its file is not in the
+ * repo yet. Once all photo-loc-* files are committed, keep only the first argument.
+ */
+export function placePhoto<P extends { photo: string }, O>(place: P, own: O): P | O {
+  return hasPhoto(place.photo) ? place : own;
+}

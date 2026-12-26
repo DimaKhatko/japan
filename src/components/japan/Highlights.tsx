@@ -1,3 +1,4 @@
+import { hasPhoto, placePhoto } from "@/lib/responsive";
 import { Eyebrow, H2, LEAD, Mark, Photo, Section } from "./ui";
 
 /* ---------- Copy and data (edit here): only what is in the programme */
@@ -13,6 +14,10 @@ type Tile = {
   area: string;
 };
 
+/** Until the stock photos are in the repo the grid keeps its former eleven tiles. */
+const PLACES = hasPhoto("photo-loc-kawaguchiko");
+const place = (tile: Omit<Tile, "area">): Tile[] => (PLACES ? [{ ...tile, area: "" }] : []);
+
 const TILES: Tile[] = [
   {
     caption: "Перехрестя Сібуя",
@@ -20,7 +25,24 @@ const TILES: Tile[] = [
     alt: "Група PointCamp із прапором Японії на перехресті Сібуя",
     area: "md:col-span-2 md:row-span-2",
   },
-  { caption: "Tokyo Disneyland", kanji: "夢", alt: "Tokyo Disneyland", area: "" },
+  {
+    caption: "Tokyo Disneyland",
+    ...placePhoto(
+      {
+        photo: "photo-loc-disneyland",
+        tall: "photo-loc-disneyland-tall",
+        alt: "Замок Tokyo Disneyland",
+      },
+      { kanji: "夢", alt: "Tokyo Disneyland" },
+    ),
+    area: "",
+  },
+  ...place({
+    caption: "Асакуса, старий Токіо",
+    photo: "photo-loc-asakusa",
+    tall: "photo-loc-asakusa-tall",
+    alt: "Храм Сенсо-дзі в Асакусі",
+  }),
   {
     caption: "teamLab Planets",
     photo: "photo-teamlab-lamps",
@@ -49,7 +71,24 @@ const TILES: Tile[] = [
     alt: "Олень у парку Нари серед учасників поїздки",
     area: "md:col-span-2",
   },
-  { caption: "Чайна церемонія", kanji: "茶", alt: "Чайна церемонія", area: "" },
+  {
+    caption: "Чайна церемонія",
+    ...placePhoto(
+      {
+        photo: "photo-loc-tea",
+        tall: "photo-loc-tea-tall",
+        alt: "Чаша зеленого чаю матча",
+      },
+      { kanji: "茶", alt: "Чайна церемонія" },
+    ),
+    area: "",
+  },
+  ...place({
+    caption: "Храм Дайго-дзі в Кіото",
+    photo: "photo-loc-daigoji",
+    tall: "photo-loc-daigoji",
+    alt: "Павільйон і червоний місток над ставком у храмі Дайго-дзі",
+  }),
   {
     caption: "Сінкансен",
     photo: "photo-shinkansen",
@@ -63,11 +102,23 @@ const TILES: Tile[] = [
     alt: "Учасниці PointCamp на оглядовому майданчику над Токіо",
     area: "",
   },
+  ...place({
+    caption: "Статуї храму Отагі",
+    photo: "photo-loc-otagi",
+    tall: "photo-loc-otagi-tall",
+    alt: "Камʼяні статуї храму Отагі в Кіото",
+  }),
   {
     caption: "Фудзі, якщо дозволить погода",
-    photo: "photo-fuji-window",
-    alt: "Засніжена вершина Фудзі, фото з вікна",
-    area: "",
+    ...placePhoto(
+      {
+        photo: "photo-loc-kawaguchiko",
+        tall: "photo-loc-kawaguchiko-tall",
+        alt: "Озеро Кавагутіко і гора Фудзі",
+      },
+      { photo: "photo-fuji-window", alt: "Засніжена вершина Фудзі, фото з вікна" },
+    ),
+    area: PLACES ? "md:col-span-2" : "",
   },
   {
     caption: "Час на покупки",
@@ -88,7 +139,7 @@ export function Highlights() {
   return (
     <Section id="highlights" jp="写真">
       <div className="lg:pr-8">
-        <Eyebrow jp="写真">Кадри з наших поїздок</Eyebrow>
+        <Eyebrow jp="写真">Місця й моменти</Eyebrow>
         <h2 className={`mt-3 ${H2}`}>
           Що чекає в <Mark>Японії</Mark>
         </h2>
@@ -98,7 +149,7 @@ export function Highlights() {
 
         <div
           role="region"
-          aria-label="Фото з поїздок, гортайте вбік"
+          aria-label="Фото місць і наших поїздок, гортайте вбік"
           tabIndex={0}
           className="ed-noscroll -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:auto-rows-[200px] md:grid-cols-4 md:overflow-visible md:px-0 lg:auto-rows-[230px]"
         >

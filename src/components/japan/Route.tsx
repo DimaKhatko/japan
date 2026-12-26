@@ -8,7 +8,8 @@ import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section, prefersReducedMotion } fr
  * Route (#route): heading and the five places as large hairline rows on a
  * sakura thread, next to the map (sticky on the left from lg, above the rows below it). The
  * active row (hovered, in the middle of a touch screen, or open) is marked on the map. A row
- * opens an accordion (one at a time) with the dates, a short text and the photo.
+ * opens an accordion (one at a time) with the dates, a short text and photos of its places
+ * (a swipe strip on phones).
  * - Thread: a line at the left edge that draws itself with the scroll; bases are filled
  *   squares, day trips are hollow. Prerendered fully drawn.
  * - Fine pointers: the other rows dim, a «ДИВИТИСЬ» cursor pill follows the pointer with
@@ -170,22 +171,35 @@ export function Route() {
                 </button>
                 <div id={`route-${stop.id}`} className="ed-acc" data-open={isOpen ? "" : undefined}>
                   <div>
-                    <div className="grid grid-cols-1 items-start gap-6 pb-8 md:grid-cols-12">
-                      <div className="space-y-3 md:col-span-7">
-                        <span className="ed-chip">{stop.days}</span>
-                        <p className="m-0 text-sm leading-relaxed text-muted sm:text-base">
-                          {stop.text}
-                        </p>
-                      </div>
-                      <div className="md:col-span-5">
-                        <div className="border border-ink bg-paper p-1.5">
-                          <Photo
-                            name={stop.photo}
-                            alt={stop.alt}
-                            sizes="(min-width: 768px) 320px, calc(100vw - 80px)"
-                            className="aspect-[16/10]"
-                          />
-                        </div>
+                    <div className="pb-8">
+                      <span className="ed-chip">{stop.days}</span>
+                      <p className="mt-3 mb-0 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+                        {stop.text}
+                      </p>
+                      <div
+                        role="region"
+                        aria-label={`${stop.name}: фото`}
+                        tabIndex={isOpen ? 0 : -1}
+                        className="ed-noscroll -mr-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-5 sm:-mr-8 sm:pr-8 md:mr-0 md:pr-0"
+                      >
+                        {stop.gallery.map((item) => (
+                          <figure
+                            key={item.photo}
+                            className="m-0 w-[72%] flex-none snap-start sm:w-[46%] md:w-0 md:flex-1"
+                          >
+                            <div className="border border-ink bg-paper p-1.5">
+                              <Photo
+                                name={item.photo}
+                                alt={item.alt}
+                                sizes="(min-width: 768px) 320px, 72vw"
+                                className="aspect-[4/3]"
+                              />
+                            </div>
+                            <figcaption className="mt-2 font-mono text-xs text-muted">
+                              {item.caption}
+                            </figcaption>
+                          </figure>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -213,7 +227,7 @@ export function Route() {
       >
         <Reg />
         <div className="ed-photo aspect-[4/3] w-full border border-ink/20">
-          {previewStop && <img src={responsive(previewStop.photo, 480).src} alt="" />}
+          {previewStop && <img src={responsive(previewStop.gallery[0].photo, 480).src} alt="" />}
         </div>
         <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] tracking-wide uppercase">
           <span>{previewStop?.en ?? ""} · Japan</span>

@@ -48,3 +48,29 @@ Added from `DimaKhatko/japan-summer` (PointCamp's own photos of the 2026 trips; 
 No longer on the full page (files kept): photo-kyoto-yasaka (still on the teaser), photo-tokyo-neon, photo-tokyo-akihabara, photo-tokyo-shibuya, photo-tokyo-teamlab, photo-tokyo-skyline, photo-coast. 4 and 8 April have no own photo: kanji plates. `og-image.jpg` is a shot of the finished desktop hero without the price.
 
 Second pass, 26.12.2026, also from `japan-summer`: photo-review-3, -4, -5, -6 (reviews; 4 and 5 spare), photo-review-video-liza and video/review-liza.mp4 (video review of Ліза, sent by Dima), photo-sushi, photo-luggage (photo-day-10 there), and the vertical crops photo-akihabara-tall, -shinkansen-tall, -shopping-tall, -sushi-tall, -teamlab-tall. photo-shopping is now in «Що чекає». photo-moment-02 … 08 are spare. Coastline of the route map: Natural Earth 1:10m, public domain.
+
+## Stock photos of places (chosen 26.12.2026, Dima: Unsplash is fine)
+
+Unsplash License (free for commercial use, credit not required), checked on every photo page on 26.12.2026. Files: `node scripts/stock-photos.mjs`, then `node scripts/images.mjs`. Until a file is in the repo the page shows our own photo or the kanji plate (`placePhoto` / `hasPhoto` in `src/lib/responsive.ts`). The licence does not cover trademarks and people: do not use the Disneyland photos or recognisable faces in paid ads.
+
+| File | Unsplash photo | Author | Place (as given on Unsplash) |
+|---|---|---|---|
+| photo-loc-asakusa | 69vlH_gC0II | Janice Kwong | Senso-ji, Kaminarimon gate |
+| photo-loc-asakusa-tall | 25IwOKVEcr0 | eliastookit | Tokyo; recognised as the Senso-ji pagoda |
+| photo-loc-disneyland | u58-NAyaa9c | Colton Jones | Tokyo Disneyland |
+| photo-loc-disneyland-tall | dWFwfUcZXLY | natary t | Tokyo Disneyland, Cinderella Castle |
+| photo-loc-kawaguchiko | cCw6KQVJnyU | Tommy Silver | Mount Fuji and Lake Kawaguchi |
+| photo-loc-kawaguchiko-tall | ov1Xnwo39So | Angela Lo | Fujisan (its map pin is wrong); lake not named |
+| photo-loc-oshino | kzT4ZhQorYc | Hong Ki Tang | Oshino Hakkai |
+| photo-loc-meiji | BOQGF_zvmVw | Lex Brogan | Meiji Shrine torii (from the caption; its map pin is wrong) |
+| photo-loc-shibuya | URkg4c8uzLg | Timo Volz | not given; recognised as Shibuya crossing |
+| photo-loc-shibuya-sky | 9hbNTe7jZFM | @kazuo513 | Shibuya Sky |
+| photo-loc-todaiji | _B4O5TnrApI | Hanna May | not given; recognised as the Todai-ji Great Buddha Hall |
+| photo-loc-nara-deer | 9e5hzTjT4iU | @davidemrich | Nara, Nandaimon gate |
+| photo-loc-osaka | zI_ooiqGjBc | @erxxx4321 | Osaka, from the Umeda Sky Building |
+| photo-loc-daigoji | VCM99u6HltA | @davidemrich | Daigo-ji, Kyoto |
+| photo-loc-ginkakuji | jWEbDW6nVFw | Fynn Geerdsen | Ginkaku-ji, Kyoto |
+| photo-loc-otagi | Zq6mwqV56fE | Deepavali Gaind | Kyoto; recognised as Otagi Nenbutsu-ji |
+| photo-loc-otagi-tall | YvLgETa8kz4 | Deepavali Gaind | Kyoto; recognised as Otagi Nenbutsu-ji |
+| photo-loc-tea | tJ6GNCJ1gyM | Motoki Tonn | not a place: a bowl of matcha |
+| photo-loc-tea-tall | VhPtiipk0tE | adrien lopes | not a place: whisking matcha |
