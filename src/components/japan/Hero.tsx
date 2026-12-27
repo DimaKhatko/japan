@@ -17,8 +17,10 @@ const STATUS = "Весна 2027 · набір триває";
 
 /**
  * Scenes of the framed photo, in the order of the trip: button label, photo (null = «[ФОТО]»),
- * a wide photo for phones where the main one is too tall, alt, coordinate pill. Bright shots of
- * places, big cities first: «we are an urban programme» (Dima, 26.12.2026).
+ * a wide photo below lg where the main one is a 4:5 crop, alt, coordinate pill. The slot is 4:5
+ * from lg, so the main photo must be vertical: a wide one is stretched to its height and looks
+ * blurred (Osaka, Dima, 27.12.2026). Bright shots of places, big cities first: «we are an urban
+ * programme» (Dima, 26.12.2026).
  */
 const SCENES: {
   label: string;
@@ -37,7 +39,8 @@ const SCENES: {
   },
   {
     label: "Осака",
-    photo: "photo-loc-osaka",
+    photo: "photo-loc-osaka-tall",
+    phone: "photo-loc-osaka",
     alt: "Хмарочоси Осаки, вигляд з району Умеда",
     coords: "34.7055° N · OSAKA",
     position: "object-[35%_60%]",
@@ -154,6 +157,7 @@ export function Hero() {
                 name={current.photo}
                 tall={current.phone}
                 phoneSizes="calc(100vw - 62px)"
+                tallMedia="(max-width: 1023px)"
                 alt={current.alt}
                 sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
                 className="aspect-[17/10] w-full sm:aspect-[16/10] lg:aspect-[4/5]"

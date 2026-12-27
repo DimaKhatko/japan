@@ -74,6 +74,8 @@ type PhotoProps = {
   tall?: string;
   /** `sizes` of the phone crop. */
   phoneSizes?: string;
+  /** Where `tall` is used, when the slot changes its shape at another width than md. */
+  tallMedia?: string;
   /** Large kanji on the sakura gradient where there is no photo of the place yet. */
   kanji?: string;
   alt: string;
@@ -95,6 +97,7 @@ export function Photo({
   name,
   tall,
   phoneSizes = "270px",
+  tallMedia = "(max-width: 767px)",
   kanji,
   alt,
   sizes,
@@ -139,7 +142,7 @@ export function Photo({
       {phone ? (
         <picture>
           <source
-            media="(max-width: 767px)"
+            media={tallMedia}
             srcSet={phone.srcSet}
             sizes={phoneSizes}
             width={phone.width}

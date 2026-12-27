@@ -71,7 +71,7 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-shibuya-sky | 9hbNTe7jZFM | @kazuo513 | Shibuya Sky |
 | photo-loc-todaiji | _B4O5TnrApI | Hanna May | not given; recognised as the Todai-ji Great Buddha Hall |
 | photo-loc-nara-deer | 9e5hzTjT4iU | @davidemrich | Nara, Nandaimon gate |
-| photo-loc-osaka | zI_ooiqGjBc | @erxxx4321 | Osaka, from the Umeda Sky Building |
+| photo-loc-osaka (+ -tall crop) | zI_ooiqGjBc | @erxxx4321 | Osaka, from the Umeda Sky Building |
 | photo-loc-daigoji | VCM99u6HltA | @davidemrich | Daigo-ji, Kyoto |
 | photo-loc-ginkakuji | jWEbDW6nVFw | Fynn Geerdsen | Ginkaku-ji, Kyoto |
 | photo-loc-otagi | Zq6mwqV56fE | Deepavali Gaind | Kyoto; recognised as Otagi Nenbutsu-ji |
