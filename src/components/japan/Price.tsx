@@ -12,7 +12,7 @@ import {
   TRIP_DAYS,
   TRIP_NIGHTS,
 } from "@/lib/trip";
-import { Arrow, Eyebrow, H2, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
+import { Arrow, Eyebrow, H2, Mark, Reg, Section, prefersReducedMotion } from "./ui";
 
 /** Bar heights (px) of the decorative barcode on the ticket stub. */
 const BARCODE = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8, 2, 4];
@@ -169,15 +169,6 @@ export function Price() {
               <dd className="m-0 font-semibold whitespace-nowrap">+{SINGLE_ROOM_EUR} €</dd>
             </div>
           </dl>
-          <figure className="mt-6 mb-0 hidden border border-ink bg-paper p-2 lg:block">
-            <Photo
-              name="photo-sushi"
-              alt="Учасниці поїздки за обідом із суші"
-              sizes="460px"
-              className="aspect-[16/10]"
-            />
-            <figcaption className="mt-2 text-sm text-muted">Спільний обід, Токіо, 2026</figcaption>
-          </figure>
         </aside>
 
         <div className="lg:col-span-7">
