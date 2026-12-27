@@ -150,7 +150,7 @@ export function Route() {
                   aria-expanded={isOpen}
                   aria-controls={`route-${stop.id}`}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full cursor-pointer flex-col justify-between gap-3 border-0 bg-transparent px-0 py-7 text-left text-ink sm:py-9 md:flex-row md:items-center"
+                  className="relative flex min-h-[124px] w-full cursor-pointer flex-col justify-center gap-3 border-0 bg-transparent px-0 py-6 pr-[152px] text-left md:min-h-0 md:justify-between md:pr-0 text-ink sm:py-9 md:flex-row md:items-center"
                 >
                   <span className="flex items-baseline">
                     <span className="ed-city text-3xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">
@@ -163,11 +163,26 @@ export function Route() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="ed-plus flex size-8 flex-none items-center justify-center rounded-full border border-ink font-mono text-lg"
+                      className="ed-plus absolute top-1/2 right-0 flex size-8 flex-none -translate-y-1/2 md:static md:translate-y-0 items-center justify-center rounded-full border border-ink font-mono text-lg"
                     >
                       +
                     </span>
                   </span>
+                  {/* Phones have no floating preview: the first photo of the place sits in the row
+                      until it is open. */}
+                  {!isOpen && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 right-11 w-24 -translate-y-1/2 border border-ink bg-paper p-1 md:hidden"
+                    >
+                      <Photo
+                        name={stop.gallery[0].photo}
+                        alt=""
+                        sizes="96px"
+                        className="aspect-[4/3]"
+                      />
+                    </span>
+                  )}
                 </button>
                 <div id={`route-${stop.id}`} className="ed-acc" data-open={isOpen ? "" : undefined}>
                   <div>
