@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ADVANCE_TEXT,
   BALANCE_TEXT,
+  HOTEL_STARS,
   HOTELS,
   PRICE_EXTRAS,
   PRICE_INCLUDED,
@@ -169,7 +170,10 @@ export function Price() {
             <ul className="mt-5 mb-0 grid list-none grid-cols-1 border-t border-l border-ink bg-paper p-0 sm:grid-cols-2">
               {HOTELS.map((hotel) => (
                 <li key={hotel.name} className="border-r border-b border-ink p-5">
-                  <span className="ed-chip">{hotel.nights}</span>
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="ed-chip">{hotel.nights}</span>
+                    <span className="text-sm font-bold whitespace-nowrap">{HOTEL_STARS}</span>
+                  </span>
                   <span className="mt-3 block text-base leading-snug font-bold">{hotel.name}</span>
                   <span className="mt-1 block text-sm text-muted">{hotel.city}</span>
                 </li>

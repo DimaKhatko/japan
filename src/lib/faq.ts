@@ -2,6 +2,7 @@ import {
   ADVANCE_TEXT,
   BALANCE_TEXT,
   FLIGHT_TEXT,
+  HOTEL_STARS,
   HOTELS,
   MAX_GROUP_SIZE,
   MEALS_EUR,
@@ -92,7 +93,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         question: "Де ми живемо?",
-        answer: `У двох готелях:\n${HOTELS.map((h) => `${h.city.split(",")[0]} — ${h.name}, ${h.nights}.`).join("\n")}\n\nНомери двомісні, з окремими ліжками. Якщо вам потрібне двоспальне, скажіть нам, і ми запитаємо в готелів. Одномісне розміщення — плюс ${SINGLE_ROOM_EUR} €.\n\nЯкщо вас троє або четверо, порахуємо для вашої родини.`,
+        answer: `У двох готелях, обидва ${HOTEL_STARS}:\n${HOTELS.map((h) => `${h.city.split(",")[0]} — ${h.name}, ${h.nights}.`).join("\n")}\n\nНомери двомісні, з окремими ліжками. Якщо вам потрібне двоспальне, скажіть нам, і ми запитаємо в готелів. Одномісне розміщення — плюс ${SINGLE_ROOM_EUR} €.\n\nЯкщо вас троє або четверо, порахуємо для вашої родини.`,
       },
       {
         question: "Я їду без компанії. Як мене поселять?",
