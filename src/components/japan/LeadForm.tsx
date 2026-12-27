@@ -284,9 +284,9 @@ export function LeadForm() {
         )}
         <p className="m-0 text-sm text-muted sm:text-base">{COPY.success.text}</p>
         <p className="m-0 border-t border-dashed border-ink/40 pt-4 font-mono text-[11px] tracking-widest text-muted uppercase">
-          Tokyo · Fuji · Osaka · Nara · Kyoto
+          Tokyo · Fuji · Osaka · Kyoto · Nara
         </p>
-        <button type="button" className="ed-btn ed-btn--ghost w-full" onClick={another}>
+        <button type="button" className="ed-btn ed-btn--ghost ed-btn--sm w-full" onClick={another}>
           {COPY.success.another}
         </button>
       </div>
@@ -400,12 +400,12 @@ export function LeadForm() {
           <label htmlFor={ID.participant}>Хто планує їхати</label>
           <TapField
             as="textarea"
-            closedClass="min-h-[68px]"
+            closedClass="min-h-[67px] !whitespace-normal !py-2.5"
             tap={tap}
             id={ID.participant}
             name="participant"
             rows={2}
-            placeholder="Наприклад: мама і син, 12 років"
+            placeholder="Наприклад: двоє дорослих або мама і син, 12 років"
             autoComplete="off"
             required
             aria-required="true"
@@ -454,8 +454,7 @@ export function LeadForm() {
 
         <button
           ref={submitRef}
-          className="ed-btn ed-pulse min-h-14 w-full"
-          data-magnetic=""
+          className="ed-btn ed-pulse w-full"
           type="submit"
           disabled={status === "submitting"}
         >

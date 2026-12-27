@@ -12,8 +12,7 @@ const LINKS: { id: string; label: string }[] = [
 /**
  * Floating bottom pill. Appears after the hero and leaves when the lead form comes into
  * view; on phones it also hides while a section's own request button is visible. From md: numbered section links (the current one on sakura) + «Заявка». Below md:
- * dates (and the price once it is approved) + «Заявка». Also wires the magnetic buttons
- * (`data-magnetic`) for the whole page: one delegated listener, fine pointers only.
+ * dates (and the price once it is approved) + «Заявка».
  */
 export function Dock() {
   const [visible, setVisible] = useState(false);
@@ -55,35 +54,6 @@ export function Dock() {
     };
   }, []);
 
-  useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduce) return;
-    let current: HTMLElement | null = null;
-    const release = () => {
-      if (current) current.style.transform = "";
-      current = null;
-    };
-    const onMove = (event: MouseEvent) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const el = target?.closest<HTMLElement>("[data-magnetic]") ?? null;
-      if (el !== current) release();
-      if (!el) return;
-      current = el;
-      const rect = el.getBoundingClientRect();
-      const dx = (event.clientX - rect.left - rect.width / 2) * 0.2;
-      const dy = (event.clientY - rect.top - rect.height / 2) * 0.26;
-      el.style.transform = `translate(${dx}px, ${dy}px)`;
-    };
-    document.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", release);
-    return () => {
-      document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", release);
-      release();
-    };
-  }, []);
-
   return (
     <nav
       aria-label="Швидка навігація"
@@ -92,7 +62,7 @@ export function Dock() {
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"
       }`}
     >
-      <div className="hidden items-center gap-1 rounded-full border border-ink bg-paper/90 p-1.5 shadow-float backdrop-blur-md md:flex">
+      <div className="hidden items-center gap-1 rounded-[20px] border border-ink bg-paper/90 p-2 pr-2.5 shadow-float backdrop-blur-md md:flex">
         {LINKS.map((link, i) => (
           <a
             key={link.id}
@@ -105,23 +75,17 @@ export function Dock() {
             {String(i + 1).padStart(2, "0")} {link.label}
           </a>
         ))}
-        <a
-          href="#form"
-          className="rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-semibold tracking-wider whitespace-nowrap text-paper uppercase no-underline"
-        >
+        <a href="#form" className="ed-btn ed-btn--sm -mt-[3px] ml-1 whitespace-nowrap">
           Заявка
         </a>
       </div>
 
-      <div className="flex items-center gap-3 rounded-full border border-ink bg-paper/95 p-1.5 pl-4 shadow-float backdrop-blur-md md:hidden">
+      <div className="flex items-center gap-3 rounded-[20px] border border-ink bg-paper/95 p-2 pr-2.5 pl-4 shadow-float backdrop-blur-md md:hidden">
         <span className="font-mono text-[11px] font-semibold whitespace-nowrap uppercase">
           {TRIP_DATES_SHORT}
           {PRICE_EUR !== null && ` · ${PRICE_TEXT}`}
         </span>
-        <a
-          href="#form"
-          className="flex min-h-9 items-center rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-semibold tracking-wider whitespace-nowrap text-paper uppercase no-underline"
-        >
+        <a href="#form" className="ed-btn ed-btn--sm -mt-[3px] whitespace-nowrap">
           Заявка
         </a>
       </div>

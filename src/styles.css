@@ -231,39 +231,57 @@
 
   /* ---------- Buttons: ink pill, ghost pill */
   .ed-btn {
+    /*
+     * The button of the summer Japan landing (Dima, 27.12.2026): 60 px high, rounded corners,
+     * heavy type, hairline frame and a hard offset shadow it presses into. Colours of this page:
+     * sakura with ink text. It does not follow the pointer (no magnetic effect).
+     */
+    --sh: var(--ink);
+    --bsh: 2px 2px 0 var(--sh), 4px 4px 0 var(--sh);
     display: inline-flex;
-    min-height: 48px;
+    min-height: 60px;
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    border: 1px solid var(--ink);
-    border-radius: 9999px;
-    background: var(--ink);
-    padding: 12px 28px;
-    color: var(--paper);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
+    gap: 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 16px;
+    background: var(--sakura);
+    padding: 0 30px;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 850;
+    line-height: 1;
     text-align: center;
     text-decoration: none;
+    box-shadow: var(--bsh);
     transition:
-      transform 0.3s var(--ease-editorial),
-      background-color 0.2s ease,
-      color 0.2s ease;
-    will-change: transform;
+      translate 0.16s ease,
+      box-shadow 0.16s ease,
+      background-color 0.2s ease;
   }
-  /* Hover only where there is a mouse: on touch it used to stick after a tap. */
-  @media (hover: hover) and (pointer: fine) {
+  .ed-btn--sm {
+    --bsh: 1.5px 1.5px 0 var(--sh), 3px 3px 0 var(--sh);
+    min-height: 46px;
+    border-radius: 13px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+  /* Hover only for a real mouse: on touch screens it would stick after the tap. */
+  @media (hover: hover) {
     .ed-btn:hover {
-      background: rgba(17, 17, 17, 0.88);
+      translate: -2px -2px;
+      box-shadow:
+        3px 3px 0 var(--sh),
+        6px 6px 0 var(--sh);
     }
-    .ed-btn--ghost:hover {
-      background: color-mix(in srgb, var(--sakura) 50%, var(--paper));
+    .ed-btn--sm:hover {
+      box-shadow:
+        2.5px 2.5px 0 var(--sh),
+        5px 5px 0 var(--sh);
     }
     .ed-btn:hover > svg {
-      transform: translateX(4px);
+      transform: translateX(6px);
     }
     .ed-round:not(:disabled):hover {
       background: var(--sakura);
@@ -271,10 +289,14 @@
   }
   .ed-btn > svg {
     flex: none;
-    transition: transform 0.25s var(--ease-editorial);
+    transition: transform 0.28s var(--ease-editorial);
   }
   .ed-btn:active {
-    opacity: 0.8;
+    translate: 4px 4px;
+    box-shadow: 0 0 0 var(--sh);
+  }
+  .ed-btn--sm:active {
+    translate: 3px 3px;
   }
   /* Request buttons on phones: a soft ring twice when the button appears (Reveal.tsx). */
   @media (max-width: 767px) {
@@ -284,11 +306,15 @@
   }
   @keyframes ed-pulse {
     0% {
-      box-shadow: 0 0 0 0 var(--sakura);
+      box-shadow:
+        var(--bsh),
+        0 0 0 0 color-mix(in srgb, var(--sakura) 90%, transparent);
     }
     70%,
     100% {
-      box-shadow: 0 0 0 16px transparent;
+      box-shadow:
+        var(--bsh),
+        0 0 0 16px transparent;
     }
   }
   .ed-btn:disabled {
@@ -637,7 +663,8 @@
     box-shadow: 0 0 0 1px var(--ink);
   }
   .ed-field--error > .sb-open,
-  .ed-field--error > input {
+  .ed-field--error > input,
+  .ed-field--error > textarea {
     border-color: var(--jpred);
   }
   .ed-msg {

@@ -15,9 +15,10 @@ type Tile = {
 
 const TILES: Tile[] = [
   {
-    caption: "Перехрестя Сібуя",
-    photo: "photo-shibuya-group",
-    alt: "Група PointCamp із прапором Японії на перехресті Сібуя",
+    caption: "Вечірня Сібуя",
+    photo: "photo-loc-shibuya-night",
+    tall: "photo-loc-shibuya-night-tall",
+    alt: "Яскраві вивіски біля перехрестя Сібуя ввечері",
     area: "md:col-span-2 md:row-span-2",
   },
   {
@@ -35,10 +36,9 @@ const TILES: Tile[] = [
     area: "",
   },
   {
-    caption: "teamLab Planets",
-    photo: "photo-teamlab-lamps",
-    tall: "photo-teamlab-tall",
-    alt: "Учасники серед ламп в інсталяції teamLab",
+    caption: "Перехрестя Сібуя",
+    photo: "photo-shibuya-group",
+    alt: "Група PointCamp із прапором Японії на перехресті Сібуя",
     area: "",
   },
   {
@@ -70,7 +70,7 @@ const TILES: Tile[] = [
     area: "",
   },
   {
-    caption: "Храм Дайго-дзі в Кіото",
+    caption: "Храм Дайго-дзі",
     photo: "photo-loc-daigoji",
     tall: "photo-loc-daigoji",
     alt: "Павільйон і червоний місток над ставком у храмі Дайго-дзі",
@@ -90,10 +90,10 @@ const TILES: Tile[] = [
     area: "",
   },
   {
-    caption: "Статуї храму Отагі",
-    photo: "photo-loc-otagi",
-    tall: "photo-loc-otagi-tall",
-    alt: "Камʼяні статуї храму Отагі в Кіото",
+    caption: "Вечірня Осака",
+    photo: "photo-loc-dotonbori",
+    tall: "photo-loc-dotonbori-tall",
+    alt: "Світлові вивіски району Дотонборі в Осаці",
     area: "",
   },
   {
@@ -127,7 +127,7 @@ export function Highlights() {
           Що чекає в <Mark>Японії</Mark>
         </h2>
         <p className={`mt-4 max-w-2xl ${LEAD}`}>
-          Ви бачите Японію, про яку мріяли, а дитина — свою: Disneyland, teamLab і оленів у Нарі.
+          Хмарочоси Токіо й Осаки, старі храми Кіото й цілий день у Tokyo Disneyland.
         </p>
 
         <div

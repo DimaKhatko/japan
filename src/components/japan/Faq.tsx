@@ -64,7 +64,7 @@ export function Faq() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-0 mb-0 pr-10 pb-6 text-base leading-relaxed text-muted">
+                  <p className="whitespace-pre-line mt-0 mb-0 pr-10 pb-6 text-base leading-relaxed text-muted">
                     {item.answer}
                   </p>
                 </details>

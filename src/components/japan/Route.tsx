@@ -102,10 +102,10 @@ export function Route() {
       <div className="border-b border-ink pb-8 lg:mr-8">
         <Eyebrow jp="旅程">Маршрут</Eyebrow>
         <h2 className={`mt-3 ${H2}`}>
-          <Mark>Дві бази</Mark>, пʼять місць
+          Пʼять місць за <Mark>десять днів</Mark>
         </h2>
         <p className={`mt-4 max-w-2xl ${LEAD}`}>
-          Ночуємо в Токіо й Осаці, між ними — сінкансен. Оберіть місто, щоб побачити подробиці.
+          Натисніть на місто, щоб побачити, що там у програмі.
         </p>
       </div>
 

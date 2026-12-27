@@ -21,7 +21,7 @@ const BARCODE = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8, 2, 4];
  * Price (#price). Left (sticky from lg): the «Point Camp Pass» ticket — sakura strip,
  * price, dates, route, a perforated stub with a barcode; a click stamps the red seal, and
  * hovering the CTA lifts the stub. Right: what is included (boxes fill one by one when the
- * list scrolls into view) and the «Оплачується окремо» table. All numbers: src/lib/trip.ts.
+ * list scrolls into view) and the «Не входить у вартість» table. All numbers: src/lib/trip.ts.
  */
 export function Price() {
   const [stamped, setStamped] = useState(false);
@@ -120,7 +120,7 @@ export function Price() {
                     {PRICE_TEXT}
                   </span>
                   <span className="mt-2 block text-sm text-muted">
-                    за людину у двомісному номері, без перельоту
+                    за людину у двомісному номері, без перельоту й візи
                   </span>
                   <span className="mt-4 block font-mono text-xs tracking-wide text-ink/80 uppercase">
                     {TRIP_DATES}
@@ -156,7 +156,6 @@ export function Price() {
 
           <a
             href="#form"
-            data-magnetic=""
             className="ed-btn ed-pulse mt-6 w-full"
             onMouseEnter={() => setLift(true)}
             onMouseLeave={() => setLift(false)}
@@ -232,10 +231,10 @@ export function Price() {
           </div>
 
           <div className="mt-12">
-            <h3 className="m-0 text-2xl font-bold">Оплачується окремо</h3>
+            <h3 className="m-0 text-2xl font-bold">Не входить у вартість</h3>
             <p className="mt-1 mb-0 text-sm text-muted">
-              Суми на людину, орієнтовні на грудень 2026 року. З рейсом і документами на візу
-              допоможемо.
+              Рейс ви обираєте самі, а ми підкажемо й зорієнтуємо. Візу оформлять наші партнери.
+              Суми приблизні, на одну людину.
             </p>
             <dl className="mt-5 mb-0 divide-y divide-ink border border-ink bg-paper">
               {PRICE_EXTRAS.map((item) => (
@@ -254,6 +253,9 @@ export function Price() {
                 <dd className="m-0 text-base font-bold whitespace-nowrap">{TRIP_BUDGET}</dd>
               </div>
             </dl>
+            <a href="#form" className="ed-btn ed-pulse mt-8 w-full">
+              Залишити заявку <Arrow />
+            </a>
           </div>
         </div>
       </div>

@@ -67,6 +67,18 @@
     1000,
     1333
   ],
+  "photo-loc-dotonbori": [
+    1200,
+    900
+  ],
+  "photo-loc-dotonbori-dusk": [
+    1200,
+    800
+  ],
+  "photo-loc-dotonbori-tall": [
+    1025,
+    1640
+  ],
   "photo-loc-ginkakuji": [
     1200,
     800
@@ -114,6 +126,18 @@
   "photo-loc-shibuya": [
     1200,
     798
+  ],
+  "photo-loc-shibuya-day": [
+    1200,
+    800
+  ],
+  "photo-loc-shibuya-night": [
+    1200,
+    827
+  ],
+  "photo-loc-shibuya-night-tall": [
+    834,
+    1334
   ],
   "photo-loc-shibuya-sky": [
     1200,

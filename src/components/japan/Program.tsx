@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PROGRAM_DAYS, ROUTE_STOPS, type CityId } from "@/lib/program";
+import { PROGRAM_DAYS } from "@/lib/program";
 import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
 
 /** First card of the ribbon that is a day in Japan (card 0 is the departure from Europe). */
@@ -9,8 +9,8 @@ const DAY_ONE = 1;
  * Programme (#program): the day ribbon of the summer Japan landing in this style. One card per
  * day (photo, title, how we travel, 2–4 points) under a hairline rail; the card in the centre
  * is the active day: its dot grows, its date gets the sakura highlight and the card lifts. The
- * ribbon opens with 1 April in the centre and the departure card peeking on the left. The
- * place pills jump to the first day of a place and follow the ribbon. All days are in the HTML.
+ * ribbon opens with 1 April in the centre and the departure card peeking on the left. All
+ * days are in the HTML.
  */
 export function Program() {
   const [current, setCurrent] = useState(DAY_ONE);
@@ -59,10 +59,6 @@ export function Program() {
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   }
-  const goToCity = (id: CityId) => goTo(PROGRAM_DAYS.findIndex((day) => day.cities[0] === id));
-
-  /** Osaka has no day of its own before 9 April: its pill jumps there. */
-  const place = PROGRAM_DAYS[current].cities[0];
 
   return (
     <Section id="program" jp="プログラム" className="overflow-hidden">
@@ -75,26 +71,7 @@ export function Program() {
           <p className={`mt-3 ${LEAD}`}>Програма попередня: порядок днів може змінитися.</p>
         </div>
 
-        <div className="flex items-end justify-between gap-4">
-          <div
-            role="group"
-            aria-label="Перейти до міста"
-            className="flex flex-wrap gap-2 font-mono text-xs tracking-wide uppercase"
-          >
-            {ROUTE_STOPS.map((stop) => (
-              <button
-                key={stop.id}
-                type="button"
-                aria-pressed={place === stop.id}
-                onClick={() => goToCity(stop.id)}
-                className={`min-h-10 cursor-pointer rounded-full border border-ink px-3.5 py-2 uppercase transition-colors ${
-                  place === stop.id ? "bg-ink text-paper" : "bg-paper text-ink"
-                }`}
-              >
-                {stop.name}
-              </button>
-            ))}
-          </div>
+        <div className="hidden items-end justify-end sm:flex">
           <div className="hidden flex-none gap-2 sm:flex">
             <button
               type="button"

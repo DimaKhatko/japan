@@ -16,7 +16,6 @@ const About = lazySection(() => import("./About"), "About");
 const WhyUs = lazySection(() => import("./WhyUs"), "WhyUs");
 const Reviews = lazySection(() => import("./Reviews"), "Reviews");
 const Highlights = lazySection(() => import("./Highlights"), "Highlights");
-const Omotenashi = lazySection(() => import("./Omotenashi"), "Omotenashi");
 const RouteSection = lazySection(() => import("./Route"), "Route");
 const Program = lazySection(() => import("./Program"), "Program");
 const Price = lazySection(() => import("./Price"), "Price");
@@ -53,9 +52,6 @@ export function FullPage() {
         </Deferred>
         <Deferred>
           <Program />
-        </Deferred>
-        <Deferred>
-          <Omotenashi />
         </Deferred>
         <Deferred>
           <Price />

@@ -1,59 +1,62 @@
 import { MAX_GROUP_SIZE } from "@/lib/trip";
-import { Eyebrow, H2, LEAD, Mark, Reg, Section } from "./ui";
+import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section } from "./ui";
 
-/* ---------- Copy and data (edit here) */
+/* ---------- Copy and data (edit here), approved by Dima on 27.12.2026 */
 
 const REASONS: { kanji: string; title: string; text: string; tile: string }[] = [
   {
-    kanji: "荷",
-    title: "Валізи їдуть окремо",
-    text: "Між Токіо й Осакою їх везе служба доставки. Ви сідаєте в сінкансен із рюкзаком.",
+    kanji: "休",
+    title: "Ви теж у відпустці",
+    text: "Готелі, квитки й переїзди за програмою — на нас. До Фудзі, Кіото й Нари їдемо приватним трансфером.",
     tile: "bg-ink text-paper",
-  },
-  {
-    kanji: "車",
-    title: "Свій автобус на два дні",
-    text: "До Фудзі та до храмів Кіото їдемо без пересадок.",
-    tile: "bg-sakura text-ink",
-  },
-  {
-    kanji: "組",
-    title: "Невелика група",
-    text: `Від 12 до ${MAX_GROUP_SIZE} гостей. Легко познайомитися, і на жодній станції ніхто не губиться.`,
-    tile: "bg-sakura/40 text-ink",
   },
   {
     kanji: "子",
     title: "Дітям теж цікаво",
-    text: "Tokyo Disneyland на цілий день, teamLab Planets і олені в Нарі.",
+    text: "Цілий день у Tokyo Disneyland. А в Нарі олені вільно гуляють парком.",
+    tile: "bg-sakura text-ink",
+  },
+  {
+    kanji: "時",
+    title: "Є час для себе",
+    text: "Вільний вечір у Токіо, вільний ранок в Осаці й покупки наприкінці подорожі.",
+    tile: "bg-sakura/40 text-ink",
+  },
+  {
+    kanji: "組",
+    title: "Невелика група",
+    text: `До ${MAX_GROUP_SIZE} гостей: сімʼї, пари й ті, хто їде без компанії.`,
     tile: "bg-paper text-ink",
   },
 ];
 
 /**
- * About (#about): the positioning («an adult trip you can bring children on»), the «2 готелі»
- * card and four comfort facts as hairline rows with kanji tiles. Dates, price and route are not
- * repeated here: they are in the hero and in their own sections (each fact once, rule of the
- * summer Japan landing).
+ * About (#about): Japanese hospitality and the positioning («an adult trip you can bring children
+ * on») in one block; it replaced «Без поспіху» and the separate Omotenashi screen (27.12.2026).
  */
 export function About() {
   return (
-    <Section id="about" jp="はじめに">
+    <Section id="about" jp="おもてなし">
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12 lg:pr-8">
         <div className="lg:col-span-5">
-          <Eyebrow jp="はじめに">Без поспіху</Eyebrow>
+          <Eyebrow jp="おもてなし">Омотенаші</Eyebrow>
           <h2 className={`mt-3 ${H2}`}>
             Доросла подорож, у яку можна взяти <Mark>дітей</Mark>
           </h2>
-          <p className={`mt-5 ${LEAD}`}>Готелі, переїзди, квитки й валізи — на нас.</p>
+          <p className={`mt-5 ${LEAD}`}>
+            Омотенаші — це японська гостинність: про потреби гостя думають ще до того, як він скаже.
+            Так ми готували й цю подорож.
+          </p>
 
-          <div className="ed-frame mt-8 p-6 sm:p-7">
+          <div className="ed-frame mt-8 p-2.5">
             <Reg />
-            <p className="m-0 text-5xl leading-none font-extrabold sm:text-6xl">2 готелі</p>
-            <p className="mt-4 mb-0 text-base leading-relaxed text-muted">
-              на девʼять ночей. Розкладаєте речі в Токіо, потім в Осаці, а Фудзі, Нару й Кіото
-              дивитеся налегке.
-            </p>
+            <Photo
+              name="photo-omotenashi"
+              alt="Учасники PointCamp із шеф-кухарем у японському ресторані"
+              sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
+              className="aspect-square"
+              imgClassName="object-[50%_45%]"
+            />
           </div>
         </div>
 

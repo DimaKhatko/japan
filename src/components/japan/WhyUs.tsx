@@ -2,11 +2,14 @@ import { Eyebrow, H2, LEAD, Mark, Photo, Section } from "./ui";
 
 /* ---------- Copy and data (edit here) */
 
-const COPY = {
-  host: "Дима Хатько, засновник PointCamp, з групою всю поїздку: від першого вечора в Сінагаві до аеропорту. 2, 3 і 7 квітня до нього приєднується місцевий гід.",
-};
+/** Approved by Dima on 27.12.2026. */
+const STORY = [
+  "Я Діма Хатько, засновник PointCamp. З 2011 року ми організовуємо дитячі кемпи й подорожі. А Японію за цей час дуже полюбили.",
+  "Під час кожного набору батьки питають: «А можна з вами?» У дитячі поїздки ми їх не беремо: без батьків дитина отримує зовсім інший досвід. Тому ми зробили окрему подорож для дорослих. У неї можна взяти дітей, поїхати вдвох або без компанії.",
+  "Ви побачите Японію в стилі PointCamp, де продумані навіть дрібниці. Не лякайтеся, це не піонерський табір: шикувань і відбою не буде.",
+];
 
-/** 2011 and 51 are in the hero, the group size in «Без поспіху»: not repeated here. */
+/** 2011 and 51 are in the hero, the group size in About: not repeated here. */
 const STATS: { value: string; text: string; accent?: boolean }[] = [
   { value: "3 дні", text: "з місцевим гідом", accent: true },
   { value: "3 групи", text: "провели в Японії у 2026 році" },
@@ -16,8 +19,8 @@ const STATS: { value: string; text: string; accent?: boolean }[] = [
 const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean }[] = [
   {
     photo: "photo-dima-group",
-    alt: "Дима Хатько, засновник PointCamp, з учасниками поїздки до Японії",
-    caption: "Дима з учасниками поїздки",
+    alt: "Діма Хатько, засновник PointCamp, з учасниками поїздки до Японії",
+    caption: "Діма з учасниками поїздки",
     wide: true,
   },
   {
@@ -33,8 +36,8 @@ const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean }[]
 ];
 
 /**
- * Who leads the group (#why): Dima with participants (wide photo) and two group photos, his role
- * and the guide's days, three figures. Text first on phones, photos first from lg.
+ * Who leads the group (#why): Dima with participants (wide photo) and two group photos, why
+ * PointCamp made this trip, three figures. Text first on phones, photos first from lg.
  */
 export function WhyUs() {
   return (
@@ -63,11 +66,17 @@ export function WhyUs() {
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-6">
-          <Eyebrow jp="信頼">Довіра</Eyebrow>
+          <Eyebrow jp="信頼">Хто ми</Eyebrow>
           <h2 className={`mt-3 ${H2}`}>
-            Вас веде <Mark>Дима</Mark>
+            Чому ми взялися за <Mark>сімейні подорожі</Mark>
           </h2>
-          <p className={`mt-4 ${LEAD}`}>{COPY.host}</p>
+          <div className="mt-4 flex flex-col gap-3">
+            {STORY.map((text) => (
+              <p key={text} className={LEAD}>
+                {text}
+              </p>
+            ))}
+          </div>
 
           <div className="mt-8 grid grid-cols-3 border-t border-l border-ink bg-paper">
             {STATS.map((stat) => (

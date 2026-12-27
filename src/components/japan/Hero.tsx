@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   PRICE_TEXT,
+  TRIP_AUDIENCE,
   TRIP_DATES,
   TRIP_DAYS,
   TRIP_NIGHTS,
@@ -134,6 +135,9 @@ export function Hero() {
               <span className="ed-mark ed-mark--intro">{TRIP_TITLE_MARK}</span>
             </span>
           </h1>
+          <p className="mt-2 mb-0 text-lg leading-snug font-medium sm:mt-4 sm:text-2xl">
+            {TRIP_AUDIENCE}
+          </p>
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1">
@@ -152,7 +156,7 @@ export function Hero() {
                 phoneSizes="calc(100vw - 62px)"
                 alt={current.alt}
                 sizes="(min-width: 1024px) 460px, calc(100vw - 62px)"
-                className="aspect-[16/11] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
+                className="aspect-[17/10] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
                 imgClassName={current.position}
                 priority={scene === 0}
               />
@@ -215,8 +219,8 @@ export function Hero() {
               </span>
               <span className="mt-1 block text-[13px] text-muted">переліт і віза окремо</span>
             </p>
-            <div className="col-span-2 flex flex-col items-center justify-center gap-2.5 border-t border-dashed border-ink bg-sakura/30 p-4 sm:col-span-1 sm:border-t-0 sm:border-l sm:p-5 lg:col-span-2 lg:border-t lg:border-l-0 xl:col-span-1 xl:border-t-0 xl:border-l">
-              <a className="ed-btn ed-pulse w-full whitespace-nowrap" data-magnetic="" href="#form">
+            <div className="col-span-2 flex flex-col items-center justify-center gap-4 border-t border-dashed border-ink bg-sakura/30 p-4 sm:col-span-1 sm:border-t-0 sm:border-l sm:p-5 lg:col-span-2 lg:border-t lg:border-l-0 xl:col-span-1 xl:border-t-0 xl:border-l">
+              <a className="ed-btn ed-pulse w-full whitespace-nowrap" href="#form">
                 Залишити заявку <Arrow />
               </a>
               <a
@@ -246,14 +250,7 @@ export function Hero() {
 }
 
 /** Not repeated from the lead (the cities are there). */
-const TICKER = [
-  "Tokyo Disneyland",
-  "Сінкансен",
-  "teamLab Planets",
-  "Олені в Нарі",
-  "Чайна церемонія",
-  "Shibuya Sky",
-];
+const TICKER = ["Tokyo Disneyland", "Сінкансен", "Олені в Нарі", "Чайна церемонія", "Shibuya Sky"];
 
 /** Running line under the hero (decorative; everything in it is in the programme). */
 export function Ticker() {

@@ -1,16 +1,17 @@
-import { SITE_STAGE, TRIP_DATES } from "@/lib/trip";
+import { CONTRACT_URL, SITE_STAGE, TRIP_DATES } from "@/lib/trip";
 import { Logo } from "./Logo";
 import { Subscribe } from "./Subscribe";
 
 /* ---------- Copy and data (edit here) */
 
 const COPY = {
-  motto: "Подорож, яку згадуватимете ще довго.",
+  motto: "Весна в Японії.",
   description:
     SITE_STAGE === "teaser"
       ? "Сімейна подорож до Японії навесні 2027. Програма зʼявиться на цій сторінці."
-      : `Сімейна подорож до Японії: Токіо, Осака, Фудзі, Нара, Кіото. ${TRIP_DATES}.`,
+      : `Сімейна подорож до Японії: Токіо, Фудзі, Осака, Кіото, Нара. ${TRIP_DATES}.`,
   copyright: "© PointCamp, 2011–2026",
+  contract: { href: CONTRACT_URL, text: "Публічний договір" },
   privacy: {
     href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
     text: "Обробка персональних даних",
@@ -19,7 +20,7 @@ const COPY = {
 
 const SECTIONS: { href: string; text: string }[] = [
   { href: "#highlights", text: "Що чекає" },
-  { href: "#why", text: "Супровід" },
+  { href: "#why", text: "Хто ми" },
   { href: "#reviews", text: "Відгуки" },
   { href: "#route", text: "Маршрут" },
   { href: "#program", text: "Програма" },
@@ -108,7 +109,7 @@ function LinkList({ items }: { items: { href: string; text: string; icon?: strin
 
 /**
  * Footer on ink: brand column, sections, contacts, socials as bordered mono chips, other
- * programmes and the personal-data link. On the full page, extra bottom padding below md
+ * programmes, the contract and personal-data links. On the full page, extra bottom padding below md
  * leaves room for the floating dock; on the teaser there is no «Розділи» column.
  */
 export function Footer() {
@@ -131,7 +132,7 @@ export function Footer() {
             <Logo label="PointCamp" className="text-paper [--logo-h:28px]" />
             <p className="mt-5 mb-0 text-base font-semibold">
               <span lang="ja" className="font-jp">
-                心に残る旅
+                春の日本
               </span>{" "}
               · {COPY.motto}
             </p>
@@ -178,13 +179,18 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-paper/15 pt-6 font-mono text-[11px] text-paper/55 sm:flex-row sm:items-center">
           <span>{COPY.copyright}</span>
-          <a
-            href={COPY.privacy.href}
-            {...linkTarget(COPY.privacy.href)}
-            className="text-paper/65 underline underline-offset-4 hover:text-paper"
-          >
-            {COPY.privacy.text}
-          </a>
+          <span className="flex flex-wrap gap-x-6 gap-y-1">
+            {[COPY.contract, COPY.privacy].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                {...linkTarget(link.href)}
+                className="text-paper/65 underline underline-offset-4 hover:text-paper"
+              >
+                {link.text}
+              </a>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

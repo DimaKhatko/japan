@@ -1,8 +1,8 @@
 /**
  * Route and day-by-day programme, from «Семейная Япония 1–10.04.2027: контекст для лендинга»
- * (25.12.2026, route approved by Dima). Edit only here: Route.tsx and Program.tsx render it.
- * Place names in Cyrillic, Latin only for brands. Day 5 may still change to Kamakura (Dima
- * decides after the bus quote). Not on the page on purpose: a night at Fuji, Shizuoka, Kiso,
+ * (25.12.2026), days, cards and city texts approved by Dima on 27.12.2026. Edit only here: Route.tsx and Program.tsx render it.
+ * Place names in Cyrillic, Latin only for brands. teamLab has no day yet, so it is not on the page; luggage
+ * forwarding is not mentioned either (Dima, 27.12.2026). Not on the page on purpose: a night at Fuji, Shizuoka, Kiso,
  * Fushimi Inari, Kinkaku-ji, Chureito, Universal Studios.
  */
 
@@ -31,9 +31,9 @@ export const ROUTE_STOPS: RouteStop[] = [
     name: "Токіо",
     en: "Tokyo",
     base: true,
-    role: "База · 6 ночей",
+    role: "6 ночей",
     days: "1–6 і 9–10 квітня",
-    text: "Живемо в Сінагаві. Звідси їздимо на Сібую, в Асакусу й Акіхабару, у teamLab Planets і Tokyo Disneyland. Сюди ж повертаємося в останній вечір.",
+    text: "Живемо в Сінагаві. Звідси їздимо на Сібую, в Асакусу, на Акіхабару й у Tokyo Disneyland. Сюди ж повертаємося в останній вечір.",
     gallery: [
       {
         photo: "photo-loc-shibuya",
@@ -62,9 +62,9 @@ export const ROUTE_STOPS: RouteStop[] = [
     name: "Фудзі",
     en: "Fuji",
     base: false,
-    role: "На день · свій автобус",
+    role: "На день · приватний трансфер",
     days: "5 квітня",
-    text: "Джерела Осіно-Хаккай, озеро Кавагутіко й село Сайко. Канатна дорога і вид на Фудзі — якщо дозволить погода.",
+    text: "Джерела Осіно-Хаккай, озеро Кавагутіко й спільний обід. Канатна дорога і вид на Фудзі — якщо дозволить погода.",
     gallery: [
       {
         photo: "photo-loc-oshino",
@@ -88,9 +88,9 @@ export const ROUTE_STOPS: RouteStop[] = [
     name: "Осака",
     en: "Osaka",
     base: true,
-    role: "База · 3 ночі",
+    role: "3 ночі",
     days: "6–9 квітня",
-    text: "Живемо в районі Умеда. Нара й Кіото звідси зовсім близько, тож валізи більше не збираємо. Останній ранок в Осаці вільний.",
+    text: "Живемо в районі Умеда. У перший день — парк біля замку Осаки й вечірній Дотонборі. Останній ранок вільний.",
     gallery: [
       {
         photo: "photo-loc-osaka",
@@ -105,13 +105,34 @@ export const ROUTE_STOPS: RouteStop[] = [
     ],
   },
   {
+    id: "kyoto",
+    name: "Кіото",
+    en: "Kyoto",
+    base: false,
+    role: "На день · приватний трансфер",
+    days: "7 квітня",
+    text: "День із гідом: Срібний павільйон, Стежка філософа, чайна церемонія, храм Кійомідзу-дера й вулички Гіону.",
+    gallery: [
+      {
+        photo: "photo-loc-ginkakuji",
+        alt: "Срібний павільйон і сад навколо ставка",
+        caption: "Срібний павільйон",
+      },
+      {
+        photo: "photo-kyoto-pagoda",
+        alt: "Пагода Ясака в Кіото ввечері",
+        caption: "Пагода Ясака",
+      },
+    ],
+  },
+  {
     id: "nara",
     name: "Нара",
     en: "Nara",
     base: false,
-    role: "На день · поїзд",
-    days: "6 квітня",
-    text: "Спільний обід, храм Тодай-дзі та олені, які вільно гуляють парком.",
+    role: "На день · приватний трансфер",
+    days: "8 квітня",
+    text: "Олені, які вільно гуляють парком, храм Тодай-дзі та спільний обід. Дорогою назад — храм Дайго-дзі.",
     gallery: [
       {
         photo: "photo-loc-todaiji",
@@ -128,31 +149,10 @@ export const ROUTE_STOPS: RouteStop[] = [
         alt: "Олень у парку Нари серед учасників поїздки",
         caption: "Наша група в Нарі",
       },
-    ],
-  },
-  {
-    id: "kyoto",
-    name: "Кіото",
-    en: "Kyoto",
-    base: false,
-    role: "Два дні з Осаки",
-    days: "7 і 8 квітня",
-    text: "Перший день — храми зі своїм автобусом і гідом: Дайго-дзі, Стежка філософа, Срібний павільйон. Другий — тиха Оку-Сага й чайна церемонія.",
-    gallery: [
       {
         photo: "photo-loc-daigoji",
         alt: "Червоний місток над ставком у храмі Дайго-дзі",
         caption: "Дайго-дзі",
-      },
-      {
-        photo: "photo-loc-ginkakuji",
-        alt: "Срібний павільйон і сад навколо ставка",
-        caption: "Срібний павільйон",
-      },
-      {
-        photo: "photo-kyoto-pagoda",
-        alt: "Пагода Ясака в Кіото ввечері",
-        caption: "Пагода Ясака",
       },
     ],
   },
@@ -161,7 +161,7 @@ export const ROUTE_STOPS: RouteStop[] = [
 export type ProgramDay = {
   /** Label on the rail above the card. */
   date: string;
-  /** Places of the day; the first one lights up in the place pills. Empty = not in Japan yet. */
+  /** Places of the day; in order. Empty = not in Japan yet. */
   cities: CityId[];
   title: string;
   /** How we travel, and «гід» on the guide's days. */
@@ -179,7 +179,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     cities: [],
     title: "Виліт з Європи",
     how: "Літак",
-    points: ["Щоб 1 квітня бути в Токіо, вилітаєте напередодні", "Рейс допоможемо обрати"],
+    points: ["Щоб 1 квітня бути в Токіо, вилітаєте напередодні", "Рейс обираєте самі"],
     photo: "photo-departure",
     alt: "Учасниці PointCamp в аеропорту перед вильотом",
   },
@@ -187,35 +187,41 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "1 квітня, чт",
     cities: ["tokyo"],
     title: "Приліт і Сінагава",
-    how: "Поїзд з аеропорту",
+    how: "Зустріч увечері",
     points: [
+      "Увечері зустрічаємося в готелі в Сінагаві",
+      "З аеропорту їдете самостійно, дорога не входить у вартість",
       "Картка Suica на метро й поїзди",
-      "Заселення в районі Сінагава",
       "Коротка вечірня прогулянка",
     ],
     photo: "photo-arrival",
-    alt: "Група PointCamp із валізами на вокзалі в Японії",
+    alt: "Група PointCamp на вокзалі в Японії",
   },
   {
     date: "2 квітня, пт",
     cities: ["tokyo"],
-    title: "teamLab, Харадзюку й Сібуя",
+    title: "Мейдзі, Харадзюку й Сібуя",
     how: "Метро · з гідом",
     points: [
-      "Зранку — інсталяції teamLab Planets",
-      "Святилище Мейдзі й Харадзюку",
-      "Перехрестя Сібуя і майданчик Shibuya Sky",
+      "Святилище Мейдзі серед лісу",
+      "Харадзюку",
+      "Перехрестя Сібуя й оглядовий майданчик Shibuya Sky",
       "Спільні суші в Sushizanmai",
     ],
-    photo: "photo-teamlab-lamps",
-    alt: "Учасники PointCamp серед ламп в інсталяції teamLab",
+    photo: "photo-loc-shibuya-day",
+    alt: "Люди на перехресті Сібуя вдень",
   },
   {
     date: "3 квітня, сб",
     cities: ["tokyo"],
     title: "Асакуса, Уено й Акіхабара",
     how: "Метро · з гідом",
-    points: ["Асакуса: старий Токіо", "Парк Уено", "Акіхабара: аніме, манга й ігри"],
+    points: [
+      "Асакуса: старий Токіо",
+      "Парк Уено",
+      "Акіхабара: аніме, манга й ігри",
+      "Вільний вечір",
+    ],
     photo: "photo-loc-asakusa",
     alt: "Брама Камінарімон із червоним ліхтарем в Асакусі",
   },
@@ -232,10 +238,10 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "5 квітня, пн",
     cities: ["fuji"],
     title: "День біля Фудзі",
-    how: "Свій автобус",
+    how: "Приватний трансфер",
     points: [
       "Джерела Осіно-Хаккай",
-      "Озеро Кавагутіко й село Сайко",
+      "Озеро Кавагутіко",
       "Спільний обід",
       "Канатна дорога і вид на Фудзі — якщо дозволить погода",
     ],
@@ -244,47 +250,51 @@ export const PROGRAM_DAYS: ProgramDay[] = [
   },
   {
     date: "6 квітня, вт",
-    cities: ["nara", "osaka"],
-    title: "Осака й Нара",
-    how: "Сінкансен і поїзд",
-    points: [
-      "Зранку до Осаки, валізи їдуть окремо",
-      "Спільний обід у Нарі",
-      "Храм Тодай-дзі",
-      "Олені, які вільно гуляють парком",
-    ],
-    photo: "photo-nara-todaiji",
-    alt: "Група PointCamp біля храму Тодай-дзі в Нарі",
+    cities: ["osaka"],
+    title: "Осака",
+    how: "Сінкансен",
+    points: ["Зранку їдемо до Осаки", "Парк біля замку Осаки", "Вечірній Дотонборі"],
+    photo: "photo-loc-dotonbori-dusk",
+    alt: "Вивіски й люди на Дотонборі в сутінках",
   },
   {
     date: "7 квітня, ср",
     cities: ["kyoto"],
-    title: "Храми Кіото",
-    how: "Свій автобус · з гідом",
+    title: "День у Кіото",
+    how: "Приватний трансфер · з гідом",
     points: [
-      "Храм Дайго-дзі",
-      "Стежка філософа",
-      "Срібний павільйон",
-      "Кійомідзу-дера і Гіон — якщо вистачить часу",
+      "Срібний павільйон і Стежка філософа",
+      "Чайна церемонія",
+      "Храм Кійомідзу-дера",
+      "Вулички Гіону",
     ],
     photo: "photo-loc-ginkakuji",
     alt: "Срібний павільйон і сад навколо ставка",
   },
   {
     date: "8 квітня, чт",
-    cities: ["kyoto"],
-    title: "Оку-Сага і чайна церемонія",
-    how: "Поїзд",
-    points: ["Тиха околиця Кіото", "Храми Отагі й Адасіно", "Чайна церемонія"],
-    photo: "photo-loc-otagi",
-    alt: "Камʼяні статуї храму Отагі в Кіото",
+    cities: ["nara", "kyoto"],
+    title: "Нара й Дайго-дзі",
+    how: "Приватний трансфер",
+    points: [
+      "Олені, які вільно гуляють парком",
+      "Храм Тодай-дзі",
+      "Спільний обід у Нарі",
+      "Храм Дайго-дзі",
+    ],
+    photo: "photo-loc-nara-deer",
+    alt: "Олень перед брамою храму в Нарі",
   },
   {
     date: "9 квітня, пт",
     cities: ["osaka", "tokyo"],
     title: "Повернення до Токіо",
     how: "Сінкансен",
-    points: ["Вільний ранок в Осаці", "Дорога до Токіо", "Час на покупки", "Прощальна вечеря"],
+    points: [
+      "Вільний ранок в Осаці",
+      "Вільний час у Токіо: покупки на Гіндзі або улюблені місця",
+      "Прощальна вечеря",
+    ],
     photo: "photo-shinkansen",
     alt: "Сінкансен біля платформи",
   },
@@ -292,9 +302,9 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     date: "10 квітня, сб",
     cities: ["tokyo"],
     title: "Дорога додому",
-    how: "Поїзд в аеропорт",
-    points: ["Виселяємося з готелю", "Їдемо до аеропорту"],
+    how: "Виліт",
+    points: ["Виселяємося з готелю", "До аеропорту їдете самостійно, на свій рейс"],
     photo: "photo-luggage",
-    alt: "Учасники PointCamp із валізами на вокзалі",
+    alt: "Учасники PointCamp на вокзалі",
   },
 ];

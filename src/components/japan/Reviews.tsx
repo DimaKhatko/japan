@@ -1,6 +1,6 @@
 import lizaVideo from "@/assets/japan/video/review-liza.mp4";
 import { VideoReview } from "./VideoReview";
-import { Arrow, Eyebrow, H2, Mark, Photo, Section } from "./ui";
+import { Arrow, Eyebrow, H2, LEAD, Mark, Photo, Section } from "./ui";
 
 /* ---------- Copy and data (edit here) */
 
@@ -110,7 +110,7 @@ export function Reviews() {
           <div>
             <Eyebrow jp="声">Відгуки</Eyebrow>
             <h2 className={`mt-3 max-w-2xl ${H2}`}>
-              Що кажуть батьки після <Mark>Японії</Mark>
+              Що про нас кажуть після <Mark>Японії</Mark>
             </h2>
           </div>
           <div className="grid flex-none grid-cols-2 self-start border border-ink bg-paper sm:flex lg:self-auto">
@@ -132,11 +132,16 @@ export function Reviews() {
           </div>
         </div>
 
+        {/* After the ratings: they cover all PointCamp programmes, the quotes only Japan. */}
+        <p className={`mt-7 text-balance lg:mt-10 ${LEAD}`}>
+          Це відгуки про наші дитячі поїздки 2026 року.
+        </p>
+
         <div
           role="region"
           aria-label="Відгуки, гортайте вбік"
           tabIndex={0}
-          className="ed-noscroll -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0"
+          className="ed-noscroll -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-6 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0"
         >
           <QuoteCard quote={PHOTO_QUOTES[0]} className="lg:col-span-5" />
           <div className="w-[66vw] max-w-[270px] flex-none snap-start lg:col-span-3 lg:w-auto lg:max-w-none">
@@ -156,7 +161,7 @@ export function Reviews() {
           ))}
         </div>
 
-        <a className="ed-btn ed-pulse mt-8 w-full sm:w-auto lg:mt-10" data-magnetic="" href="#form">
+        <a className="ed-btn ed-pulse mt-8 w-full sm:w-auto lg:mt-10" href="#form">
           Залишити заявку <Arrow />
         </a>
       </div>

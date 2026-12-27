@@ -7,7 +7,7 @@ import { isValidEmail, submitSubscribe, type SubscribePlacement } from "@/lib/su
 
 const COPY = {
   title: "Підпишіться на розсилку PointCamp",
-  text: "Першими дізнавайтеся, коли відкриваємо набір, і читайте корисне про дитячі поїздки. Відписатися можна будь-коли.",
+  text: "Першими дізнавайтеся, коли відкриваємо набір, і читайте корисне про подорожі. Відписатися можна будь-коли.",
   label: "E-mail",
   placeholder: "ваш e-mail",
   submit: "Підписатися",
@@ -194,7 +194,7 @@ export function Subscribe({ placement }: { placement: SubscribePlacement }) {
               data-replay
               type={open ? "submit" : "button"}
               onClick={open ? undefined : openField}
-              className={`ed-btn flex-none ${dark ? "ed-btn--ghost" : ""}`}
+              className={`ed-btn ed-btn--sm flex-none ${dark ? "[--sh:var(--paper)]" : ""}`}
               disabled={status === "submitting"}
             >
               {status === "submitting" ? COPY.submitting : COPY.submit}

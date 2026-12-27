@@ -11,7 +11,7 @@ const preloadMenu = () => void loadMenu();
 /** Section anchors of the desktop nav (from xl) and of the mobile menu. */
 const NAV_LINKS: readonly { href: string; label: string }[] = [
   { href: "#highlights", label: "Що чекає" },
-  { href: "#why", label: "Супровід" },
+  { href: "#why", label: "Хто ми" },
   { href: "#reviews", label: "Відгуки" },
   { href: "#route", label: "Маршрут" },
   { href: "#program", label: "Програма" },
@@ -108,14 +108,13 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            className="ed-btn hidden min-h-10 flex-none px-5 py-2 text-xs whitespace-nowrap md:inline-flex"
-            data-magnetic=""
+            className="ed-btn ed-btn--sm hidden flex-none whitespace-nowrap md:inline-flex"
             href="#form"
           >
             Залишити заявку
           </a>
 
-          <a className="ed-btn min-h-11 flex-none px-4 py-2 text-sm md:hidden" href="#form">
+          <a className="ed-btn ed-btn--sm flex-none md:hidden" href="#form">
             Заявка
           </a>
 

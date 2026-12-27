@@ -64,6 +64,10 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-oshino | kzT4ZhQorYc | Hong Ki Tang | Oshino Hakkai |
 | photo-loc-meiji | BOQGF_zvmVw | Lex Brogan | Meiji Shrine torii (from the caption; its map pin is wrong) |
 | photo-loc-shibuya | URkg4c8uzLg | Timo Volz | not given; recognised as Shibuya crossing |
+| photo-loc-shibuya-night (+ -tall crop) | rLT1uR19zGM | see the photo page | Shibuya, Tokyo (added 27.12.2026) |
+| photo-loc-shibuya-day | de8y1TcFqZI | see the photo page | Shibuya, Tokyo (added 27.12.2026) |
+| photo-loc-dotonbori (+ -tall crop) | OwbvX2iahvw | Kiko K | Shinsaibashisuji, Osaka; Dotonbori with the old Glico sign (added 27.12.2026) |
+| photo-loc-dotonbori-dusk | fXrTo1LqzOQ | see the photo page | Osaka; recognised as Dotonbori (added 27.12.2026) |
 | photo-loc-shibuya-sky | 9hbNTe7jZFM | @kazuo513 | Shibuya Sky |
 | photo-loc-todaiji | _B4O5TnrApI | Hanna May | not given; recognised as the Todai-ji Great Buddha Hall |
 | photo-loc-nara-deer | 9e5hzTjT4iU | @davidemrich | Nara, Nandaimon gate |
