@@ -50,7 +50,7 @@ Header · Hero `#top` · Ticker · Highlights `#highlights` · About `#about` ·
   - Route: real coastline map (`RouteMap.tsx`, `src/lib/route-map.ts`); the active row is marked on it.
   - Program: day ribbon (`.ed-days`), the centre card is the active day; opens on 1 April with the departure card peeking on the left; place pills jump to the first day of a place.
   - Price: the ticket stub does not lift or tear off on hover (Dima, 27.12.2026); no photo under the ticket (same day); «У вартість входить» has small sakura squares on the left, as the day cards, no ticks (same day); all amounts of «Не входить у вартість» stay in one right column at every width; quiet last line `TRIP_BUDGET` (price + flight from 1200 + visa + meals).
-  - FAQ: three topic tabs on radio inputs, no JS; JSON-LD reads the flat `FAQ`.
+  - FAQ: three topic tabs on radio inputs, no JS; all answers closed at the start (Dima, 27.12.2026: the first one repeated the price section above); JSON-LD reads the flat `FAQ`.
   - Form: three next steps, dates and price on top, all fields required, `showCard()` after sending.
   - Buttons: arrow, no hover on touch, a sakura ring twice when a request button appears on phones (`Reveal.tsx`, `.ed-pulse`). Only clickable things react to the pointer.
   - Not taken on purpose: 1 : 5 escort ratio, parents' channel, rituals, «що помітили батьки» (teen trip only), the hotel photo (another tower of Shinagawa Prince), insurance in the price (here guests buy it themselves).

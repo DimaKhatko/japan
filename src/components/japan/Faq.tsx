@@ -5,7 +5,7 @@ import { Eyebrow, H2, Mark, Section } from "./ui";
  * FAQ (#faq) in topic tabs, as on the summer Japan landing. Radio inputs + labels, no JS: the
  * tabs work before hydration and every answer is in the prerendered HTML. Phones: a three-part
  * switch above the questions; from lg a vertical list with counts under the sticky heading.
- * Native <details>, the first question of the first tab is open.
+ * Native <details>, all closed: an open first answer repeated the price section right above.
  */
 export function Faq() {
   return (
@@ -45,14 +45,14 @@ export function Faq() {
         </div>
 
         <div className="lg:col-span-7">
-          {FAQ_GROUPS.map((group, g) => (
+          {FAQ_GROUPS.map((group) => (
             <div
               key={group.id}
               className="ed-tabpanel divide-y divide-ink border-y border-ink"
               data-tab={group.id}
             >
-              {group.items.map((item, i) => (
-                <details key={item.question} className="ed-faq group" open={g === 0 && i === 0}>
+              {group.items.map((item) => (
+                <details key={item.question} className="ed-faq group">
                   <summary className="flex cursor-pointer items-center justify-between gap-5 py-5">
                     <span className="text-lg leading-snug font-bold sm:text-xl">
                       {item.question}
