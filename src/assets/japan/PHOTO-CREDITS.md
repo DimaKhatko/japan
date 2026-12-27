@@ -30,7 +30,7 @@ Added from `DimaKhatko/japan-summer` (PointCamp's own photos of the 2026 trips; 
 
 | File | Where on the page | File in japan-summer |
 |---|---|---|
-| photo-kyoto-pagoda | Hero scene 01, Route Kyoto, 7 April, og-image | photo-moment-4 |
+| photo-kyoto-pagoda | spare since 27.12.2026 (too dark) | photo-moment-4 |
 | photo-nara-deer-tall | Hero scene 03 | photo-nara-deer-tall |
 | photo-nara-deer | Route Nara | photo-nara-deer |
 | photo-nara-todaiji | 6 April | photo-day-05 |

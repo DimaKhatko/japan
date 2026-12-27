@@ -119,9 +119,14 @@ export const ROUTE_STOPS: RouteStop[] = [
         caption: "Срібний павільйон",
       },
       {
-        photo: "photo-kyoto-pagoda",
-        alt: "Пагода Ясака в Кіото ввечері",
-        caption: "Пагода Ясака",
+        photo: "photo-loc-kiyomizu",
+        alt: "Брама храму Кійомідзу-дера й краєвид Кіото",
+        caption: "Кійомідзу-дера",
+      },
+      {
+        photo: "photo-loc-gion",
+        alt: "Вуличка Гіону з червоними ліхтарями й жінкою в кімоно",
+        caption: "Гіон",
       },
     ],
   },

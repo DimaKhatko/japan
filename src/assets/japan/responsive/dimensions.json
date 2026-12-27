@@ -103,6 +103,10 @@
     1200,
     1600
   ],
+  "photo-loc-gion": [
+    1200,
+    800
+  ],
   "photo-loc-kawaguchiko": [
     1200,
     900
@@ -110,6 +114,10 @@
   "photo-loc-kawaguchiko-tall": [
     1000,
     1328
+  ],
+  "photo-loc-kiyomizu": [
+    1200,
+    800
   ],
   "photo-loc-meiji": [
     1200,
