@@ -100,7 +100,7 @@ export const TRIP_BUDGET = `від ${(PRICE_EUR ?? 0) + FLIGHT_FROM_EUR + VISA_E
 
 /** Included in the price (Price checklist). */
 export const PRICE_INCLUDED: string[] = [
-  `${TRIP_NIGHTS} ночей у двомісних номерах, зі сніданками`,
+  `${TRIP_NIGHTS} ночей у готелях 4 зірки: двомісні номери, сніданки`,
   "4 спільні обіди й вечері: суші на Сібуї, обід біля Фудзі, обід у Нарі, прощальна вечеря",
   "Сінкансен Токіо — Осака — Токіо",
   "Приватний трансфер до Фудзі, Кіото й Нари",
@@ -111,7 +111,11 @@ export const PRICE_INCLUDED: string[] = [
   "Оглядові екскурсії з місцевим гідом у Токіо й Кіото",
 ];
 
-/** Hotels, in order of the stay. Booked for all nine nights. */
+/**
+ * Hotels, in order of the stay. Booked for all nine nights. Both are rated 4 stars on Expedia,
+ * Hotels.com and Agoda / Booking.com (checked 27.12.2026; Japan has no official star system).
+ * Another hotel means checking «4 зірки» in PRICE_INCLUDED again.
+ */
 export const HOTELS: { city: string; name: string; nights: string }[] = [
   {
     city: "Токіо, Сінагава",

@@ -19,13 +19,12 @@ const BARCODE = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8, 2, 4];
 
 /**
  * Price (#price). Left (sticky from lg): the «Point Camp Pass» ticket — sakura strip,
- * price, dates, route, a perforated stub with a barcode; a click stamps the red seal, and
- * hovering the CTA lifts the stub. Right: what is included (boxes fill one by one when the
+ * price, dates, route, a perforated stub with a barcode; a click stamps the red seal.
+ * Nothing tears off on hover (Dima, 27.12.2026). Right: what is included (boxes fill one by one when the
  * list scrolls into view) and the «Не входить у вартість» table. All numbers: src/lib/trip.ts.
  */
 export function Price() {
   const [stamped, setStamped] = useState(false);
-  const [lift, setLift] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
   const ticketRef = useRef<HTMLButtonElement>(null);
 
@@ -94,7 +93,6 @@ export function Price() {
             onClick={() => setStamped((value) => !value)}
             className="ed-ticket block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink select-none"
             data-stamped={stamped ? "" : undefined}
-            data-lift={lift ? "" : undefined}
           >
             <span className="flex items-stretch">
               <span className="relative block flex-1 border border-r-0 border-ink bg-paper">
@@ -135,7 +133,7 @@ export function Price() {
 
               <span
                 aria-hidden="true"
-                className="ed-stub relative flex w-20 flex-col items-center justify-between border border-l-0 border-ink bg-paper px-2 py-3 sm:w-24"
+                className="relative flex w-20 flex-col items-center justify-between border border-l-0 border-ink bg-paper px-2 py-3 sm:w-24"
                 style={{ borderLeft: "1px dashed var(--ink)" }}
               >
                 <Reg corners="tr br" />
@@ -154,14 +152,7 @@ export function Price() {
             </span>
           </button>
 
-          <a
-            href="#form"
-            className="ed-btn ed-pulse mt-6 w-full"
-            onMouseEnter={() => setLift(true)}
-            onMouseLeave={() => setLift(false)}
-            onFocus={() => setLift(true)}
-            onBlur={() => setLift(false)}
-          >
+          <a href="#form" className="ed-btn ed-pulse mt-6 w-full">
             Залишити заявку <Arrow />
           </a>
           <dl className="mt-5 mb-0 divide-y divide-gridline text-sm">
@@ -240,13 +231,15 @@ export function Price() {
               {PRICE_EXTRAS.map((item) => (
                 <div
                   key={item.text}
-                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-4"
+                  className="flex items-center justify-between gap-x-5 px-5 py-4"
                 >
                   <dt className="text-sm sm:text-base">{item.text}</dt>
-                  <dd className="m-0 font-mono text-xs font-semibold sm:text-sm">{item.note}</dd>
+                  <dd className="m-0 shrink-0 text-right font-mono text-xs font-semibold whitespace-nowrap sm:text-sm">
+                    {item.note}
+                  </dd>
                 </div>
               ))}
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-sakura/30 px-5 py-4">
+              <div className="flex items-center justify-between gap-x-5 bg-sakura/30 px-5 py-4">
                 <dt className="text-sm text-muted sm:text-base">
                   Разом із перельотом, візою та їжею, орієнтовно
                 </dt>

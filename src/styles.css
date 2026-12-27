@@ -508,13 +508,6 @@
   }
 
   /* ---------- Point Camp Pass (price ticket): stub lifts, seal stamps */
-  .ed-stub {
-    transform-origin: bottom left;
-    transition: transform 0.42s var(--ease-editorial);
-  }
-  .ed-ticket[data-lift] .ed-stub {
-    transform: rotate(4.5deg) translate(7px, -7px);
-  }
   /* Half-round cut-outs on the perforation; the outer half hides the ticket border. */
   .ed-notch {
     position: absolute;
@@ -899,7 +892,6 @@
     .ed-acc,
     .ed-city::before,
     .ed-plus,
-    .ed-stub,
     .ed-seal,
     .ed-box,
     .ed-box svg,
