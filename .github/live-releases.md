@@ -1,0 +1,5 @@
+# Live releases of sakura.pointcamp.com.ua
+
+A push that changes this file deploys `main` to the live domain. Only after Dima's "ok" for the release.
+
+- 27.12.2026: visual sprint, all 13 screens (first release through GitHub; the launch of the same day was deployed by hand from commit f22df4f).
