@@ -13,7 +13,6 @@ import {
   TRIP_NIGHTS,
 } from "@/lib/trip";
 import { Arrow, Eyebrow, H2, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
-import { Subscribe } from "./Subscribe";
 
 /** Bar heights (px) of the decorative barcode on the ticket stub. */
 const BARCODE = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8, 2, 4];
@@ -256,8 +255,6 @@ export function Price() {
               </div>
             </dl>
           </div>
-
-          <Subscribe placement="price" />
         </div>
       </div>
     </Section>
