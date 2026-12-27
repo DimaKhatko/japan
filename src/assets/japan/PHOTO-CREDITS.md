@@ -79,6 +79,7 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-tea | tJ6GNCJ1gyM | Motoki Tonn | not a place: a bowl of matcha |
 | photo-loc-tea-tall | VhPtiipk0tE | adrien lopes | not a place: whisking matcha |
 | photo-loc-ginza | zvewwET4K_U | kiki (@yungchi1104) | Ginza, Tokyo |
+| photo-loc-akihabara | R7qWs39obtk | Sebastian Kurpiel | Akihabara, Taito City, Tokyo (added 27.12.2026, 3 April card; shop signs: not in paid ads) |
 | photo-loc-ginza-tall | s5ygId1gxoQ | tatsuki shibuya | Ginza, Tokyo |
 
 Crops of 27.12.2026 (same photos and licence as above): `photo-loc-shibuya-sky-close` and `-tall` («Токіо з висоти»), `photo-loc-shibuya-day-tall` («Час на покупки») in «Що чекає». They replaced photo-moment-01 and photo-shopping, which stay in the repo as spares: the trip is sold to adults, teen portraits must not lead (Dima, 27.12.2026).
