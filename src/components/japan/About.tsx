@@ -37,7 +37,7 @@ const REASONS: { kanji: string; title: string; text: string; tile: string }[] = 
 export function About() {
   return (
     <Section id="about" jp="おもてなし">
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12 lg:pr-8">
+      <div className="grid grid-cols-1 items-start gap-10 lg:items-stretch lg:grid-cols-12 lg:gap-12 lg:pr-8">
         <div className="lg:col-span-5">
           <Eyebrow jp="おもてなし">Омотенаші</Eyebrow>
           <h2 className={`mt-3 ${H2}`}>
@@ -60,19 +60,22 @@ export function About() {
           </div>
         </div>
 
-        <div className="divide-y divide-ink border-y border-ink lg:col-span-7">
+        <div className="divide-y divide-ink border-y border-ink lg:col-span-7 lg:flex lg:flex-col">
           {REASONS.map((reason) => (
-            <div key={reason.title} className="flex items-start gap-4 py-6 sm:gap-5 sm:py-7">
+            <div
+              key={reason.title}
+              className="flex items-start gap-4 py-6 sm:gap-5 sm:py-7 lg:flex-1 lg:items-center lg:gap-7"
+            >
               <span
                 lang="ja"
                 aria-hidden="true"
-                className={`flex size-12 flex-none items-center justify-center border border-ink font-jp text-2xl font-bold sm:size-14 ${reason.tile}`}
+                className={`flex size-12 flex-none items-center justify-center border border-ink font-jp text-2xl font-bold sm:size-14 lg:size-20 lg:text-4xl ${reason.tile}`}
               >
                 {reason.kanji}
               </span>
               <div>
-                <h3 className="m-0 text-xl font-bold sm:text-2xl">{reason.title}</h3>
-                <p className="mt-1.5 mb-0 text-base text-muted">{reason.text}</p>
+                <h3 className="m-0 text-xl font-bold sm:text-2xl lg:text-[28px]">{reason.title}</h3>
+                <p className="mt-1.5 mb-0 text-base text-muted lg:mt-2 lg:text-lg">{reason.text}</p>
               </div>
             </div>
           ))}
