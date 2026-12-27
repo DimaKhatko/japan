@@ -78,7 +78,7 @@ export function Price() {
   return (
     <Section id="price" jp="料金">
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:pr-8">
-        <aside className="lg:sticky lg:top-24 lg:col-span-5">
+        <aside className="lg:sticky lg:top-10 lg:col-span-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <Eyebrow jp="料金">Вартість</Eyebrow>
             <span className="hidden font-mono text-[11px] tracking-wide text-muted uppercase lg:block">

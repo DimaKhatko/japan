@@ -64,8 +64,9 @@ const SCRAMBLE_POOL = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /**
  * Hero (#top): status pill, display h1 with the sakura highlighter, the ticket line (dates,
  * price, request button), lead and trust line. On phones the photo comes right after the h1 and
- * the ticket line after it, so the first screen holds the picture, the dates and the price (as
- * on the summer Japan landing). From lg: text on the left, the framed 4:5 photo on the right, a four-scene switcher and a coordinate pill whose
+ * the ticket line after it, compact (no status pill, no «Коли» / «Вартість» labels), so the
+ * request button is visible without scrolling in a 390×664 window: the in-app browser bars take
+ * the rest (Dima, 27.12.2026). From lg: text on the left, the framed 4:5 photo on the right, a four-scene switcher and a coordinate pill whose
  * text scrambles into place on every switch. A tap on the photo itself shows the next scene
  * (tag «1/4 · Осака →» in the corner), so the trick works on phones too.
  */
@@ -213,7 +214,9 @@ export function Hero() {
               </span>
             </p>
             <p className="m-0 border-l border-gridline px-4 py-3 sm:p-5">
-              <span className="sr-only text-[13px] text-muted sm:not-sr-only sm:block">Вартість</span>
+              <span className="sr-only text-[13px] text-muted sm:not-sr-only sm:block">
+                Вартість
+              </span>
               <span className="block text-lg leading-tight font-extrabold whitespace-nowrap sm:mt-1">
                 {PRICE_TEXT}
               </span>

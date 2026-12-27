@@ -110,7 +110,7 @@ export function Route() {
       </div>
 
       <div className="grid grid-cols-1 items-start gap-x-10 lg:mr-8 lg:grid-cols-12">
-        <div className="mt-8 lg:sticky lg:top-24 lg:col-span-5">
+        <div className="mt-8 lg:sticky lg:top-10 lg:col-span-5">
           <RouteMap active={active} />
         </div>
         <div

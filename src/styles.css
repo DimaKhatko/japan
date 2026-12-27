@@ -48,7 +48,7 @@
   --jpred: #d91e2a;
   --field: rgba(255, 255, 255, 0.7);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Sticky header: 64 px bar + 2 px reading progress. */
+  /* Sticky header below md: 64 px bar + 2 px reading progress. */
   --header-h: 66px;
 }
 
@@ -81,6 +81,13 @@
        src/lib/smooth-anchors.ts, never by a global scroll-behavior (it broke the
        Instagram in-app browser on winter). */
     scroll-padding-top: calc(var(--header-h) + 10px);
+  }
+
+  /* From md the header is not sticky (the dock holds the section links). */
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 24px;
+    }
   }
 
   body {

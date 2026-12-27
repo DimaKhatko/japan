@@ -20,9 +20,10 @@ const NAV_LINKS: readonly { href: string; label: string }[] = [
 ];
 
 /**
- * Sticky header at every width: logo + «JAPAN · SPRING 2027», mono nav from xl, the ink
+ * Header, sticky only below md: from md it scrolls away with the page and the Dock holds the
+ * section links (Dima, 27.12.2026). Logo + «JAPAN · SPRING 2027», mono nav from xl, the ink
  * CTA pill from md, the burger (lazy MobileMenu) below xl, and the 2 px sakura reading
- * progress line under the bar.
+ * progress line: under the bar on phones, at the top edge of the window from md.
  */
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -77,7 +78,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink bg-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-ink bg-paper/90 backdrop-blur-md md:static md:backdrop-blur-none">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#top"
@@ -157,8 +158,12 @@ export function Header() {
         </div>
       </div>
 
-      {/* Reading progress: 2 px sakura line, scaled by the scroll position. */}
-      <div aria-hidden="true" className="h-[2px] w-full">
+      {/* Reading progress: 2 px sakura line, scaled by the scroll position. The fixed position
+          from md needs a header without backdrop-filter (it would become the containing block). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-[2px] w-full md:fixed md:inset-x-0 md:top-0 md:z-50"
+      >
         <div ref={progressRef} className="h-full origin-left scale-x-0 bg-sakura" />
       </div>
     </header>

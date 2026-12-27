@@ -22,7 +22,7 @@ export function Faq() {
           />
         ))}
 
-        <div className="lg:sticky lg:top-24 lg:col-span-5">
+        <div className="lg:sticky lg:top-10 lg:col-span-5">
           <Eyebrow jp="質問">Питання</Eyebrow>
           <h2 className={`mt-3 ${H2}`}>
             Питання, які <Mark>нам ставлять</Mark>
