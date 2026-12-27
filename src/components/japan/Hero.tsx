@@ -31,10 +31,9 @@ const SCENES: {
   {
     label: "Токіо",
     photo: "photo-loc-ginza-tall",
-    phone: "photo-loc-ginza",
     alt: "Висотки на вулиці Гіндза в Токіо",
     coords: "35.6717° N · TOKYO",
-    position: "object-[50%_50%] md:object-[50%_90%]",
+    position: "object-[50%_78%] md:object-[50%_90%]",
   },
   {
     label: "Осака",
