@@ -539,30 +539,6 @@
     transform: scale(1) rotate(-11deg);
   }
 
-  /* ---------- Editorial checkbox (checklist «У вартість входить») */
-  .ed-box {
-    display: inline-flex;
-    width: 20px;
-    height: 20px;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--ink);
-    background: var(--sakura);
-    transition: background-color 0.28s ease;
-  }
-  .ed-box svg {
-    transition: all 0.22s ease;
-  }
-  /* Set after hydration while the list is below the fold; boxes then fill one by one. */
-  [data-armed] .ed-box {
-    background: var(--paper);
-  }
-  [data-armed] .ed-box svg {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-
   /* ---------- Form */
   .ed-field {
     display: grid;
@@ -893,8 +869,6 @@
     .ed-city::before,
     .ed-plus,
     .ed-seal,
-    .ed-box,
-    .ed-box svg,
     .ed-btn,
     .ed-ticker > div,
     .ed-map-halo,

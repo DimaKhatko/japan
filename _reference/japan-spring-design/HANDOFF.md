@@ -32,7 +32,7 @@ The idea in one line: a printed travel magazine about Tokyo. Warm paper, hairlin
 9. **Route rows**: number + huge uppercase city name + mono tags + round plus. On hover the city gets the highlighter and the other rows dim to 36%; a black «ДИВИТИСЬ» cursor pill follows the pointer with inertia and a tilted preview photo floats beside it (fine pointers only). A click opens an accordion (one at a time) with the day chip, a short text and a schematic mini map; the plus turns into a cross.
 10. **Programme cards**: registered frame, 4:3 photo with a «ДЕНЬ 01» badge, title, text, mono sakura tags; city filter pills above (active = ink).
 11. **Point Camp Pass**: the price as a ticket — sakura strip, price, dates, route, a perforated stub with a barcode. A click stamps a red round seal (bottom right, so it never covers the price). The stub stays still: the lift on hovering the CTA was removed (Dima, 27.12.2026).
-12. **Checklist**: «У вартість входить» rows with square checkboxes that fill with sakura one by one (110 ms apart) when the list scrolls into view.
+12. **Checklist**: «У вартість входить» rows with small sakura squares on the left, as in the day cards. The ticked boxes that filled one by one were removed (Dima, 27.12.2026).
 13. **Stat grid** 2×2 with shared ink borders, one cell tinted sakura; **rating bar** with cells split by ink hairlines; **review cards** in one bordered grid with numbered sakura chips.
 14. **Filmstrip**: horizontal scroll-snap row of framed 4:5 photos with «FRAME 01» captions and two round arrow buttons.
 15. **FAQ** (not in the drafts, derived): native `<details>` rows split by ink hairlines, mono number, bold question, the same round plus (sakura when open).
@@ -41,7 +41,7 @@ The idea in one line: a printed travel magazine about Tokyo. Warm paper, hairlin
 18. **Footer** on ink: sakura mono headings, socials as bordered mono chips, «Інші програми».
 19. **Photo placeholder**: a paper → sakura gradient with «[ФОТО]» in mono; the same gradient shows while a photo loads.
 
-**Motion**: one easing `cubic-bezier(0.22, 1, 0.36, 1)`. Under `prefers-reduced-motion` everything is static: highlights drawn, boxes checked, no scramble, no magnet, no cursor pill, no petals.
+**Motion**: one easing `cubic-bezier(0.22, 1, 0.36, 1)`. Under `prefers-reduced-motion` everything is static: highlights drawn, no scramble, no magnet, no cursor pill, no petals.
 
 ## 3. What was changed against the drafts, and why
 

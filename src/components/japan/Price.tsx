@@ -20,12 +20,12 @@ const BARCODE = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8, 2, 4];
 /**
  * Price (#price). Left (sticky from lg): the «Point Camp Pass» ticket — sakura strip,
  * price, dates, route, a perforated stub with a barcode; a click stamps the red seal.
- * Nothing tears off on hover (Dima, 27.12.2026). Right: what is included (boxes fill one by one when the
- * list scrolls into view) and the «Не входить у вартість» table. All numbers: src/lib/trip.ts.
+ * Nothing tears off on hover (Dima, 27.12.2026). Right: what is included (small sakura
+ * squares, as in the day cards) and the «Не входить у вартість» table. All numbers:
+ * src/lib/trip.ts.
  */
 export function Price() {
   const [stamped, setStamped] = useState(false);
-  const listRef = useRef<HTMLUListElement>(null);
   const ticketRef = useRef<HTMLButtonElement>(null);
 
   // Touch screens: the seal lands by itself once the whole ticket is in view (a tap toggles it).
@@ -46,31 +46,6 @@ export function Price() {
     return () => {
       observer.disconnect();
       window.clearTimeout(timer);
-    };
-  }, []);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
-    if (list.getBoundingClientRect().top < window.innerHeight) return;
-    const rows = Array.from(list.children);
-    rows.forEach((row) => row.setAttribute("data-armed", ""));
-    const timers: number[] = [];
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        rows.forEach((row, i) =>
-          timers.push(window.setTimeout(() => row.removeAttribute("data-armed"), i * 110)),
-        );
-        observer.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(list);
-    return () => {
-      observer.disconnect();
-      timers.forEach((timer) => window.clearTimeout(timer));
-      rows.forEach((row) => row.removeAttribute("data-armed"));
     };
   }, []);
 
@@ -177,24 +152,14 @@ export function Price() {
             У вартість <Mark>входить</Mark>
           </h2>
 
-          <ul
-            ref={listRef}
-            className="mt-8 mb-0 list-none divide-y divide-ink border-t border-ink p-0"
-          >
+          <ul className="mt-8 mb-0 list-none divide-y divide-ink border-t border-ink p-0">
             {PRICE_INCLUDED.map((item) => (
-              <li key={item} className="flex items-start justify-between gap-4 py-4">
+              <li key={item} className="flex items-start gap-3.5 py-4">
+                <span
+                  aria-hidden="true"
+                  className="mt-[6px] size-[9px] flex-none border border-ink bg-sakura sm:mt-2"
+                />
                 <span className="text-sm sm:text-base">{item}</span>
-                <span aria-hidden="true" className="ed-box mt-0.5">
-                  <svg
-                    className="size-3"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M2 6.5L4.5 9L10 3" />
-                  </svg>
-                </span>
               </li>
             ))}
           </ul>
