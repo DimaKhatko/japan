@@ -67,8 +67,8 @@ const SCRAMBLE_POOL = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  * the ticket line after it, compact (no status pill, no «Коли» / «Вартість» labels), so the
  * request button is visible without scrolling in a 390×664 window: the in-app browser bars take
  * the rest (Dima, 27.12.2026). From lg: text on the left, the framed 4:5 photo on the right, a four-scene switcher and a coordinate pill whose
- * text scrambles into place on every switch. A tap on the photo itself shows the next scene
- * (tag «1/4 · Осака →» in the corner), so the trick works on phones too.
+ * text scrambles into place on every switch. A tap on the photo itself shows the next scene, on
+ * phones too; no tag in the top corner (Dima, 27.12.2026).
  */
 export function Hero() {
   const [scene, setScene] = useState(0);
@@ -161,12 +161,6 @@ export function Hero() {
                 imgClassName={current.position}
                 priority={scene === 0}
               />
-              <span
-                aria-hidden="true"
-                className="absolute top-3 right-3 border border-ink bg-paper/95 px-2.5 py-1 font-mono text-[11px] tracking-widest"
-              >
-                {scene + 1}/{SCENES.length} · {SCENES[(scene + 1) % SCENES.length].label} →
-              </span>
               <span className="absolute bottom-3 left-3 m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper/95 px-3.5 py-1.5">
                 <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-jpred" />
                 <span
