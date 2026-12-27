@@ -86,4 +86,4 @@ Crops of 27.12.2026 (same photos and licence as above): `photo-loc-shibuya-sky-c
 
 photo-nara-todaiji is in «Хто ми» since 27.12.2026 (wide, under Dima's photo). It replaced photo-group-tokyo (too dark on phones) and photo-group-kyoto (640 px, the same scene as photo-review-6 right below); both stay in the repo as spares.
 
-Closer 16:10 crops for the programme cards, 27.12.2026 (same photos, same licence): `photo-loc-asakusa-card` (3 April), `photo-loc-disneyland-card` (4 April), `photo-shinkansen-card` (9 April).
+Closer 16:10 crops for the programme cards, 27.12.2026 (same photos, same licence): `photo-loc-asakusa-card` (3 April; replaced the same day by `photo-loc-akihabara`, stays in the repo as a spare), `photo-loc-disneyland-card` (4 April), `photo-shinkansen-card` (9 April).

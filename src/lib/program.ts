@@ -222,8 +222,8 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       "Акіхабара: аніме, манга й ігри",
       "Вільний вечір",
     ],
-    photo: "photo-loc-asakusa-card",
-    alt: "Брама Камінарімон із червоним ліхтарем в Асакусі",
+    photo: "photo-loc-akihabara",
+    alt: "Вулиця Акіхабари вдень, будинки з яскравими вивісками",
   },
   {
     date: "4 квітня, нд",
