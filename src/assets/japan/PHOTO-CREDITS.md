@@ -79,6 +79,8 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-tea | tJ6GNCJ1gyM | Motoki Tonn | not a place: a bowl of matcha |
 | photo-loc-tea-tall | VhPtiipk0tE | adrien lopes | not a place: whisking matcha |
 | photo-loc-ginza | zvewwET4K_U | kiki (@yungchi1104) | Ginza, Tokyo |
+| photo-loc-kiyomizu | uoBJaJXSzXk | Yoshihiro (@yoshihiro_jpn) | "Temple gate in Kyoto", tag kiyomizu-dera; recognised as the Nio-mon gate (added 27.12.2026, Route Kyoto) |
+| photo-loc-gion | tZI6nYEwWag | Jay (@jmanalog) | Gion, Hanamikoji Street, Kyoto (added 27.12.2026, Route Kyoto) |
 | photo-loc-akihabara | R7qWs39obtk | Sebastian Kurpiel | Akihabara, Taito City, Tokyo (added 27.12.2026, 3 April card; shop signs: not in paid ads) |
 | photo-loc-ginza-tall | s5ygId1gxoQ | tatsuki shibuya | Ginza, Tokyo |
 
