@@ -41,10 +41,6 @@ export const TRIP_DATES = "1–10 квітня 2027";
 /** Short form for tight places (mobile dock). */
 export const TRIP_DATES_SHORT = "1–10 квітня";
 
-/** The same dates, machine-readable (ISO YYYY-MM-DD), for the JSON-LD Event. */
-export const START_ISO = "2027-04-01";
-export const END_ISO = "2027-04-10";
-
 /** Days and nights in Japan. */
 export const TRIP_DAYS = 10;
 export const TRIP_NIGHTS = 9;
@@ -137,7 +133,7 @@ export const CONTRACT_URL =
 
 /* ---------- Page copy reused by the page, meta tags and JSON-LD (one source each) */
 
-/** Hero <h1> (three display lines, the last word carries the highlighter); also the Event name. */
+/** Hero <h1> (three display lines, the last word carries the highlighter); also the JSON-LD trip name. */
 export const TRIP_TITLE_LINES = ["Сімейна", "подорож", "до"] as const;
 export const TRIP_TITLE_MARK = "Японії";
 export const TRIP_TITLE = `${TRIP_TITLE_LINES.join(" ")} ${TRIP_TITLE_MARK}`;
@@ -148,22 +144,17 @@ export const TRIP_AUDIENCE = "Із дітьми, удвох або без ком
 /** Route as shown on the page. */
 export const TRIP_ROUTE = "Токіо — Осака — Токіо";
 
-/** Hero lead under the h1; also the JSON-LD Event description. */
+/** Hero lead under the h1; also opens the JSON-LD trip description. */
 export const TRIP_SUMMARY = "Живемо в Токіо й Осаці, а на день їздимо до Фудзі, Кіото й Нари.";
 
-/** <title>, og:title, twitter:title, WebPage name. */
-export const PAGE_TITLE = "Сімейна подорож до Японії, 1–10 квітня 2027 | PointCamp";
+/**
+ * <title>, og:title, twitter:title, WebPage name. «Тур» is the word people type in search
+ * (27.12.2026); the page itself says «подорож», so title and description carry it.
+ */
+export const PAGE_TITLE = `Сімейний тур до Японії, ${TRIP_DATES} | PointCamp`;
 
 /** Meta description (≤ 160 characters), og/twitter description, WebPage description. */
-export const PAGE_DESCRIPTION = `Подорож до Японії для сімей, пар і тих, хто їде без компанії. ${TRIP_DATES}: Токіо, Фудзі, Осака, Кіото, Нара. До ${MAX_GROUP_SIZE} гостей, ${PRICE_TEXT} без перельоту й візи.`;
-
-/** Cities of the route (JSON-LD Event locations), in order of the first visit. */
-export const CITIES: { name: string; alternateName: string }[] = [
-  { name: "Токіо", alternateName: "Tokyo" },
-  { name: "Осака", alternateName: "Osaka" },
-  { name: "Кіото", alternateName: "Kyoto" },
-  { name: "Нара", alternateName: "Nara" },
-];
+export const PAGE_DESCRIPTION = `Тур до Японії з дітьми, удвох або без компанії: Токіо, Фудзі, Осака, Кіото, Нара. ${TRIP_DAYS} днів, до ${MAX_GROUP_SIZE} гостей, готелі ${HOTEL_STARS}. ${PRICE_TEXT} без перельоту й візи.`;
 
 /**
  * Manual launch switch. While false, the page is noindex and left out of sitemap.xml even
@@ -215,15 +206,3 @@ export const TG_CONFIRM_URL = "https://t.me/PointCampAdmin_Bot?start=6b3149ba42e
 
 /** False while TG_CONFIRM_URL is still the placeholder. */
 export const TG_CONFIRM_READY = !isPlaceholder(TG_CONFIRM_URL);
-
-/** «6–16 років» → { min: 6, max: 16 }; null while it is a placeholder or has no range. */
-export function ageRange(value: string): { min: number; max: number } | null {
-  if (isPlaceholder(value)) return null;
-  const match = value.match(/(\d{1,2})\D+(\d{1,2})/);
-  return match ? { min: Number(match[1]), max: Number(match[2]) } : null;
-}
-
-/** «16» → 16; null while it is a placeholder or not a whole number. */
-export function groupSize(value: string): number | null {
-  return /^\s*\d+\s*$/.test(value) ? Number(value) : null;
-}

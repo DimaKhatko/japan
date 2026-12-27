@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { FAQ } from "@/lib/faq";
+import { PROGRAM_DAYS } from "@/lib/program";
 
 /*
  * «/» renders one of two pages, chosen by SITE_STAGE in src/lib/trip.ts: the «coming soon»
@@ -16,25 +17,23 @@ const FullPage = lazyPage(() => import("@/components/japan/FullPage"), "FullPage
 import ogImagePath from "@/assets/japan/og-image.jpg";
 import { BUILD_DATE } from "@/lib/buildDate.generated";
 import {
-  CITIES,
-  END_ISO,
   MAX_GROUP_SIZE,
   PAGE_DESCRIPTION,
   PAGE_TITLE,
-  PARTICIPANT_AGE,
   PRICE_EUR,
   PRICE_EXTRAS,
+  PRICE_TEXT,
+  TRIP_AUDIENCE,
+  TRIP_DATES,
   TRIP_DAYS,
+  TRIP_NIGHTS,
   PAGE_INDEXABLE,
   SITE_STAGE,
   SITE_URL,
-  START_ISO,
   TEASER_PAGE_DESCRIPTION,
   TEASER_PAGE_TITLE,
   TRIP_SUMMARY,
   TRIP_TITLE,
-  ageRange,
-  groupSize,
 } from "@/lib/trip";
 
 const IS_TEASER = SITE_STAGE === "teaser";
@@ -43,7 +42,7 @@ const META_TITLE = IS_TEASER ? TEASER_PAGE_TITLE : PAGE_TITLE;
 const META_DESCRIPTION = IS_TEASER ? TEASER_PAGE_DESCRIPTION : PAGE_DESCRIPTION;
 const ORG_ID = "https://pointcamp.com.ua/#organization";
 const PAGE_ID = `${SITE_URL}#webpage`;
-const EVENT_ID = `${SITE_URL}#event`;
+const TRIP_ID = `${SITE_URL}#trip`;
 const FAQ_ID = `${SITE_URL}#faq`;
 
 /**
@@ -65,15 +64,12 @@ const extrasText = PRICE_EXTRAS.map(
 
 /**
  * JSON-LD @graph: the brand (same node and @id as on every PointCamp landing, so crawlers
- * and AI search merge them into one entity), this page, the trip as an Event with its
- * public Offer, and the FAQ (built from the same FAQ array as the visible section). All
- * trip values come from src/lib/trip.ts; age and group size only when they are real
- * values. Everything here must match the visible page.
+ * and AI search merge them into one entity), this page, the trip as a TouristTrip with its
+ * day-by-day itinerary and public Offer, and the FAQ (built from the same FAQ array as the
+ * visible section). Not an Event: Google's Event guidelines name trip packages as something
+ * that must not be marked up as an event. Everything here must match the visible page.
  */
 function structuredData() {
-  const age = ageRange(PARTICIPANT_AGE);
-  const capacity = groupSize(MAX_GROUP_SIZE);
-
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -112,44 +108,29 @@ function structuredData() {
           width: OG_IMAGE.width,
           height: OG_IMAGE.height,
         },
-        ...(IS_TEASER ? {} : { about: { "@id": EVENT_ID }, hasPart: { "@id": FAQ_ID } }),
+        ...(IS_TEASER ? {} : { about: { "@id": TRIP_ID }, hasPart: { "@id": FAQ_ID } }),
         publisher: { "@id": ORG_ID },
       },
       {
-        "@type": "Event",
-        "@id": EVENT_ID,
-        name: TRIP_TITLE,
-        description: TRIP_SUMMARY,
+        "@type": "TouristTrip",
+        "@id": TRIP_ID,
+        name: `${TRIP_TITLE}, ${TRIP_DATES}`,
+        description: `${TRIP_SUMMARY} ${TRIP_AUDIENCE}. ${TRIP_DATES}, ${TRIP_DAYS} днів і ${TRIP_NIGHTS} ночей, до ${MAX_GROUP_SIZE} гостей. ${PRICE_TEXT} за людину без перельоту й візи.`,
         image: OG_IMAGE.url,
         url: SITE_URL,
-        inLanguage: "uk",
-        startDate: START_ISO,
-        endDate: END_ISO,
-        eventStatus: "https://schema.org/EventScheduled",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        ...(age
-          ? {
-              typicalAgeRange: `${age.min}-${age.max}`,
-              audience: {
-                "@type": "PeopleAudience",
-                suggestedMinAge: age.min,
-                suggestedMaxAge: age.max,
-              },
-            }
-          : {}),
-        ...(capacity ? { maximumAttendeeCapacity: capacity } : {}),
-        location: CITIES.map((city) => ({
-          "@type": "Place",
-          name: city.name,
-          alternateName: city.alternateName,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: city.name,
-            addressCountry: "JP",
-          },
-        })),
-        organizer: { "@id": ORG_ID },
-        performer: { "@id": ORG_ID },
+        touristType: ["Сімʼї з дітьми", "Пари", "Ті, хто їде без компанії"],
+        provider: { "@id": ORG_ID },
+        itinerary: {
+          "@type": "ItemList",
+          numberOfItems: PROGRAM_DAYS.length,
+          itemListOrder: "https://schema.org/ItemListOrderAscending",
+          itemListElement: PROGRAM_DAYS.map((day, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${day.date}: ${day.title}`,
+            description: `${day.points.join(". ")}.`,
+          })),
+        },
         // The Offer appears only once the price is approved (PRICE_EUR in trip.ts).
         ...(PRICE_EUR !== null
           ? {
@@ -191,7 +172,11 @@ export const Route = createFileRoute("/")({
       // Bing Webmaster Tools site verification: keep permanently (removing it unverifies the site).
       { name: "msvalidate.01", content: "BF4250F50D78E77F8D1A4C8F71BA2B54" },
       // PAGE_INDEXABLE in trip.ts: teaser → TEASER_INDEXABLE; full → LAUNCHED and no placeholders.
-      ...(PAGE_INDEXABLE ? [] : [{ name: "robots", content: "noindex, follow" }]),
+      // max-image-preview:large lets Google show the big photo next to the result.
+      {
+        name: "robots",
+        content: PAGE_INDEXABLE ? "index, follow, max-image-preview:large" : "noindex, follow",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Point Camp" },
       { property: "og:locale", content: "uk_UA" },
