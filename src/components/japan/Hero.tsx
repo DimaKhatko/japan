@@ -111,18 +111,18 @@ export function Hero() {
     <section
       id="top"
       data-section="top"
-      className="relative border-b border-ink px-5 pt-5 pb-12 sm:px-8 sm:pt-12 sm:pb-20 lg:px-10"
+      className="relative border-b border-ink px-5 pt-4 pb-12 sm:px-8 sm:pt-12 sm:pb-20 lg:px-10"
     >
       <Marginalia>春の日本</Marginalia>
 
-      <div className="grid grid-cols-1 items-center gap-x-10 gap-y-6 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:pr-8">
+      <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 sm:gap-y-6 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:pr-8">
         <div className="lg:col-span-7 lg:row-start-2">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase">
+          <p className="m-0 hidden items-center gap-2 rounded-full sm:inline-flex border border-ink bg-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase">
             <span aria-hidden="true" className="size-2 flex-none rounded-full bg-jpred" />
             <span>{STATUS}</span>
           </p>
 
-          <h1 className="mt-4 mb-0 text-[clamp(2.1rem,10.6vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.025em] uppercase sm:mt-6 sm:text-6xl xl:text-[72px]">
+          <h1 className="mt-0 mb-0 text-[clamp(2.1rem,10.6vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.025em] uppercase sm:mt-6 sm:text-6xl xl:text-[72px]">
             {/* The trailing space keeps the words apart for crawlers and copy-paste: the lines are
                     block spans, so without it the heading text reads as one word. */}
             {TRIP_TITLE_LINES.slice(0, -1).map((line) => (
@@ -201,25 +201,25 @@ export function Hero() {
 
         <div className="lg:col-span-7 lg:row-start-3">
           {/* Ticket line: when, how much, the request button. In the first phone screen. */}
-          <div className="ed-frame grid grid-cols-2 sm:grid-cols-[1.25fr_1fr_auto] lg:grid-cols-2 xl:grid-cols-[1.25fr_1fr_auto]">
+          <div className="ed-frame grid grid-cols-[1.3fr_1fr] sm:grid-cols-[1.25fr_1fr_auto] lg:grid-cols-2 xl:grid-cols-[1.25fr_1fr_auto]">
             <Reg />
-            <p className="m-0 p-4 sm:p-5">
-              <span className="block text-[13px] text-muted">Коли</span>
-              <span className="mt-1 block text-lg leading-tight font-extrabold sm:whitespace-nowrap">
+            <p className="m-0 px-4 py-3 sm:p-5">
+              <span className="sr-only text-[13px] text-muted sm:not-sr-only sm:block">Коли</span>
+              <span className="block text-lg leading-tight font-extrabold whitespace-nowrap sm:mt-1">
                 {TRIP_DATES}
               </span>
               <span className="mt-1 block text-[13px] text-muted">
                 {TRIP_DAYS} днів / {TRIP_NIGHTS} ночей
               </span>
             </p>
-            <p className="m-0 border-l border-gridline p-4 sm:p-5">
-              <span className="block text-[13px] text-muted">Вартість</span>
-              <span className="mt-1 block text-lg leading-tight font-extrabold whitespace-nowrap">
+            <p className="m-0 border-l border-gridline px-4 py-3 sm:p-5">
+              <span className="sr-only text-[13px] text-muted sm:not-sr-only sm:block">Вартість</span>
+              <span className="block text-lg leading-tight font-extrabold whitespace-nowrap sm:mt-1">
                 {PRICE_TEXT}
               </span>
               <span className="mt-1 block text-[13px] text-muted">переліт і віза окремо</span>
             </p>
-            <div className="col-span-2 flex flex-col items-center justify-center gap-4 border-t border-dashed border-ink bg-sakura/30 p-4 sm:col-span-1 sm:border-t-0 sm:border-l sm:p-5 lg:col-span-2 lg:border-t lg:border-l-0 xl:col-span-1 xl:border-t-0 xl:border-l">
+            <div className="col-span-2 flex flex-col items-center justify-center gap-4 border-t border-dashed border-ink bg-sakura/30 px-4 pt-3 pb-4 sm:col-span-1 sm:border-t-0 sm:border-l sm:p-5 lg:col-span-2 lg:border-t lg:border-l-0 xl:col-span-1 xl:border-t-0 xl:border-l">
               <a className="ed-btn ed-pulse w-full whitespace-nowrap" href="#form">
                 Залишити заявку <Arrow />
               </a>
