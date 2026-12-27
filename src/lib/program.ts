@@ -93,6 +93,11 @@ export const ROUTE_STOPS: RouteStop[] = [
         caption: "Вигляд з Умеди",
       },
       {
+        photo: "photo-loc-dotonbori",
+        alt: "Вечірній Дотонборі в Осаці, яскраві вивіски й люди",
+        caption: "Дотонборі",
+      },
+      {
         photo: "photo-osaka-evening",
         alt: "Група PointCamp на вечірній набережній в Осаці",
         caption: "Наша група в Осаці",
