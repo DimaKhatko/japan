@@ -163,7 +163,7 @@ function showCard(card: HTMLElement | null) {
 }
 
 /**
- * Lead form (#form) in the editorial style: square ink inputs, mono labels, red mono
+ * Lead form (#form) in the editorial style: square ink inputs, bold labels, red
  * errors; on success a «confirmation pass» card and a short burst of sakura petals.
  * Client validation with Ukrainian messages under each
  * field (aria-invalid + aria-describedby), focus on the first invalid field, honeypot
