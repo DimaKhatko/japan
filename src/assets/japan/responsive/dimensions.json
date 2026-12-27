@@ -51,6 +51,10 @@
     1200,
     800
   ],
+  "photo-loc-asakusa-card": [
+    1200,
+    750
+  ],
   "photo-loc-asakusa-tall": [
     1100,
     1955
@@ -62,6 +66,10 @@
   "photo-loc-disneyland": [
     1200,
     900
+  ],
+  "photo-loc-disneyland-card": [
+    1200,
+    750
   ],
   "photo-loc-disneyland-tall": [
     1000,
@@ -250,6 +258,10 @@
   "photo-shinkansen": [
     960,
     720
+  ],
+  "photo-shinkansen-card": [
+    700,
+    437
   ],
   "photo-shinkansen-tall": [
     720,

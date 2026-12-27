@@ -222,7 +222,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       "Акіхабара: аніме, манга й ігри",
       "Вільний вечір",
     ],
-    photo: "photo-loc-asakusa",
+    photo: "photo-loc-asakusa-card",
     alt: "Брама Камінарімон із червоним ліхтарем в Асакусі",
   },
   {
@@ -231,7 +231,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     title: "Tokyo Disneyland",
     how: "Поїзд",
     points: ["Цілий день у парку", "Квитки входять у вартість"],
-    photo: "photo-loc-disneyland",
+    photo: "photo-loc-disneyland-card",
     alt: "Замок Tokyo Disneyland на заході сонця",
   },
   {
@@ -295,7 +295,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       "Вільний час у Токіо: покупки на Гіндзі або улюблені місця",
       "Прощальна вечеря",
     ],
-    photo: "photo-shinkansen",
+    photo: "photo-shinkansen-card",
     alt: "Сінкансен біля платформи",
   },
   {
