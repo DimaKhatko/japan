@@ -156,9 +156,17 @@ export function Reviews() {
             />
           </div>
           <QuoteCard quote={PHOTO_QUOTES[1]} className="lg:col-span-4" />
-          {TEXT_QUOTES.map((quote) => (
-            <QuoteCard key={quote.author} quote={quote} className="lg:col-span-4" />
-          ))}
+          <QuoteCard quote={TEXT_QUOTES[0]} className="lg:col-span-4" />
+          {/* The two short quotes share one column of the phone strip: alone each card was half empty. */}
+          <div className="flex w-[80vw] max-w-[330px] flex-none snap-start flex-col gap-4 lg:contents">
+            {TEXT_QUOTES.slice(1).map((quote) => (
+              <QuoteCard
+                key={quote.author}
+                quote={quote}
+                className="w-full! flex-1! lg:col-span-4 lg:w-auto!"
+              />
+            ))}
+          </div>
         </div>
 
         <a className="ed-btn ed-pulse mt-8 w-full sm:w-auto lg:mt-10" href="#form">
