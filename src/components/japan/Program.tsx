@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { PROGRAM_DAYS } from "@/lib/program";
 import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
 
+/** Keeps a one-letter word with the next one and a dash with the previous one. */
+const tie = (text: string) =>
+  text.replace(/(^|\s)([йіувзаЙІУВЗА]) /g, "$1$2\u00a0").replace(/ —/g, "\u00a0—");
+
 /** First card of the ribbon that is a day in Japan (card 0 is the departure from Europe). */
 const DAY_ONE = 1;
 
@@ -120,7 +124,9 @@ export function Program() {
                 className="aspect-[16/10] border-b border-ink"
               />
               <div className="p-5">
-                <h3 className="m-0 text-xl leading-tight font-bold">{day.title}</h3>
+                <h3 className="m-0 text-xl leading-tight font-bold text-balance">
+                  {tie(day.title)}
+                </h3>
                 <p className="mt-3 mb-0">
                   <span className="ed-tag">{day.how}</span>
                 </p>
@@ -131,7 +137,7 @@ export function Program() {
                         aria-hidden="true"
                         className="mt-[7px] size-[7px] flex-none border border-ink bg-sakura"
                       />
-                      <span>{point}</span>
+                      <span>{tie(point)}</span>
                     </li>
                   ))}
                 </ul>
