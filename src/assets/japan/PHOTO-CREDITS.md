@@ -21,7 +21,7 @@ Licence column: «PointCamp» = own photo from the 2026 Japan trips; «неві�
 
 Missing (the page shows «[ФОТО]»): Kawaguchiko / Fuji (Hero scene 02, Route preview, Programme day 5), road to Kyoto / shinkansen (day 6), Arashiyama or tea ceremony (day 8).
 
-`og-image.jpg` (1200×630) is a provisional crop of photo-kyoto-yasaka: replace it with a screenshot of the finished desktop hero before launch.
+`og-image.jpg` (1200×630), 27.12.2026: own layout in the page style (logo, h1, «Із дітьми, удвох або без компанії», dates) with photo-loc-ginza-tall. No price on it. New dates or audience line mean a new picture.
 
 
 ## Update of 26.12.2026
