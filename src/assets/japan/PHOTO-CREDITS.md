@@ -82,3 +82,5 @@ Unsplash License (free for commercial use, credit not required), checked on ever
 | photo-loc-ginza-tall | s5ygId1gxoQ | tatsuki shibuya | Ginza, Tokyo |
 
 Crops of 27.12.2026 (same photos and licence as above): `photo-loc-shibuya-sky-close` and `-tall` («Токіо з висоти»), `photo-loc-shibuya-day-tall` («Час на покупки») in «Що чекає». They replaced photo-moment-01 and photo-shopping, which stay in the repo as spares: the trip is sold to adults, teen portraits must not lead (Dima, 27.12.2026).
+
+photo-nara-todaiji is in «Хто ми» since 27.12.2026 (wide, under Dima's photo). It replaced photo-group-tokyo (too dark on phones) and photo-group-kyoto (640 px, the same scene as photo-review-6 right below); both stay in the repo as spares.

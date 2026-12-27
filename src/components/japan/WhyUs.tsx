@@ -16,7 +16,7 @@ const STATS: { value: string; text: string; accent?: boolean }[] = [
   { value: "6000+", text: "учасників у наших кемпах і подорожах" },
 ];
 
-const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean }[] = [
+const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean; low?: boolean }[] = [
   {
     photo: "photo-dima-group",
     alt: "Діма Хатько, засновник PointCamp, з учасниками поїздки до Японії",
@@ -24,14 +24,11 @@ const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean }[]
     wide: true,
   },
   {
-    photo: "photo-group-tokyo",
-    alt: "Група PointCamp на вечірній вулиці в Токіо",
-    caption: "Токіо",
-  },
-  {
-    photo: "photo-group-kyoto",
-    alt: "Група PointCamp біля пагоди Ясака в Кіото",
-    caption: "Кіото",
+    photo: "photo-nara-todaiji",
+    alt: "Група PointCamp біля храму Тодай-дзі в Нарі",
+    caption: "Наша група в Нарі",
+    wide: true,
+    low: true,
   },
 ];
 
@@ -57,8 +54,10 @@ export function WhyUs() {
                     ? "(min-width: 1024px) 560px, calc(100vw - 58px)"
                     : "(min-width: 1024px) 270px, calc(50vw - 45px)"
                 }
-                className={item.wide ? "aspect-[16/10]" : "aspect-square"}
-                imgClassName={item.wide ? "object-[50%_12%]" : ""}
+                className={
+                  item.low ? "aspect-[2/1]" : item.wide ? "aspect-[16/10]" : "aspect-square"
+                }
+                imgClassName={item.low ? "object-[50%_60%]" : item.wide ? "object-[50%_12%]" : ""}
               />
               <figcaption className="mt-2 text-sm text-muted">{item.caption}</figcaption>
             </figure>
@@ -72,7 +71,7 @@ export function WhyUs() {
           </h2>
           <div className="mt-4 flex flex-col gap-3">
             {STORY.map((text) => (
-              <p key={text} className={LEAD}>
+              <p key={text} className={`${LEAD} text-pretty!`}>
                 {text}
               </p>
             ))}
