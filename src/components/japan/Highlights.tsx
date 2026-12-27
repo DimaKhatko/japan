@@ -85,8 +85,9 @@ const TILES: Tile[] = [
   },
   {
     caption: "Токіо з висоти",
-    photo: "photo-moment-01",
-    alt: "Учасниці PointCamp на оглядовому майданчику над Токіо",
+    photo: "photo-loc-shibuya-sky-close",
+    tall: "photo-loc-shibuya-sky-tall",
+    alt: "Дві жінки роблять селфі на оглядовому майданчику Shibuya Sky",
     area: "",
   },
   {
@@ -105,9 +106,9 @@ const TILES: Tile[] = [
   },
   {
     caption: "Час на покупки",
-    photo: "photo-shopping",
-    tall: "photo-shopping-tall",
-    alt: "Учасниці поїздки з покупками на Сібуї",
+    photo: "photo-loc-shibuya-day",
+    tall: "photo-loc-shibuya-day-tall",
+    alt: "Люди з покупками на перехресті Сібуя вдень",
     area: "md:col-span-2",
   },
 ];

@@ -131,6 +131,10 @@
     1200,
     800
   ],
+  "photo-loc-shibuya-day-tall": [
+    900,
+    1440
+  ],
   "photo-loc-shibuya-night": [
     1200,
     827
@@ -142,6 +146,14 @@
   "photo-loc-shibuya-sky": [
     1200,
     800
+  ],
+  "photo-loc-shibuya-sky-close": [
+    1000,
+    800
+  ],
+  "photo-loc-shibuya-sky-tall": [
+    620,
+    992
   ],
   "photo-loc-tea": [
     1200,
