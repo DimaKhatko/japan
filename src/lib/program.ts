@@ -76,11 +76,6 @@ export const ROUTE_STOPS: RouteStop[] = [
         alt: "Озеро Кавагутіко вранці",
         caption: "Кавагутіко",
       },
-      {
-        photo: "photo-fuji-window",
-        alt: "Засніжена вершина Фудзі, фото з вікна",
-        caption: "Фудзі з вікна",
-      },
     ],
   },
   {

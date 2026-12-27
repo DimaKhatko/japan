@@ -35,7 +35,7 @@ Added from `DimaKhatko/japan-summer` (PointCamp's own photos of the 2026 trips; 
 | photo-nara-deer | Route Nara | photo-nara-deer |
 | photo-nara-todaiji | 6 April | photo-day-05 |
 | photo-shibuya-group | Route Tokyo | photo-day-03 |
-| photo-fuji-window | Route Fuji, 5 April | photo-day-10 before 22.12.2026 (set 24), cropped |
+| photo-fuji-window | spare since 27.12.2026 (washed out) | photo-day-10 before 22.12.2026 (set 24), cropped |
 | photo-osaka-evening | Route Osaka | photo-day-07 |
 | photo-arrival | 1 April | photo-day-01 |
 | photo-teamlab-lamps | 2 April | photo-teamlab |
