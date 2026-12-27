@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ROUTE_STOPS, type RouteStop } from "@/lib/program";
-import { responsive } from "@/lib/responsive";
+import { ROUTE_STOPS } from "@/lib/program";
 import { RouteMap } from "./RouteMap";
-import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section, prefersReducedMotion } from "./ui";
+import { Eyebrow, H2, LEAD, Mark, Photo, Section, prefersReducedMotion } from "./ui";
 
 /**
  * Route (#route): heading and the five places as large hairline rows on a
@@ -12,8 +11,8 @@ import { Eyebrow, H2, LEAD, Mark, Photo, Reg, Section, prefersReducedMotion } fr
  * (a swipe strip on phones).
  * - Thread: a line at the left edge that draws itself with the scroll; bases are filled
  *   squares, day trips are hollow. Prerendered fully drawn.
- * - Fine pointers: the other rows dim, a «ДИВИТИСЬ» cursor pill follows the pointer with
- *   inertia and a tilted preview photo floats beside it.
+ * - Every closed row shows a photo of the place and the whole row is the button. Nothing follows
+ *   the pointer: the former cursor pill and floating photo covered the plus (Dima, 27.12.2026).
  * - Touch: the row nearest to the middle of the screen gets the same highlight and the
  *   others dim («live focus»), so the effect does not need a hover.
  */
@@ -23,9 +22,6 @@ export function Route() {
   const [focus, setFocus] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const threadRef = useRef<HTMLSpanElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const list = listRef.current;
@@ -61,40 +57,6 @@ export function Route() {
     };
   }, []);
 
-  useEffect(() => {
-    if (hovered === null) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduce) return;
-    let frame = 0;
-    let cx = pointer.current.x;
-    let cy = pointer.current.y;
-    let px = cx + 165;
-    let py = cy - 20;
-    const loop = () => {
-      const { x, y } = pointer.current;
-      cx += (x - cx) * 0.18;
-      cy += (y - cy) * 0.18;
-      px += (x + 165 - px) * 0.11;
-      py += (y - 20 - py) * 0.11;
-      if (cursorRef.current) {
-        cursorRef.current.style.left = `${cx}px`;
-        cursorRef.current.style.top = `${cy}px`;
-      }
-      if (previewRef.current) {
-        previewRef.current.style.left = `${Math.min(window.innerWidth - 150, Math.max(150, px))}px`;
-        previewRef.current.style.top = `${Math.min(window.innerHeight - 130, Math.max(130, py))}px`;
-      }
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, [hovered]);
-
-  // No cursor pill or floating photo over an open row: they would cover its text and map.
-  const previewStop: RouteStop | null =
-    hovered === null || hovered === open ? null : ROUTE_STOPS[hovered];
-
   const active = hovered ?? open ?? focus;
 
   return (
@@ -117,9 +79,6 @@ export function Route() {
           ref={listRef}
           className="ed-route-list relative divide-y divide-ink pl-6 sm:pl-8 lg:col-span-7"
           data-live={focus !== null && open === null ? "" : undefined}
-          onMouseMove={(event) => {
-            pointer.current = { x: event.clientX, y: event.clientY };
-          }}
           onMouseLeave={() => setHovered(null)}
         >
           <span
@@ -136,21 +95,18 @@ export function Route() {
                 data-route-row=""
                 data-focus={focus === i ? "" : undefined}
                 data-open={isOpen ? "" : undefined}
-                onMouseEnter={(event) => {
-                  pointer.current = { x: event.clientX, y: event.clientY };
-                  setHovered(i);
-                }}
+                onMouseEnter={() => setHovered(i)}
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute top-10 -left-6 size-[13px] border border-ink sm:top-12 sm:-left-8 ${stop.base ? "bg-ink" : "bg-paper"}`}
+                  className={`absolute top-10 -left-6 size-[13px] border border-ink sm:-left-8 md:top-[58px] lg:top-10 xl:top-[58px] ${stop.base ? "bg-ink" : "bg-paper"}`}
                 />
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`route-${stop.id}`}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="relative flex min-h-[124px] w-full cursor-pointer flex-col justify-center gap-3 border-0 bg-transparent px-0 py-6 pr-[152px] text-left md:min-h-0 md:justify-between md:pr-0 text-ink sm:py-9 md:flex-row md:items-center"
+                  className="relative flex min-h-[124px] w-full cursor-pointer flex-col justify-center gap-3 border-0 bg-transparent py-6 pr-[152px] pl-0 text-left text-ink md:min-h-[128px] md:flex-row md:items-center md:justify-between md:py-4 md:pr-[200px] lg:flex-col lg:items-start lg:justify-center xl:flex-row xl:items-center xl:justify-between"
                 >
                   <span className="flex items-baseline">
                     <span className="ed-city text-3xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">
@@ -163,22 +119,21 @@ export function Route() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="ed-plus absolute top-1/2 right-0 flex size-8 flex-none -translate-y-1/2 md:static md:translate-y-0 items-center justify-center rounded-full border border-ink font-mono text-lg"
+                      className="ed-plus absolute top-1/2 right-0 flex size-8 flex-none -translate-y-1/2 items-center justify-center rounded-full border border-ink font-mono text-lg"
                     >
                       +
                     </span>
                   </span>
-                  {/* Phones have no floating preview: the first photo of the place sits in the row
-                      until it is open. */}
+                  {/* The first photo of the place, until the row is open (the gallery has it). */}
                   {!isOpen && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-1/2 right-11 w-24 -translate-y-1/2 border border-ink bg-paper p-1 md:hidden"
+                      className="absolute top-1/2 right-11 w-24 -translate-y-1/2 border border-ink bg-paper p-1 md:right-13 md:w-[124px]"
                     >
                       <Photo
                         name={stop.gallery[0].photo}
                         alt=""
-                        sizes="96px"
+                        sizes="124px"
                         className="aspect-[4/3]"
                       />
                     </span>
@@ -222,31 +177,6 @@ export function Route() {
               </article>
             );
           })}
-        </div>
-      </div>
-
-      {/* Pointer followers (fine pointers only; hidden by CSS on touch and reduced motion). */}
-      <div
-        ref={cursorRef}
-        aria-hidden="true"
-        className="ed-cursor"
-        data-on={previewStop ? "" : undefined}
-      >
-        ДИВИТИСЬ
-      </div>
-      <div
-        ref={previewRef}
-        aria-hidden="true"
-        className="ed-preview"
-        data-on={previewStop ? "" : undefined}
-      >
-        <Reg />
-        <div className="ed-photo aspect-[4/3] w-full border border-ink/20">
-          {previewStop && <img src={responsive(previewStop.gallery[0].photo, 480).src} alt="" />}
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] tracking-wide uppercase">
-          <span>{previewStop?.en ?? ""} · Japan</span>
-          <span className="bg-sakura px-1.5 py-0.5">{previewStop?.days ?? ""}</span>
         </div>
       </div>
     </Section>
