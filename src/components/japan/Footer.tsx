@@ -70,9 +70,15 @@ const linkTarget = (href: string) =>
 const HEADING = "m-0 font-mono text-xs font-normal tracking-wider text-sakura uppercase";
 const LINK = "text-paper/75 no-underline transition-colors hover:text-paper";
 
-function LinkList({ items }: { items: { href: string; text: string; icon?: string }[] }) {
+function LinkList({
+  items,
+  className = "",
+}: {
+  items: { href: string; text: string; icon?: string }[];
+  className?: string;
+}) {
   return (
-    <ul className="mt-4 mb-0 list-none space-y-2.5 p-0 text-sm">
+    <ul className={`mt-4 mb-0 list-none space-y-2.5 p-0 text-sm ${className}`}>
       {items.map((item) => (
         <li key={item.href}>
           <a
@@ -109,14 +115,13 @@ function LinkList({ items }: { items: { href: string; text: string; icon?: strin
 
 /**
  * Footer on ink: brand column, sections, contacts, socials as bordered mono chips, other
- * programmes, the contract and personal-data links. On the full page, extra bottom padding below md
- * leaves room for the floating dock; on the teaser there is no «Розділи» column.
+ * programmes, the contract and personal-data links. Phones: contacts come first and «Розділи» last,
+ * in two columns (the burger menu has the same links). No room is kept for the dock: it is
+ * hidden from the form on. The teaser has no «Розділи» column.
  */
 export function Footer() {
   return (
-    <footer
-      className={`ed-cv relative overflow-hidden bg-ink text-paper [--cv-h:1250px] md:pb-12 md:[--cv-h:1000px] lg:[--cv-h:680px] ${SITE_STAGE === "full" ? "pb-24" : "pb-12"}`}
-    >
+    <footer className="ed-cv relative overflow-hidden bg-ink text-paper [--cv-h:1500px] md:[--cv-h:1000px] lg:[--cv-h:680px]">
       <span
         lang="ja"
         aria-hidden="true"
@@ -124,7 +129,7 @@ export function Footer() {
       >
         春
       </span>
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 lg:px-10">
         <div
           className={`grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12 ${SITE_STAGE === "full" ? "lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr]" : "lg:grid-cols-[1.4fr_1.1fr_1.1fr]"}`}
         >
@@ -143,9 +148,9 @@ export function Footer() {
 
           {/* The teaser has no sections to link to. */}
           {SITE_STAGE === "full" && (
-            <div>
+            <div className="max-md:order-last">
               <h3 className={HEADING}>Розділи</h3>
-              <LinkList items={SECTIONS} />
+              <LinkList items={SECTIONS} className="max-md:columns-2" />
             </div>
           )}
 
@@ -177,9 +182,9 @@ export function Footer() {
 
         <Subscribe placement="footer" />
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-paper/15 pt-6 font-mono text-[11px] text-paper/55 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-paper/15 pt-6 text-sm text-paper/55 sm:flex-row sm:items-center">
           <span>{COPY.copyright}</span>
-          <span className="flex flex-wrap gap-x-6 gap-y-1">
+          <span className="flex flex-wrap gap-x-6 gap-y-2">
             {[COPY.contract, COPY.privacy].map((link) => (
               <a
                 key={link.href}
