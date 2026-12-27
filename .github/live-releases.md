@@ -4,3 +4,4 @@ A push that changes this file deploys `main` to the live domain. Only after Dima
 
 - 27.12.2026: visual sprint, all 13 screens (first release through GitHub; the launch of the same day was deployed by hand from commit f22df4f).
 - 27.12.2026: «Підтвердити в Telegram» button on the success screen (SendPulse flow «Info about Japan Family Spring»).
+- 27.12.2026: hero, sharp vertical Osaka photo from 1024 px (commit 7f214d3).
