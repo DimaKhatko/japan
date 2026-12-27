@@ -115,10 +115,6 @@ export function Header() {
             Залишити заявку
           </a>
 
-          <a className="ed-btn ed-btn--sm flex-none md:hidden" href="#form">
-            Заявка
-          </a>
-
           <button
             ref={burgerRef}
             type="button"
