@@ -1,7 +1,7 @@
 # CLAUDE.md — PointCamp Japan spring 2027 landing
 
 ## Address and deploys — read first
-- Address: **`sakura.pointcamp.com.ua`** (Dima, 26.12.2026). **Not connected yet**: the Firebase sites do not exist and there is no key in GitHub. `SITE_URL` in `src/lib/trip.ts` (read by `src/routes/index.tsx` and `scripts/write-seo.mjs`) + the Sitemap line in `public/robots.txt`.
+- Address: **`sakura.pointcamp.com.ua`** (Dima, 26.12.2026). **Launch approved by Dima on 27.12.2026** («давай выпускать его в жизнь»), `LAUNCHED = true` since then. Still to do by him: create the Firebase sites, connect the domain, add the key to GitHub; until the key is there he deploys by hand (`firebase deploy --only hosting:sakura`). `SITE_URL` in `src/lib/trip.ts` (read by `src/routes/index.tsx` and `scripts/write-seo.mjs`) + the Sitemap line in `public/robots.txt`.
 - Live: `firebase.json`, target `sakura` → site `pointcamp-sakura`. Test: `firebase.test.json` → site `pointcamp-sakura-test` (`pointcamp-sakura-test.web.app`, noindex).
 - **GitHub Actions, same as `japan-summer`** (secret `FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24`; until Dima adds it, a push only builds the site and prints a warning). Every push to `main` goes to the test address; `[skip ci]` in the message skips it. The live domain **only after Dima's «ок» for this release**: add a line to `.github/live-releases.md` (created with the first release) and push it. `scripts/indexnow.mjs` runs after a live deploy.
 - One-time setup by Dima: create both sites (`firebase hosting:sites:create pointcamp-sakura --project pointcamp-a1a24`, the same for `pointcamp-sakura-test`), `firebase init hosting:github` for the key, connect the domain and its DNS record.
