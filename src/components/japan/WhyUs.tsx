@@ -1,3 +1,4 @@
+import { Crane } from "./Crane";
 import { Eyebrow, H2, LEAD, Mark, Photo, Section } from "./ui";
 
 /* ---------- Copy and data (edit here) */
@@ -7,13 +8,6 @@ const STORY = [
   "Я Діма Хатько, засновник PointCamp. З 2011 року ми організовуємо дитячі кемпи й подорожі. А Японію за цей час дуже полюбили.",
   "Під час кожного набору батьки питають: «А можна з вами?» У дитячі поїздки ми їх не беремо: без батьків дитина отримує зовсім інший досвід. Тому ми зробили окрему подорож для дорослих. У неї можна взяти дітей, поїхати вдвох або без компанії.",
   "Ви побачите Японію в стилі PointCamp, де продумані навіть дрібниці. Не лякайтеся, це не піонерський табір: шикувань і відбою не буде.",
-];
-
-/** 2011 and 51 are in the hero, the group size in About: not repeated here. */
-const STATS: { value: string; text: string; accent?: boolean }[] = [
-  { value: "3 дні", text: "з місцевим гідом", accent: true },
-  { value: "3 групи", text: "провели в Японії у 2026 році" },
-  { value: "6000+", text: "учасників у наших кемпах і подорожах" },
 ];
 
 const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean; low?: boolean }[] = [
@@ -33,8 +27,9 @@ const GALLERY: { photo: string; alt: string; caption: string; wide?: boolean; lo
 ];
 
 /**
- * Who leads the group (#why): Dima with participants (wide photo) and two group photos, why
- * PointCamp made this trip, three figures. Text first on phones, photos first from lg.
+ * Who we are (#why): Dima with participants, a group photo, why PointCamp made this trip, and a
+ * paper crane for luck (Dima, 27.12.2026, instead of the three figures). Text first on phones,
+ * photos first from lg.
  */
 export function WhyUs() {
   return (
@@ -77,22 +72,9 @@ export function WhyUs() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-3 border-t border-l border-ink bg-paper">
-            {STATS.map((stat) => (
-              <div
-                key={stat.text}
-                className={`border-r border-b border-ink p-3 sm:p-6 ${stat.accent ? "bg-sakura/30" : ""}`}
-              >
-                <p className="m-0 text-[21px] leading-none font-extrabold tracking-tight whitespace-nowrap sm:text-4xl">
-                  {stat.value}
-                </p>
-                <p
-                  className={`mt-2 mb-0 text-[13px] leading-snug sm:text-sm ${stat.accent ? "text-ink/80" : "text-muted"}`}
-                >
-                  {stat.text}
-                </p>
-              </div>
-            ))}
+          <div className="mt-8 flex items-end gap-5 sm:gap-6">
+            <Crane className="w-[132px] flex-none sm:w-[168px] lg:w-[200px]" />
+            <Eyebrow jp="折り鶴">На удачу</Eyebrow>
           </div>
         </div>
       </div>

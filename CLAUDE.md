@@ -45,7 +45,7 @@ Header · Hero `#top` · Ticker · Highlights `#highlights` · About `#about` ·
   - Hero scenes (Dima, 26.12.2026: add Osaka, brighter photos): Токіо (Ginza), Осака (Umeda skyline), Нара (deer), Кіото (Daigo-ji), all stock photos. The former scenes (`photo-group-jump`, pagoda at night) are off the hero.
   - Dima, 26.12.2026: «we are an urban programme». The hero shows big-city Japan first: Tokyo = Ginza high-rises (`photo-loc-ginza-tall` at every width since 27.12.2026; the darker `photo-loc-ginza` is not on the page), Osaka = the Umeda skyline (approved). Ginza is not in the day-by-day programme: do not caption it as a visit until Dima adds it.
   - Highlights «Що чекає»: photo grid from md, a swipe strip of tall crops (`tall` prop of `Photo`) on phones. It took over the former «Моменти» filmstrip.
-  - About = positioning + comfort facts (merged with the former WhyJapan). WhyUs = Dima and the guide.
+  - About = positioning + comfort facts (merged with the former WhyJapan). WhyUs = Dima's story, his photo and one group photo (Nara), and a paper crane «折り鶴 · На удачу» (`Crane.tsx`, own SVG) instead of the three figures (Dima, 27.12.2026: he does not want figures there).
   - Reviews: set, order and trip dates of the summer landing, rating chips open the source, video review «Ліза» (`VideoReview.tsx`, mp4 loads on the first tap, `video_play` / `review_liza`), the first request button after the hero.
   - Route: real coastline map (`RouteMap.tsx`, `src/lib/route-map.ts`); the active row is marked on it.
   - Program: day ribbon (`.ed-days`), the centre card is the active day; opens on 1 April with the departure card peeking on the left; place pills jump to the first day of a place.
