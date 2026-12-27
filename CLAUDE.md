@@ -27,6 +27,7 @@
 - Do not redesign. New sections reuse these pieces; at most one sakura highlight per section, at most one red element per screen, radius only on pills.
 - Fonts: self-hosted subsets in `src/assets/fonts/*-Sub.woff2` built by `scripts/subset-font.py` (fonttools + brotli, dev-only) from the sources next to them: Kyiv Type Sans (main, the only preloaded font), JetBrains Mono (metadata; no code ligatures), Noto Sans JP 500/700 (only the kana and kanji found in `src/**/*.ts(x)`). **After adding or changing any Japanese text run `python3 scripts/subset-font.py`, then build.**
 - Images: sources `src/assets/japan/photo-*.webp`; `node scripts/images.mjs` (sharp, dev-only) writes `responsive/<name>-<480|800|1200>w.webp` (≤ 150 KB each) and `responsive/dimensions.json`; commit the outputs. Components use `<Photo name="photo-…">` (`ui.tsx`), which reads src/srcSet/width/height from `responsive()`; `name={null}` renders the «[ФОТО]» placeholder. Only the first hero scene is `fetchPriority="high"`. Credits: `src/assets/japan/PHOTO-CREDITS.md`.
+- Line breaks (Dima, 27.12.2026): `text-wrap: pretty` on `p, li`, `text-balance` on H2 and leads (`LEAD`), `&nbsp;` after a one-letter preposition in headings. No single word left alone on the last line.
 - Motion always respects `prefers-reduced-motion` (see the end of `HANDOFF.md` §2).
 
 ## Trip data

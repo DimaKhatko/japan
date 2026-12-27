@@ -234,7 +234,7 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="mt-6 mb-0 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-6 mb-0 max-w-xl text-base leading-relaxed text-balance text-muted sm:text-lg">
             {TRIP_SUMMARY}
           </p>
           <p className="mt-4 mb-0 flex flex-col gap-1 text-[15px] text-muted sm:flex-row sm:gap-6">

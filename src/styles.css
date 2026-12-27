@@ -90,6 +90,12 @@
     }
   }
 
+  /* No single short word left alone on the last line. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   body {
     margin: 0;
     color: var(--ink);

@@ -41,7 +41,7 @@ export function About() {
         <div className="lg:col-span-5">
           <Eyebrow jp="おもてなし">Омотенаші</Eyebrow>
           <h2 className={`mt-3 ${H2}`}>
-            Доросла подорож, у яку можна взяти <Mark>дітей</Mark>
+            Доросла подорож, у&nbsp;яку можна взяти <Mark>дітей</Mark>
           </h2>
           <p className={`mt-5 ${LEAD}`}>
             Омотенаші — це японська гостинність: про потреби гостя думають ще до того, як він скаже.

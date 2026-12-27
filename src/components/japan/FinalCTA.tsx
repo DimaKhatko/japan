@@ -26,7 +26,7 @@ export function FinalCTA() {
         <div className="lg:col-span-5">
           <Eyebrow jp="連絡">Заявка</Eyebrow>
           <h2 data-form-heading="" className={`mt-3 ${H2}`}>
-            Хочете поїхати з нами до <Mark>Японії</Mark>?
+            Хочете поїхати з&nbsp;нами до <Mark>Японії</Mark>?
           </h2>
           <ol className="mt-7 mb-0 list-none space-y-3.5 p-0">
             {STEPS.map((step, i) => (

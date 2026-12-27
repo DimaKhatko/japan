@@ -202,4 +202,4 @@ export const H2 =
   "m-0 text-[30px] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance sm:text-5xl";
 
 /** Lead paragraph under a heading. */
-export const LEAD = "m-0 text-base leading-relaxed text-muted sm:text-lg";
+export const LEAD = "m-0 text-base leading-relaxed text-balance text-muted sm:text-lg";
