@@ -72,10 +72,7 @@ export function WhyUs() {
             ))}
           </div>
 
-          <div className="mt-8 flex items-end gap-5 sm:gap-6">
-            <Crane className="w-[132px] flex-none sm:w-[168px] lg:w-[200px]" />
-            <Eyebrow jp="折り鶴">На удачу</Eyebrow>
-          </div>
+          <Crane className="mx-auto mt-8 block w-[148px] sm:w-[180px] lg:mt-10 lg:w-[200px]" />
         </div>
       </div>
     </Section>
