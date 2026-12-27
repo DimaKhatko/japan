@@ -7,12 +7,14 @@ const LINKS: { id: string; label: string }[] = [
   { id: "route", label: "Маршрут" },
   { id: "program", label: "Програма" },
   { id: "price", label: "Вартість" },
+  { id: "faq", label: "Питання" },
 ];
 
 /**
  * Floating bottom pill. Appears after the hero and leaves when the lead form comes into
- * view; on phones it also hides while a section's own request button is visible. From md: numbered section links (the current one on sakura) + «Заявка». Below md:
- * dates (and the price once it is approved) + «Заявка».
+ * view; on phones it also hides while a section's own request button is visible. From md:
+ * numbered section links (the current one on sakura) + «Заявка». Below md: dates (and the
+ * price once it is approved) + «Заявка».
  */
 export function Dock() {
   const [visible, setVisible] = useState(false);
@@ -33,11 +35,12 @@ export function Dock() {
           return box.bottom > 66 && box.top < vh;
         });
       setVisible(window.scrollY > vh * 0.75 && !contactInView && !ownButton);
-      // The current section: the last one whose top has passed 40% of the viewport.
+      // The current section: the one that crosses the line at 40% of the viewport. Between the
+      // tracked sections (about, reviews) nothing is highlighted.
       let current: string | null = null;
       for (const link of LINKS) {
-        const el = document.getElementById(link.id);
-        if (el && el.getBoundingClientRect().top < vh * 0.4) current = link.id;
+        const box = document.getElementById(link.id)?.getBoundingClientRect();
+        if (box && box.top < vh * 0.4 && box.bottom > vh * 0.4) current = link.id;
       }
       setActive(current);
     };
