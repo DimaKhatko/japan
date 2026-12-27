@@ -150,26 +150,34 @@ export function Route() {
                         role="region"
                         aria-label={`${stop.name}: фото`}
                         tabIndex={isOpen ? 0 : -1}
-                        className="ed-noscroll -mr-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-5 sm:-mr-8 sm:pr-8 md:mr-0 md:pr-0"
+                        className="ed-noscroll -mr-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-5 sm:-mr-8 sm:pr-8 md:mr-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pr-0"
                       >
-                        {stop.gallery.map((item) => (
-                          <figure
-                            key={item.photo}
-                            className="m-0 w-[72%] flex-none snap-start sm:w-[46%] md:w-0 md:flex-1"
-                          >
-                            <div className="border border-ink bg-paper p-1.5">
-                              <Photo
-                                name={item.photo}
-                                alt={item.alt}
-                                sizes="(min-width: 768px) 320px, 72vw"
-                                className="aspect-[4/3]"
-                              />
-                            </div>
-                            <figcaption className="mt-2 font-mono text-xs text-muted">
-                              {item.caption}
-                            </figcaption>
-                          </figure>
-                        ))}
+                        {stop.gallery.map((item, i) => {
+                          // Desktop: two columns; with an odd number the first photo takes the whole row.
+                          const wide = i === 0 && stop.gallery.length % 2 === 1;
+                          return (
+                            <figure
+                              key={item.photo}
+                              className={`m-0 w-[72%] flex-none snap-start sm:w-[46%] md:w-auto ${wide ? "md:col-span-2" : ""}`}
+                            >
+                              <div className="border border-ink bg-paper p-1.5">
+                                <Photo
+                                  name={item.photo}
+                                  alt={item.alt}
+                                  sizes={
+                                    wide
+                                      ? "(min-width: 768px) 640px, 72vw"
+                                      : "(min-width: 768px) 320px, 72vw"
+                                  }
+                                  className={`aspect-[4/3] ${wide ? "md:aspect-[2/1]" : ""}`}
+                                />
+                              </div>
+                              <figcaption className="mt-2 font-mono text-xs text-muted">
+                                {item.caption}
+                              </figcaption>
+                            </figure>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
