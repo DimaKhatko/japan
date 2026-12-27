@@ -113,7 +113,7 @@ export function Reviews() {
               Що про нас кажуть після <Mark>Японії</Mark>
             </h2>
           </div>
-          <div className="grid flex-none grid-cols-2 self-start border border-ink bg-paper sm:flex lg:self-auto">
+          <div className="grid w-full flex-none grid-cols-2 self-start border border-ink bg-paper sm:flex sm:w-auto lg:self-auto">
             {RATINGS.map((rating, i) => (
               <a
                 key={rating.source}
@@ -144,7 +144,7 @@ export function Reviews() {
           className="ed-noscroll -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-6 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0"
         >
           <QuoteCard quote={PHOTO_QUOTES[0]} className="lg:col-span-5" />
-          <div className="w-[66vw] max-w-[270px] flex-none snap-start lg:col-span-3 lg:w-auto lg:max-w-none">
+          <div className="w-[270px] flex-none snap-start lg:col-span-3 lg:w-auto lg:max-w-none">
             <VideoReview
               id="review_liza"
               src={lizaVideo}
