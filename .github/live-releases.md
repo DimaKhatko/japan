@@ -6,3 +6,4 @@ A push that changes this file deploys `main` to the live domain. Only after Dima
 - 27.12.2026: «Підтвердити в Telegram» button on the success screen (SendPulse flow «Info about Japan Family Spring»).
 - 27.12.2026: hero, sharp vertical Osaka photo from 1024 px (commit 7f214d3).
 - 27.12.2026: SEO, «тур» in title and description, TouristTrip markup instead of Event (commit c6bbf45).
+- 28.12.2026: contract and personal-data PDFs name two sole proprietors (Khatko D. H. and Danich T. O.); new footer and form links.
