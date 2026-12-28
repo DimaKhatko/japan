@@ -125,11 +125,11 @@ export const HOTELS: { city: string; name: string; nights: string }[] = [
 ];
 
 /**
- * Public contract of this trip (PDF on Dima's Google Drive, edition of 27.12.2026). A new price,
- * date or term needs a new PDF with a new edition date; the old file stays (clause 1.3).
+ * Public contract of this trip (PDF on Dima's Google Drive, 28.12.2026: two sole proprietors,
+ * clause 1.4). A new price, date or term needs a new PDF; the old file stays.
  */
 export const CONTRACT_URL =
-  "https://drive.google.com/file/d/1IE3fxlEFiroP7MOrga035TdVVbSX1OHy/view";
+  "https://drive.google.com/file/d/1DfBVW2vIrXdXkGpF2_euQKQzoSfj0YIE/view";
 
 /* ---------- Page copy reused by the page, meta tags and JSON-LD (one source each) */
 

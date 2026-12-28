@@ -13,7 +13,7 @@ const COPY = {
   copyright: "© PointCamp, 2011–2026",
   contract: { href: CONTRACT_URL, text: "Публічний договір" },
   privacy: {
-    href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
+    href: "https://drive.google.com/file/d/1X53n_B0ZC4F87UTKorWTiP-pTQzzflGD/preview",
     text: "Обробка персональних даних",
   },
 };
