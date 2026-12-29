@@ -68,7 +68,7 @@ Header (sticky, mono nav from xl, CTA from md, burger below xl) · Hero `#top` �
 ## 5. Open design points
 
 - Photos for Kawaguchiko / Fuji, the shinkansen day and Arashiyama (three «[ФОТО]» slots + hero scene 02).
-- `og-image.jpg`: made on 27.12.2026 (logo, h1, audience line, dates, Ginza photo).
+- `og-image.jpg`: replaced on 29.12.2026 (banner «ЯПОНІЯ» behind Mount Fuji, logo, dates).
 
 ## 6. Review backlog (agreed with Dima 05.12.2026: go block by block and adjust)
 

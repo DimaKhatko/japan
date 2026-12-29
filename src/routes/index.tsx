@@ -46,7 +46,7 @@ const TRIP_ID = `${SITE_URL}#trip`;
 const FAQ_ID = `${SITE_URL}#faq`;
 
 /**
- * OG image: 1200×630 screenshot of the desktop hero (see CLAUDE.md, «Re-shoot»). Imported
+ * OG image: 1200×630 banner «ЯПОНІЯ» behind Mount Fuji (see PHOTO-CREDITS.md). Imported
  * so Vite puts a content hash in the file name: a changed image gets a new URL, and
  * Facebook / Telegram fetch it again instead of showing their cached copy.
  */
@@ -54,7 +54,7 @@ const OG_IMAGE = {
   url: new URL(ogImagePath, SITE_URL).href,
   width: 1200,
   height: 630,
-  alt: "PointCamp Japan 2027: сімейна подорож до Японії навесні. Висотки на вулиці Гіндза в Токіо",
+  alt: "PointCamp: сімейна подорож до Японії, 1–10 квітня 2027. Напис «Японія» за засніженою горою Фудзі",
 };
 
 /** «Переліт (від 1200 €); оформлення візи — 100 €; …» from the Price list. */

@@ -7,7 +7,7 @@ Licence column: «PointCamp» = own photo from the 2026 Japan trips; «неві�
 | File | Where on the page | Was in `japan` repo | Source / author | Licence | Paid ads |
 |---|---|---|---|---|---|
 | photo-group-jump | Hero scene 01, Programme day 10 | hero-japan-mobile.webp | PointCamp, Tokyo 2026 | PointCamp | check consent |
-| photo-kyoto-yasaka | Hero scene 03, Route preview Kyoto, Programme day 7, og-image.jpg | kyoto.webp | невідомо | невідомо | no |
+| photo-kyoto-yasaka | Hero scene 03, Route preview Kyoto, Programme day 7 | kyoto.webp | невідомо | невідомо | no |
 | photo-tokyo-neon | Route preview Tokyo, Programme day 1 | tokyo.webp | невідомо | невідомо | no |
 | photo-tokyo-akihabara | Programme day 2 | akihabara.webp | невідомо | невідомо | no |
 | photo-tokyo-shibuya | Programme day 3 | sibuya.webp | невідомо | невідомо | no |
@@ -21,7 +21,7 @@ Licence column: «PointCamp» = own photo from the 2026 Japan trips; «неві�
 
 Missing (the page shows «[ФОТО]»): Kawaguchiko / Fuji (Hero scene 02, Route preview, Programme day 5), road to Kyoto / shinkansen (day 6), Arashiyama or tea ceremony (day 8).
 
-`og-image.jpg` (1200×630), 27.12.2026: own layout in the page style (logo, h1, «Із дітьми, удвох або без компанії», dates) with photo-loc-ginza-tall. No price on it. New dates or audience line mean a new picture.
+`og-image.jpg` (1200×630), 29.12.2026 (Dima's idea, board №264): banner «ЯПОНІЯ» behind Mount Fuji, logo, «Сімейна подорож», «1–10 квітня 2027». Photo: photo-loc-kawaguchiko-tall (Unsplash, Angela Lo). Source file: Google Drive `1xFByuYdt1PeX8PegpcORcGIReuUqS7Ey`. No price on it. New dates mean a new picture and a new `OG_IMAGE.alt` in `src/routes/index.tsx`. The former picture (h1 and the Ginza photo, 27.12.2026) is in git history.
 
 
 ## Update of 26.12.2026
